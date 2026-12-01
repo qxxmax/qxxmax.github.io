@@ -1,5 +1,5 @@
 // APT blog, ladder figure: replica ladders (rungs at their couplings, bars coloured by swap acceptance), real replica
-// walks at equal gauge-force budget, and measured vs predicted round-trip times. Data: window.APT_LADDER (ladder_data.js).
+// walks at equal gauge-force budget, and measured round-trip times. Data: window.APT_LADDER (ladder_data.js).
 (function () {
   "use strict";
   const D = window.APT_LADDER, B = window.BLOG;
@@ -18,7 +18,6 @@
   if (qp("ladder_L") && D.Ls.includes(+qp("ladder_L"))) st.L = +qp("ladder_L");
   if (qp("ladder_m") && ALTS.includes(qp("ladder_m"))) st.alt = qp("ladder_m");
   if (qp("ladder_nf") === "dense") st.nf = "NFdense";
-  if (qp("ladder_rt") === "ratio") st.rt = "ratio";
   const fixedF = qp("ladder_f") !== null ? Math.min(1, Math.max(0, +qp("ladder_f"))) : null;
 
   // decoded walks, cached
@@ -153,12 +152,12 @@
       : `Λ = ${lam(nfd)}`;
     const best = D.best[String(L)];
     const bestTxt = best === st.alt ? tr("（此 L 上力计算最省的已接受对照）", " (cheapest accepted alternative at this L)") : "";
-    const rt = (s) => `${fmtHtml(s.tau_meas)} / ${fmtHtml(s.tau_pred)}${tr(" 次扫描", " sweeps")} (${s.ratio.toFixed(1)}×)`;
+    const rt = (s) => `${fmtHtml(s.tau_meas)}${tr(" 次扫描", " sweeps")}`;
     const fail = al.passed === false ? tr("，该组未通过冷热起点检验", ", set not accepted in the hot/cold check") : "";
     $("ladder-out").innerHTML =
       `L = ${L} · <b style="color:${COL.NF}">NF-APT</b> R = ${nfs.R}, ${tr("平均接受率", "mean acceptance")} ${acc(nfs)}, ${lamNF} · ` +
       `<b style="color:${COL[st.alt]}">${nm(st.alt)}</b>${bestTxt} R = ${al.R}, ${tr("平均接受率", "mean acceptance")} ${acc(al)}, Λ = ${lam(al)}<br>` +
-      `${tr("往返时间 实测 / 预测", "round trip measured / predicted")}: NF-APT${nfs.R !== nf.R ? tr(`（运行用的阶梯，R = ${nf.R}）`, ` (ladder of the run, R = ${nf.R})`) : ""} ${rt(nf)} · ${nm(st.alt)} ${rt(al)}${fail}<br>` +
+      `${tr("实测往返时间", "measured round-trip time")}: NF-APT${nfs.R !== nf.R ? tr(`（运行用的阶梯，R = ${nf.R}）`, ` (ladder of the run, R = ${nf.R})`) : ""} ${rt(nf)} · ${nm(st.alt)} ${rt(al)}${fail}<br>` +
       `${tr("力计算", "gauge-force evaluations")} ${fmtHtml(dynInfo.Fc)} / ${fmtHtml(dynInfo.fw)} · ${tr("扫描数", "sweeps")} NF-APT ${dynInfo.sweeps[0]}, ${nm(st.alt)} ${dynInfo.sweeps[1]}`;
   }
 
@@ -167,45 +166,26 @@
     rsvg.innerHTML = "";
     const x0 = 70, x1 = 470, y0 = 14, y1 = 150;
     const xs = (L) => x0 + ((L - 32) / 32) * (x1 - x0);
-    const ratio = st.rt === "ratio";
-    const [lo, hi] = ratio ? [1, 25] : [60, 3e5];
+    const [lo, hi] = [60, 3e5];
     const ys = (v) => y1 - (Math.log(v / lo) / Math.log(hi / lo)) * (y1 - y0);
-    const yt = ratio ? [1, 2, 5, 10, 20] : [100, 1e3, 1e4, 1e5];
-    B.axes(rsvg, x0, x1, y0, y1, D.Ls.map((L) => [L, String(L)]), yt.map((v) => [v, ratio ? String(v) : fmtE(v).replace("1.0×", "")]), xs, ys,
-      "L", ratio ? tr("实测 / 预测", "measured / predicted") : tr("往返时间（扫描）", "round trip (sweeps)"));
+    const yt = [100, 1e3, 1e4, 1e5];
+    B.axes(rsvg, x0, x1, y0, y1, D.Ls.map((L) => [L, String(L)]), yt.map((v) => [v, fmtE(v).replace("1.0×", "")]), xs, ys,
+      "L", tr("实测往返时间（扫描）", "measured round trip (sweeps)"));
     el(rsvg, "rect", { x: xs(st.L) - 9, y: y0, width: 18, height: y1 - y0, fill: "#eef6f4" });
     const ser = (m, key) => D.Ls.filter((L) => D.sets[`${m} L${L}`] && D.sets[`${m} L${L}`][key]).map((L) => [L, D.sets[`${m} L${L}`]]);
-    const line = (pts, col, w, dash, opa) =>
-      el(rsvg, "path", { d: pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(""), fill: "none", stroke: col, "stroke-width": w, "stroke-dasharray": dash || "none", "stroke-opacity": opa || 1 });
+    const line = (pts, col, w) =>
+      el(rsvg, "path", { d: pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(""), fill: "none", stroke: col, "stroke-width": w });
     const lab = [];
-    if (ratio) {
-      el(rsvg, "line", { x1: x0, x2: x1, y1: ys(1), y2: ys(1), stroke: INK, "stroke-dasharray": "4 3", "stroke-width": 0.9 });
-      const order = ALTS.filter((m) => m !== st.alt).concat([st.alt, "NF"]);
-      order.forEach((m) => {
-        const hl = m === "NF" || m === st.alt, c = COL[m];
-        const pts = ser(m, "ratio");
-        line(pts.map(([L, s]) => [xs(L), ys(s.ratio)]), c, hl ? 2 : 1, null, hl ? 1 : 0.35);
-        pts.forEach(([L, s]) => {
-          const mk = el(rsvg, "circle", { cx: xs(L), cy: ys(s.ratio), r: hl ? 4 : 2.6, fill: s.passed ? c : "#fff", stroke: s.passed ? "#fff" : c, "stroke-width": 1.2, opacity: hl ? 1 : 0.45 });
-          el(mk, "title", {}).textContent = `${nm(m)} L=${L}: ${s.ratio.toFixed(2)}`;
-        });
-        if (hl) { const [L, s] = pts[pts.length - 1]; lab.push([ys(s.ratio), nm(m), c]); }
+    ["NF", st.alt].forEach((m) => {
+      const c = COL[m], pts = ser(m, "tau_meas");
+      line(pts.map(([L, s]) => [xs(L), ys(s.tau_meas)]), c, 2);
+      pts.forEach(([L, s]) => {
+        const mk = el(rsvg, "circle", { cx: xs(L), cy: ys(s.tau_meas), r: 4.2, fill: s.passed ? c : "#fff", stroke: s.passed ? "#fff" : c, "stroke-width": 1.3 });
+        el(mk, "title", {}).textContent = `${nm(m)} L=${L}: ${Math.round(s.tau_meas)}`;
       });
-    } else {
-      ["NF", st.alt].forEach((m) => {
-        const c = COL[m], pts = ser(m, "tau_meas");
-        line(pts.map(([L, s]) => [xs(L), ys(s.tau_pred)]), c, 1.3, "4 3");
-        line(pts.map(([L, s]) => [xs(L), ys(s.tau_meas)]), c, 2);
-        pts.forEach(([L, s]) => {
-          el(rsvg, "circle", { cx: xs(L), cy: ys(s.tau_pred), r: 3.6, fill: "#fff", stroke: c, "stroke-width": 1.4 });
-          const mk = el(rsvg, "circle", { cx: xs(L), cy: ys(s.tau_meas), r: 4.2, fill: s.passed ? c : "#fff", stroke: s.passed ? "#fff" : c, "stroke-width": 1.3 });
-          el(mk, "title", {}).textContent = `${nm(m)} L=${L}: ${Math.round(s.tau_meas)} / ${Math.round(s.tau_pred)}`;
-        });
-        const [, s] = pts[pts.length - 1];
-        lab.push([ys(s.tau_meas), nm(m) + tr(" 实测", " measured"), c]);
-        lab.push([ys(s.tau_pred), nm(m) + tr(" 预测", " predicted"), c]);
-      });
-    }
+      const [, s] = pts[pts.length - 1];
+      lab.push([ys(s.tau_meas), nm(m), c]);
+    });
     // direct labels at the right end, pushed apart
     lab.sort((a, b) => a[0] - b[0]);
     for (let i = 1; i < lab.length; i++) if (lab[i][0] - lab[i - 1][0] < 13) lab[i][0] = lab[i - 1][0] + 13;
@@ -234,8 +214,7 @@
   B.group("ladder-L", (v) => { st.L = +v; st.F = 0; full(); if (st.playing) start(); });
   B.group("ladder-m", (v) => { st.alt = v; st.F = 0; full(); if (st.playing) start(); });
   B.group("ladder-nf", (v) => { st.nf = v; st.F = 0; full(); if (st.playing) start(); });
-  B.group("ladder-rt", (v) => { st.rt = v; drawRT(); });
-  press("ladder-L", st.L); press("ladder-m", st.alt); press("ladder-nf", st.nf); press("ladder-rt", st.rt);
+  press("ladder-L", st.L); press("ladder-m", st.alt); press("ladder-nf", st.nf);
   if (fixedF !== null) st.F = fixedF;
   full();
   onLang(full);

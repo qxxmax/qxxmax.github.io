@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "副本交换里的流：省下了力，没省下时间 / Flows in replica exchange: fewer forces, not less time"
+title: "缓解拓扑冻结的副本交换：流省下了力，没省下时间 / Flows in replica exchange against topological freezing: fewer forces, not less time"
 date: 2026-12-01 00:30:00 +0100
 description: "归一化流替换副本交换，在二维 U(1) 上按力计和按 GPU 时间计的两笔账。Normalizing flows in replica exchange for 2D U(1), counted in forces and in GPU time."
 redirect: /assets/blog/apt/
