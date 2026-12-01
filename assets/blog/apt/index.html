@@ -174,17 +174,25 @@
         <p class="en">The difference is the cost of the map. Per lattice site one map takes about $5\times10^4$ times the floating-point operations of a force, and on an H100 one map takes as long as 300 to 600 forces. At $L=64$ an NF-APT sweep computes 64 forces and 15 maps, and the maps take as long as about 6000 forces. To break even in time with the alternatives, a map could take no longer than 4 to 9 forces. The force count grows as $L^z$, and runs on CPUs give $z=5.5$ for NF-APT and 5.4 to 7.6 for the other methods, so the flow lowers the cost by a constant factor and leaves its growth unchanged.</p>
 
       <h2 id="pays"><span class="zh">4 流在什么情况下划算</span><span class="en">4 Where a flow pays off</span></h2>
-                <p class="zh">四种交换的比较可以合成一句话。在耦合梯子上，不带流的切换路径（APT）按力计和调好的 PT 相当或略贵，流（NF-APT）把每个独立样本所需的力降低 2 到 3 倍，而代价随 $L$ 增长的指数在误差内不变（NF-APT $z=5.5$，置信区间 4.1 到 6.6，其他方法 5.4 到 7.6），改善的只是前因子。在边界缺陷梯子上，窗口流让路径长度减半、往返快四倍，每个独立样本的代价却没有可分辨的改善（附录）。</p>
-        <p class="en">The comparison of the four exchanges fits in a few sentences. On the coupling ladder, switching paths without a flow (APT) match tuned PT in forces or cost slightly more, while the flow (NF-APT) cuts the forces per independent sample by a factor of 2 to 3 and leaves the exponent of the growth with $L$ unchanged within errors (NF-APT $z=5.5$, interval 4.1 to 6.6, the other methods 5.4 to 7.6), so it improves only the prefactor. On the boundary-defect ladder, the window flow halves the path length and makes round trips four times faster, without a resolvable gain in the cost per independent sample (Appendix).</p>
+                <p class="zh">四种交换的比较可以合成一句话。在耦合梯子上，不带流的切换路径（APT）按力计和调好的 PT 相当或略贵，流（NF-APT）把每个独立样本所需的力降低 2 到 3 倍，而代价随 $L$ 增长的指数在误差内不变（NF-APT $z=5.5$，置信区间 4.1 到 6.6，其他方法 5.4 到 7.6），改善的只是前因子（图 6）。在边界缺陷梯子上，窗口流让路径长度减半、往返快四倍，每个独立样本的代价却没有可分辨的改善（附录）。</p>
+        <p class="en">The comparison of the four exchanges fits in a few sentences. On the coupling ladder, switching paths without a flow (APT) match tuned PT in forces or cost slightly more, while the flow (NF-APT) cuts the forces per independent sample by a factor of 2 to 3 and leaves the exponent of the growth with $L$ unchanged within errors (NF-APT $z=5.5$, interval 4.1 to 6.6, the other methods 5.4 to 7.6), so it improves only the prefactor (Fig. 6). On the boundary-defect ladder, the window flow halves the path length and makes round trips four times faster, without a resolvable gain in the cost per independent sample (Appendix).</p>
+        <div class="demo" id="demo-scaling">
+          <div class="pane-title"><span class="zh">图 6　流改善前因子，不改变指数</span><span class="en">Fig. 6　The flow improves the prefactor, not the exponent</span></div>
+          <div id="scaling-out" class="readout"></div>
+          <svg id="scaling-svg" viewBox="0 0 600 330" class="plot"></svg>
+          <p class="caption zh">左：CPU 运行中每个独立样本所需的规范力次数随 $L$ 的变化（双对数坐标），直线是 $L^z$ 的最小二乘拟合。右：拟合的指数 $z$ 和自助法 95% 区间，浅绿带是 NF-APT 的区间。把鼠标放在某个方法上即可突出它。从 $L=40$ 起 NF-APT 的点都最低（$L=32$ 上 PT-4H 更便宜），斜率和其他方法在误差内一致。在 $L=40$ 到 $64$ 上合并，NF-APT 比最便宜的对照方法少 2.4 倍（95% 区间 1.6 到 3.9）。</p>
+          <p class="caption en">Left: gauge-force evaluations per independent sample in the CPU runs against $L$ (log-log), with least-squares fits of $L^z$. Right: the fitted exponents $z$ with bootstrap 95% intervals, the pale band being that of NF-APT. Hover over a method to highlight it. From $L=40$ on the NF-APT points are the lowest (PT-4H is cheaper at $L=32$), and the slope agrees with the other methods within errors. Pooled over $L=40$ to $64$, NF-APT needs 2.4 times fewer forces than the cheapest alternative (95% interval 1.6 to 3.9).</p>
+        </div>
+
 <p class="zh">流要划算，映射的耗时必须落到被它省下的那几次力以内。这有两条路。一条是让映射便宜，只变换缺陷周围的窗口，它的代价不随 $L$ 增长（附录）。O-PTBC 的局部切换路径代价同样不随 $L$ 增长，局部的流只能在常数上和它竞争，在 $32\times32$ 上按 CPU 秒它还没有赢过 PTBC。另一条是换到一步更贵的理论。二维 U(1) 的规范力几乎是最便宜的计算。四维 SU(3) 的力贵得多，带动力学费米子时每一步更新还要解 Dirac 方程，映射的相对代价会小得多。那里拓扑冻结是真问题，也没有 winding HMC 这样的捷径。</p>
         <p class="en">For a flow to pay off, a map has to take no longer than the few forces it saves. There are two routes. One is a cheaper map that transforms only the window around a defect, whose cost does not grow with $L$ (Appendix). The local switching paths of O-PTBC do not grow with $L$ either, so a local flow can compete with them only in a constant factor, and at $32\times32$ it does not yet beat PTBC in CPU seconds. The other route is a theory in which a step costs more. The gauge force of two-dimensional U(1) is about the cheapest computation there is. In four-dimensional SU(3) the force is much more expensive, and with dynamical fermions every update also solves the Dirac equation, so the relative cost of a map becomes much smaller. Topological freezing is a real problem there, and there is no shortcut like winding HMC.</p>
 
 
       <h2 id="aptbc"><span class="zh">附录　缺陷窗口上的流</span><span class="en">Appendix　A flow on the defect window</span></h2>
-        <p class="zh">边界条件并行回火（PTBC）的副本之间只差一段短的边界缺陷上的耦合。缺陷上的小方格耦合乘以因子 $c$，$c$ 从一端副本的 0（开边界）变到物理副本的 1（周期边界）。交换时只需要变换缺陷周围的一个窗口，映射的代价因此不随 $L$ 增长。用缺陷周围窗口上的流做交换，记作 NF-APT-BC，我们拿它和 PTBC 以及只在缺陷附近做非平衡切换的 APT-BC 比较，后者就是最近的 O-PTBC 工作（arXiv:2611.34367）。在 $32\times32$ 格子上，窗口流把路径长度减半，往返快了四倍，但每个独立样本的代价按力计在 8 条链的误差内与 PTBC 相同，按 CPU 秒计高 1.3 到 3.5 倍（图 6）。在 $64\times64$ 上 20000 步的运行没有收敛，无法下结论。</p>
-        <p class="en">In parallel tempering on boundary conditions (PTBC) replicas differ only in the coupling on a short boundary defect. The plaquettes on the defect have their coupling multiplied by a factor $c$, which runs from 0 (open boundary) on the replica at one end to 1 (periodic boundary) on the physical replica. An exchange then only needs to transform a window around the defect, so the cost of the map does not grow with $L$. Exchange with a flow on the window around the defect is NF-APT-BC, which we compare with PTBC and with APT-BC, nonequilibrium switching restricted to the defect region, which is the recent O-PTBC construction (arXiv:2611.34367). On a $32\times32$ lattice the window flow halves the path length and makes round trips four times faster than PTBC, but the cost per independent sample is equal to that of PTBC within the errors of 8 chains in forces and 1.3 to 3.5 times higher in CPU seconds (Fig. 6). On $64\times64$ runs of 20000 sweeps did not converge, so no statement is possible there.</p>
+        <p class="zh">边界条件并行回火（PTBC）的副本之间只差一段短的边界缺陷上的耦合。缺陷上的小方格耦合乘以因子 $c$，$c$ 从一端副本的 0（开边界）变到物理副本的 1（周期边界）。交换时只需要变换缺陷周围的一个窗口，映射的代价因此不随 $L$ 增长。用缺陷周围窗口上的流做交换，记作 NF-APT-BC，我们拿它和 PTBC 以及只在缺陷附近做非平衡切换的 APT-BC 比较，后者就是最近的 O-PTBC 工作（arXiv:2611.34367）。在 $32\times32$ 格子上，窗口流把路径长度减半，往返快了四倍，但每个独立样本的代价按力计在 8 条链的误差内与 PTBC 相同，按 CPU 秒计高 1.3 到 3.5 倍（图 7）。在 $64\times64$ 上 20000 步的运行没有收敛，无法下结论。</p>
+        <p class="en">In parallel tempering on boundary conditions (PTBC) replicas differ only in the coupling on a short boundary defect. The plaquettes on the defect have their coupling multiplied by a factor $c$, which runs from 0 (open boundary) on the replica at one end to 1 (periodic boundary) on the physical replica. An exchange then only needs to transform a window around the defect, so the cost of the map does not grow with $L$. Exchange with a flow on the window around the defect is NF-APT-BC, which we compare with PTBC and with APT-BC, nonequilibrium switching restricted to the defect region, which is the recent O-PTBC construction (arXiv:2611.34367). On a $32\times32$ lattice the window flow halves the path length and makes round trips four times faster than PTBC, but the cost per independent sample is equal to that of PTBC within the errors of 8 chains in forces and 1.3 to 3.5 times higher in CPU seconds (Fig. 7). On $64\times64$ runs of 20000 sweeps did not converge, so no statement is possible there.</p>
         <div class="demo" id="demo-aptbc">
-          <div class="pane-title"><span class="zh">图 6　PTBC 里缺陷窗口上的流（$L=32$）</span><span class="en">Fig. 6　A flow on the defect window inside PTBC ($L=32$)</span></div>
+          <div class="pane-title"><span class="zh">图 7　PTBC 里缺陷窗口上的流（$L=32$）</span><span class="en">Fig. 7　A flow on the defect window inside PTBC ($L=32$)</span></div>
           <div class="controls">
             <span id="aptbc-est" class="seg">
               <button data-v="var" aria-pressed="true"><span class="zh">链间方差</span><span class="en">spread between chains</span></button>
@@ -198,7 +206,6 @@
         </div>
 
 
-      <p class="byline claude-note"><span class="zh">本文的写作、作图和交互演示得到了 Claude 的很多帮助。</span><span class="en">Claude helped a lot with the writing, figures and interactive demos of this post.</span></p>
     </main>
     <script src="app.js"></script>
     <script src="lib.js"></script>
@@ -210,6 +217,8 @@
     <script src="parts/equil.js"></script>
     <script src="parts/cost_data.js"></script>
     <script src="parts/cost.js"></script>
+    <script src="parts/scaling_data.js"></script>
+    <script src="parts/scaling.js"></script>
     <script src="parts/aptbc_data.js"></script>
     <script src="parts/aptbc.js"></script>
   </body>
