@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ASTRA · action-based stochastic transport · 基于作用量的随机输运</title>
+    <meta name="author" content="Moxian Qian" />
+    <meta
+      name="description"
+      content="ASTRA: force regression, a physics term and particle-population correction for topological sampling in lattice gauge theory. Key results in 2D U(1) and SU(3)."
+    />
+    <link rel="stylesheet" href="katex/katex.min.css" />
+    <script defer src="katex/katex.min.js"></script>
+    <script defer src="katex/contrib/auto-render.min.js"></script>
+    <script src="data.js"></script>
+    <script src="demo_data.js"></script>
+    <script src="particles_data.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="lang-en">
+    <header class="bar">
+      <nav class="site-links" aria-label="Site navigation"
+        ><a href="https://qxxmax.github.io/">Moxian Qian</a><a href="https://qxxmax.github.io/blog/">Blog</a></nav
+      >
+      <span class="brand">ASTRA · stochastic transport</span>
+      <div class="switch">
+        <button data-lang="en" aria-pressed="true">English</button>
+        <button data-lang="zh" aria-pressed="false">中文</button>
+        <button data-lang="both" aria-pressed="false">EN / 中文</button>
+      </div>
+    </header>
+    <main>
+      <p class="byline">Moxian Qian · <time datetime="2026-11-30">2026-11-30</time></p>
+      <p class="article-links">
+        <a href="https://arxiv.org/abs/2611.41356">arXiv:2611.41356</a> ·
+        <a href="https://qxxmax.github.io/assets/blog/sps/"><span class="zh">SPS 博客</span><span class="en">SPS blog</span></a> ·
+        <a href="https://qxxmax.github.io/assets/blog/nhmc/"><span class="zh">NHMC 博客</span><span class="en">NHMC blog</span></a>
+      </p>
+      <h1><span class="zh">ASTRA：用作用量的力训练粒子群，越过拓扑冻结</span><span class="en">ASTRA: a particle population trained on the action's forces, across topological freezing</span></h1>
+      <p class="lede zh">ASTRA（action-based stochastic transport，基于作用量的随机输运）让一群粒子从随机组态出发，沿一条由作用量算出主体、网络只学残差的漂移走到目标分布，中途用重采样和 HMC 移动修正，修正后的组态再回到训练里。模型只在小格子上训练，直接用到大格子。参考 HMC 在细格距下冻结在初始拓扑扇区，ASTRA 的拓扑磁化率、Wilson 圈和连续极限都与精确值一致。</p>
+      <p class="lede en">ASTRA (action-based stochastic transport) moves a population of particles from random configurations to the target along a drift whose main part is computed from the action, while a network learns only a residual. Resampling and HMC moves correct the population along the way, and the corrected configurations go back into training. The model is trained on a small lattice and used directly on large ones. Where reference HMC freezes in its initial topological sector, the ASTRA topological susceptibility, Wilson loops and continuum limit agree with exact values.</p>
+
+      <h2 id="problem"><span class="zh">1 问题：拓扑冻结</span><span class="en">1 The problem: topological freezing</span></h2>
+        <p class="zh">二维紧致 $U(1)$ 的目标是 Wilson 作用量的 Boltzmann 分布，拓扑荷 $Q$ 由小方格角之和给出，拓扑磁化率为 $\chi_{\rm top}=\langle Q^2\rangle/V$。这个模型在有限体积下有精确解，每个结果都能直接和精确值比较。</p>
+        <p class="en">The target in two-dimensional compact $U(1)$ is the Boltzmann distribution of the Wilson action. The topological charge $Q$ is the sum of plaquette angles, and the susceptibility is $\chi_{\rm top}=\langle Q^2\rangle/V$. The model has exact finite-volume solutions, so every result can be compared directly with an exact value.</p>
+        <p class="zh">格点加细时 HMC 冻结。$\beta\ge7$ 时拓扑荷的积分自相关时间在 $2\times10^4$ 条轨迹内估不出来（图 1 下）。$L=16$、$\beta=24$ 上从随机链接出发的六条链，$2\times10^5$ 条轨迹里拓扑荷一次也没有变（图 1 上）。</p>
+        <p class="en">HMC freezes as the lattice is refined. At $\beta\ge7$ the integrated autocorrelation time of the charge cannot be estimated within $2\times10^4$ trajectories (Fig. 1, bottom). Six chains at $L=16$, $\beta=24$ started from random links never change their charge in $2\times10^5$ trajectories (Fig. 1, top).</p>
+        <div class="demo" id="demo-hmc">
+          <div class="pane-title"><span class="zh">图 1　参考 HMC 的拓扑冻结</span><span class="en">Fig. 1　Topological freezing of reference HMC</span></div>
+          <div class="controls">
+            <button id="hmc-play" class="play">play</button>
+            <span id="hmc-pt" class="seg"><button>β = 2, L = 8</button><button>β = 7, L = 16</button><button aria-pressed="true">β = 24, L = 16</button></span>
+          </div>
+          <div id="hmc-out" class="readout"></div>
+          <svg id="hmc-svg" viewBox="0 0 600 240" class="plot"></svg>
+          <svg id="tau-svg" viewBox="0 0 600 160" class="plot"></svg>
+          <p class="caption zh">上：参考 HMC 链的拓扑荷，$\beta=2$（$L=8$，$10^3$ 条轨迹）、$\beta=7$ 和 $\beta=24$（$L=16$，$2\times10^5$ 条轨迹）。下：拓扑荷的积分自相关时间，黑点是 $L=16$ 上收敛的估计，箭头标出 $L=8$ 到 $64$ 中在 $2\times10^4$ 条轨迹内估不出的耦合。</p>
+          <p class="caption en">Top: topological charge of reference HMC chains at $\beta=2$ ($L=8$, $10^3$ trajectories), $\beta=7$ and $\beta=24$ ($L=16$, $2\times10^5$ trajectories). Bottom: integrated autocorrelation time of the charge, with converged estimates at $L=16$ (black) and arrows at couplings where it could not be determined within $2\times10^4$ trajectories for $L=8$ to $64$.</p>
+        </div>
+
+      <h2 id="method"><span class="zh">2 方法：一个闭环</span><span class="en">2 The method: one loop</span></h2>
+        <p class="zh">ASTRA 是一个闭环（图 2）。漂移把粒子从 Haar 测度输运到目标分布，修正让粒子群保持精确，修正后的组态又成为力回归的训练数据。采样运行只走前三步，模型固定。</p>
+        <p class="en">ASTRA is one loop (Fig. 2). The drift transports particles from the Haar measure to the target, the correction keeps the population exact, and the corrected configurations become the data for force regression. A sampling run uses only the first three steps with the model frozen.</p>
+        <div class="demo" id="demo-loop">
+          <div class="pane-title"><span class="zh">图 2　训练闭环与采样运行</span><span class="en">Fig. 2　The training loop and a sampling run</span></div>
+          <div class="controls"><span id="loop-mode" class="seg">
+            <button data-mode="train" aria-pressed="true"><span class="zh">训练</span><span class="en">training</span></button>
+            <button data-mode="sample" aria-pressed="false"><span class="zh">采样运行</span><span class="en">sampling run</span></button></span>
+          </div>
+          <svg id="loop-svg" viewBox="0 0 600 232" class="plot"></svg>
+          <div id="loop-desc" class="loop-desc"></div>
+          <svg id="loop-panel" viewBox="0 0 600 185" class="plot"></svg>
+          <p id="loop-note" class="caption"></p>
+          <div class="pane-sub"><span class="zh">一次采样运行中的真实组态（$L=16$，$\beta=24$，前 16 个粒子）</span><span class="en">Real configurations in one sampling run ($L=16$, $\beta=24$, first 16 particles)</span></div>
+          <div class="controls"><button id="part-play" class="play">播放</button>
+            <input id="part-slider" type="range" min="0" value="0" step="1" style="flex:1;min-width:120px"></div>
+          <div id="part-desc" class="readout"></div>
+          <svg id="part-svg" viewBox="0 0 600 316" class="plot"></svg>
+          <p class="caption zh">每个小格是一个粒子的 $16\times16$ 小方格角 $\theta_P$。路径起点是 Haar 随机组态，到 $t=1$ 变成光滑的目标组态。帧取自运行中保存的快照，包括前四次重采样前后的组态。</p>
+          <p class="caption en">Each tile shows the $16\times16$ plaquette angles $\theta_P$ of one particle. The path starts from Haar-random configurations and ends at smooth target configurations at $t=1$. Frames are snapshots stored during the run, including the configurations before and after the first four resamplings.</p>
+        </div>
+        <h3><span class="zh">物理项加学习残差 → 迁移到大格子</span><span class="en">A physics term plus a learned residual → transfer to large lattices</span></h3>
+        <p class="zh">$$S_\theta(x,t;\beta)=-\beta_{\rm eff}(t)\sum_z\cos\vartheta_z(x)-\mathcal E_\theta(\vartheta(x),t;\beta),\qquad \beta_{\rm eff}(t)=\frac{\beta}{1+4\beta\sigma^2(t)} .$$ 第一项是物理项，即耦合被噪声降到 $\beta_{\rm eff}$ 的 Wilson 作用量，不参与训练。网络只学残差 $\mathcal E_\theta$，它是局域输出之和，所以规范不变，也能在任意大小的格点上求值。同一个 $S_\theta$ 给出漂移 $-\nabla S_\theta$、路径权重里的中间密度和 HMC 移动的势能。在 $L=8$ 上训练的模型因此可以直接用在 $L=32$ 上（第 4.1 节）。</p>
+        <p class="en">$$S_\theta(x,t;\beta)=-\beta_{\rm eff}(t)\sum_z\cos\vartheta_z(x)-\mathcal E_\theta(\vartheta(x),t;\beta),\qquad \beta_{\rm eff}(t)=\frac{\beta}{1+4\beta\sigma^2(t)} .$$ The first term is the physics term, the Wilson action with the coupling lowered by the noise to $\beta_{\rm eff}$, and it is not trained. The network learns only the residual $\mathcal E_\theta$, a sum of local outputs, so it is gauge invariant and can be evaluated on a lattice of any size. One function $S_\theta$ gives the drift $-\nabla S_\theta$, the intermediate density in the path weights and the potential of the HMC moves. A model trained at $L=8$ therefore runs directly at $L=32$ (Sec. 4.1).</p>
+        <h3><span class="zh">粒子群修正 → 结果精确，残差决定效率</span><span class="en">Correction in a population → exact results, efficiency set by the residual</span></h3>
+        <p class="zh">$N$ 个粒子一起走 $T$ 步，权重沿路径累积。重要性权重 ESS 降到 $N/2$ 以下时做系统重采样，再做几步 HMC 移动把复制出来的组态分开。这是 resample–move SMC，所以即使学习残差为零，结果也是精确的。学习残差的作用是让权重更均匀，留下更多独立的祖先（第 4.3 节）。同一次运行里的粒子共享祖先，误差由独立采样运行之间的涨落给出。</p>
+        <p class="en">$N$ particles move together through $T$ steps and accumulate weights along the path. When the importance-weight ESS falls below $N/2$, the population is resampled systematically and a few HMC moves separate the copies. This is resample-move SMC, so the results are exact even with a zero learned residual. What the learned residual does is make the weights more even, which leaves more independent ancestors (Sec. 4.3). Particles of one run share ancestors, so errors come from the spread between independent sampling runs.</p>
+        <h3><span class="zh">在修正后的组态上回归力 → 训练中不丢模式</span><span class="en">Force regression on corrected configurations → no modes lost in training</span></h3>
+        <p class="zh">$$\mathcal L(\theta)=\mathbb E_{X\sim\mathcal B,\;Y\sim\mathcal K_\sigma(\cdot\mid X)}\big\|s_\theta(Y,t)-s_\beta(X)\big\|^2 ,\qquad s_\beta=-\nabla S_\beta .$$ 从回放缓冲区 $\mathcal B$ 取组态 $X$，加噪得到 $Y$，让漂移在 $Y$ 处回归 $X$ 处的物理力。缓冲区服从目标分布时，最优解是加噪目标的 score。标签是精确的物理力，不需要平衡态数据。缓冲区里的组态是修正后的组态，模式之间的相对权重由修正保持，所以已经到达的模式会留在训练里（第 4.4 节）。</p>
+        <p class="en">$$\mathcal L(\theta)=\mathbb E_{X\sim\mathcal B,\;Y\sim\mathcal K_\sigma(\cdot\mid X)}\big\|s_\theta(Y,t)-s_\beta(X)\big\|^2 ,\qquad s_\beta=-\nabla S_\beta .$$ A configuration $X$ is drawn from the replay buffer $\mathcal B$, noise gives $Y$, and the drift at $Y$ is regressed onto the physical force at $X$. When the buffer follows the target, the optimum is the score of the noisy target. The labels are exact physical forces and need no equilibrium data. The buffer holds corrected configurations, whose relative mode weights the correction preserves, so a mode that has been reached stays in training (Sec. 4.4).</p>
+
+      <h2 id="run"><span class="zh">3 一次采样运行</span><span class="en">3 One sampling run</span></h2>
+        <p class="zh">图 3 是 $L=16$、$\beta=24$ 的一次采样运行，模型只在 $L=8$ 上训练过。路径前段 $\beta_{\rm eff}$ 很小，扇区之间几乎没有势垒，粒子不停换扇区，分布比精确值宽得多。$t\approx0.6$ 之后开始重采样，重采样后的 HMC 移动让同一粒子的复制品落进不同扇区。$t\approx0.85$ 之后几乎不再有粒子换列，各列的高度只靠重采样调整，最后停在黑线上，也就是精确的 $P(Q)$。</p>
+        <p class="en">Fig. 3 is one sampling run at $L=16$, $\beta=24$ with a model trained only at $L=8$. Early on $\beta_{\rm eff}$ is small, the sectors are hardly separated, particles keep changing sector and the distribution is much wider than the exact one. Resampling starts near $t\approx0.6$, and the HMC moves after each resampling send copies of one particle into different sectors. After $t\approx0.85$ almost no particle changes column, the column heights change only through resampling, and they end on the black bars, the exact $P(Q)$.</p>
+        <div class="demo" id="demo-run">
+          <div class="pane-title"><span class="zh">图 3　一次采样运行：粒子在拓扑扇区之间（$L=16$，$\beta=24$，$N=1024$）</span><span class="en">Fig. 3　One sampling run: particles across topological sectors ($L=16$, $\beta=24$, $N=1024$)</span></div>
+          <div class="controls">
+            <button id="sec-play" class="play">play</button>
+            <input type="range" id="sec-frame" min="0" max="322" value="0" step="1" aria-label="path time" style="flex: 1 1 220px" />
+            <span id="sec-jumps" class="seg"><button data-jump="0">t=0</button><button data-jump="0.6">0.6</button><button data-jump="0.85">0.85</button><button data-jump="1">1</button></span>
+          </div>
+          <div id="sec-out" class="readout"></div>
+          <canvas id="sec-canvas" width="1120" height="320" class="sec-canvas"></canvas>
+          <svg id="sec-time" viewBox="0 0 600 92" class="plot"></svg>
+          <p class="caption zh">每个小方块是一个粒子，放在它此刻拓扑荷 $Q$ 所在的列里，列的高度就是该扇区的粒子数（灰色横线标出 200 到 800 个粒子）。红色方块是这一帧刚换了扇区的粒子。黑色横线是精确的 $P(Q)$ 对应的高度。下方是物理项耦合 $\beta_{\rm eff}(t)$，红色刻度为重采样步。</p>
+          <p class="caption en">Each square is a particle, placed in the column of its current charge $Q$, so the column height is the number of particles in that sector (grey lines at 200 to 800 particles). Red squares are particles that changed sector in this frame. Black bars mark the height for the exact $P(Q)$. Below is the physics-term coupling $\beta_{\rm eff}(t)$, with red ticks at resampling steps.</p>
+        </div>
+
+      <h2 id="results"><span class="zh">4 结果</span><span class="en">4 Results</span></h2>
+        <h3 id="r-transfer"><span class="zh">4.1 沿固定物理线：只在 $L=8$ 训练，结果都对</span><span class="en">4.1 Lines of constant physics: trained at $L=8$, correct everywhere</span></h3>
+        <p class="zh">固定 $\beta/L^2$ 相当于固定物理面积，沿线加大 $L$ 就是加细格点。第一条线 $\beta/L^2=3/32$ 从 $L=8$ 到 $32$，第二条线 $5/32$ 从 $L=8$ 到 $24$，所有点用同一个 $L=8$ 训练的模型。$N=4096$ 时两条线上所有点的拓扑磁化率与精确值的偏差都在 $1.4$ 个标准误差以内，对 $1/\beta$ 线性外推的截距是 $0.02256(17)$ 和 $0.01292(23)$，精确连续值是 $0.02275$ 和 $0.01311$（图 4）。粒子数太少时自归一化估计有偏，$L=8$、$\beta=9.6$ 上 $N=1024$ 的比值是 $0.934(14)$，$N=4096$ 是 $1.003(9)$。独立运行之间的离散看不出这种偏差，要改变 $N$ 来检查。</p>
+        <p class="en">Fixing $\beta/L^2$ fixes the physical area, so increasing $L$ along a line refines the lattice. The first line, $\beta/L^2=3/32$, runs from $L=8$ to $32$ and the second, $5/32$, from $L=8$ to $24$, all with the same model trained at $L=8$. With $N=4096$ the susceptibility agrees with the exact value within $1.4$ standard errors at every point, and linear fits in $1/\beta$ give intercepts $0.02256(17)$ and $0.01292(23)$ against exact continuum values $0.02275$ and $0.01311$ (Fig. 4). With too few particles the self-normalized estimate is biased. At $L=8$, $\beta=9.6$ the ratio is $0.934(14)$ for $N=1024$ and $1.003(9)$ for $N=4096$. The spread between independent runs does not reveal this bias, so $N$ has to be varied.</p>
+        <div class="demo" id="demo-lcp">
+          <div class="pane-title">
+            <span class="zh">图 4　沿固定物理线的拓扑磁化率</span><span class="en">Fig. 4　Topological susceptibility along the lines of constant physics</span>
+          </div>
+          <div class="controls"><span class="seg tabs" data-tabs="lcp">
+            <button data-tab="lcp-a" aria-pressed="true"><span class="zh">(a) 与精确值之比</span><span class="en">(a) ratio to exact</span></button>
+            <button data-tab="lcp-b" aria-pressed="false"><span class="zh">(b) 连续外推</span><span class="en">(b) continuum limit</span></button></span>
+          </div>
+          <div class="tab" id="lcp-a">
+            <div class="controls">
+              <label><span class="zh">线</span><span class="en">line</span> β/L²
+                <select id="lcp-line"><option value="3/32">3/32</option><option value="5/32">5/32</option></select></label>
+              <label><input type="checkbox" id="lcp-n1" checked /> N = 1024</label>
+              <label><input type="checkbox" id="lcp-n4" checked /> N = 4096</label>
+              <span id="lcp-out" class="readout"></span>
+            </div>
+            <svg id="lcp-svg" viewBox="0 0 560 320" class="plot"></svg>
+          </div>
+          <div class="tab" id="lcp-b" hidden>
+            <div class="controls">
+              <label><span class="zh">线</span><span class="en">line</span> β/L²
+                <select id="cont-line"><option value="3/32">3/32</option><option value="5/32">5/32</option></select></label>
+              <label><input type="checkbox" id="cont-n1" checked /> N = 1024</label>
+              <label><input type="checkbox" id="cont-n4" checked /> N = 4096</label>
+              <label><input type="checkbox" id="cont-ex" checked /> <span class="zh">精确值</span><span class="en">exact</span></label>
+              <span id="cont-out" class="readout"></span>
+            </div>
+            <svg id="cont-svg" viewBox="0 0 560 320" class="plot"></svg>
+          </div>
+          <p class="caption zh">(a) $\chi_{\rm top}$ 与精确值之比，点为独立运行的平均与标准误差，$N=1024$ 每点 18 次，$N=4096$ 每点 20 次。(b) $\beta\chi_{\rm top}$ 对 $1/\beta$ 的外推，实线是加权线性拟合，灰色虚线是精确的有限格距值，星号是精确连续值。</p>
+          <p class="caption en">(a) $\chi_{\rm top}$ relative to the exact value, means and standard errors over 18 runs per point for $N=1024$ and 20 for $N=4096$. (b) $\beta\chi_{\rm top}$ against $1/\beta$, with weighted linear fits (solid), exact finite-spacing values (grey dotted) and exact continuum values (stars).</p>
+        </div>
+
+        <h3 id="r-loops"><span class="zh">4.2 Wilson 圈：U(1) 和 SU(3)</span><span class="en">4.2 Wilson loops in U(1) and SU(3)</span></h3>
+        <p class="zh">$L=32$ 上 ASTRA 从 $1\times1$ 到 $4\times4$ 的 Wilson 圈都落在精确值上。热启动的参考 HMC 冻结在较大的 $|Q|$，大圈偏低，偏差随圈的大小和 $\beta$ 增大，$\beta=12$ 的 $4\times4$ 圈只有精确值的 $0.83$（图 5a）。同样的构造用到非阿贝尔群 $SU(3)$，模型以 $\beta=6$ 到 $16$ 为条件，只在 $L=8$ 上训练，直接用到 $L=16$ 和 $32$。面积不超过 $16$ 的矩形 Wilson 圈都符合精确的面积律，标准化偏差都在 $2.6$ 个标准误差以内（图 5b）。</p>
+        <p class="en">At $L=32$ the ASTRA Wilson loops from $1\times1$ to $4\times4$ all lie on the exact values. Reference HMC with a hot start freezes at large $|Q|$, and its large loops come out low by an amount that grows with loop size and $\beta$, down to $0.83$ of the exact value for the $4\times4$ loop at $\beta=12$ (Fig. 5a). The same construction carries over to the non-Abelian group $SU(3)$. The model is conditioned on $\beta=6$ to $16$, trained only at $L=8$ and applied directly at $L=16$ and $32$. Rectangular loops up to area $16$ follow the exact area law, with standardized deviations within $2.6$ standard errors (Fig. 5b).</p>
+        <div class="demo" id="demo-loops">
+          <div class="pane-title"><span class="zh">图 5　Wilson 圈</span><span class="en">Fig. 5　Wilson loops</span></div>
+          <div class="controls"><span id="loops-sys" class="seg">
+            <button data-v="u1" aria-pressed="true">U(1), L = 32</button>
+            <button data-v="su3" aria-pressed="false">SU(3), L = 16 / 32</button></span>
+          </div>
+          <div class="controls" id="loops-u1ctl">
+            <span class="lab">β</span><span id="loops-beta-u1" class="seg"><button data-v="7" aria-pressed="false">7</button><button data-v="8" aria-pressed="false">8</button><button data-v="10" aria-pressed="false">10</button><button data-v="12" aria-pressed="true">12</button></span>
+            <span id="loops-view" class="seg"><button data-v="ratio" aria-pressed="true"><span class="zh">与精确值之比</span><span class="en">ratio to exact</span></button><button data-v="abs" aria-pressed="false"><span class="zh">绝对值</span><span class="en">absolute</span></button></span>
+          </div>
+          <div class="controls" id="loops-su3ctl" hidden>
+            <span class="lab">β</span><span id="loops-beta-su3" class="seg"><button data-v="6" aria-pressed="false">6</button><button data-v="12" aria-pressed="true">12</button><button data-v="16" aria-pressed="false">16</button></span>
+            <span id="loops-L" class="seg"><button data-v="all" aria-pressed="true">L = 16 + 32</button><button data-v="16" aria-pressed="false">16</button><button data-v="32" aria-pressed="false">32</button></span>
+          </div>
+          <div id="loops-out" class="readout"></div>
+          <svg id="loops-svg" viewBox="0 0 600 290" class="plot"></svg>
+          <p class="caption zh">$U(1)$：$L=32$ 上 ASTRA（实心圆）与 64 条热启动参考 HMC 链（空心方块）的 $r\times r$ Wilson 圈。$SU(3)$：模型只在 $L=8$ 上训练，$L=16$ 和 $32$ 上各 64 次运行，纵轴为相对精确值的标准化偏差，灰带为一倍和两倍标准误差。同一 $(L,\beta)$ 的偏差一起移动，因为所有圈来自同一批运行。</p>
+          <p class="caption en">$U(1)$: $r\times r$ Wilson loops at $L=32$ from ASTRA (filled circles) and 64 reference HMC chains with a hot start (open squares). $SU(3)$: model trained only at $L=8$, 64 runs each at $L=16$ and $32$, plotted as standardized deviations from the exact values with bands at one and two standard errors. Within one $(L,\beta)$ the deviations shift together, because all loops come from the same runs.</p>
+        </div>
+
+        <h3 id="r-residual"><span class="zh">4.3 学习残差带来的是效率</span><span class="en">4.3 What the learned residual buys is efficiency</span></h3>
+        <p class="zh">未训练 ASTRA 把学习残差设为零，其余完全相同，它的 $P(Q)$ 也是对的，这正是 SMC 修正的作用。差别在效率。$N=1024$ 时，完整 ASTRA 每次运行存活的初始祖先中位数在 $(L,\beta)=(16,24)$ 约为 $200$，在 $(32,12)$ 约为 $110$，未训练 ASTRA 只有约 $30$ 和 $20$（图 6a）。沿固定物理线，存活祖先的比例大致按 $1/V$ 下降（图 6b），因为每次运行的重采样次数随体积增长，所以固定精度需要的粒子数大致随体积线性增长。</p>
+        <p class="en">Untrained ASTRA sets the learned residual to zero and keeps everything else. Its $P(Q)$ is also correct, which is what the SMC correction guarantees. The difference is efficiency. With $N=1024$ the median number of surviving initial ancestors per run is about $200$ at $(L,\beta)=(16,24)$ and $110$ at $(32,12)$ for full ASTRA, against about $30$ and $20$ for untrained ASTRA (Fig. 6a). Along the lines of constant physics the surviving fraction falls roughly as $1/V$ (Fig. 6b), because the number of resampling steps per run grows with the volume, so the particle number needed for fixed precision grows roughly linearly with the volume.</p>
+        <div class="demo" id="demo-anc">
+          <div class="pane-title"><span class="zh">图 6　存活祖先</span><span class="en">Fig. 6　Surviving ancestors</span></div>
+          <svg id="anc-svg" viewBox="0 0 600 270" class="plot"></svg>
+          <p class="caption zh">(a) 每次运行存活的初始祖先数，点为单次运行（各 16 次，$N=1024$），横线与数字为中位数。(b) 沿两条固定物理线的存活祖先比例 $N_{\rm anc}/N$，虚线为 $1/V$。</p>
+          <p class="caption en">(a) Surviving initial ancestors per run, dots for single runs (16 each, $N=1024$), bars and numbers for medians. (b) Surviving fraction $N_{\rm anc}/N$ along the two lines of constant physics, with $1/V$ dashed.</p>
+        </div>
+
+        <p class="zh">图 7 是同一个点上的两次采样运行，只差学习残差。未训练 ASTRA 的权重退化得早，从 $t\approx0.14$ 起就开始重采样，一共 $33$ 次，最后只剩 $29$ 个祖先。ASTRA 到 $t\approx0.62$ 才第一次重采样，一共 $8$ 次，留下 $207$ 个祖先。</p>
+        <p class="en">Fig. 7 shows two sampling runs at the same point that differ only in the learned residual. The weights of untrained ASTRA degenerate early, resampling starts at $t\approx0.14$ and happens $33$ times, and $29$ ancestors are left at the end. ASTRA first resamples at $t\approx0.62$, resamples $8$ times and keeps $207$ ancestors.</p>
+        <div class="demo" id="demo-pair">
+          <div class="pane-title"><span class="zh">图 7　同一条路径，有无学习残差（$L=16$，$\beta=24$，$N=1024$）</span><span class="en">Fig. 7　The same path with and without the learned residual ($L=16$, $\beta=24$, $N=1024$)</span></div>
+          <div class="controls">
+            <button id="pair-play" class="play">play</button>
+            <input type="range" id="pair-frame" min="0" max="256" value="0" step="1" aria-label="path time" style="flex: 1 1 200px" />
+            <span id="pair-out" class="readout"></span>
+          </div>
+          <div class="pair-wrap">
+            <figure><div class="pair-lab" style="color: #1b8a7a">ASTRA</div><canvas id="pair-a" width="320" height="320"></canvas><figcaption id="pair-ra"></figcaption></figure>
+            <figure><div class="pair-lab" style="color: #c4861f"><span class="zh">未训练 ASTRA</span><span class="en">untrained ASTRA</span></div><canvas id="pair-u" width="320" height="320"></canvas><figcaption id="pair-ru"></figcaption></figure>
+          </div>
+          <svg id="pair-svg" viewBox="0 0 600 150" class="plot"></svg>
+          <p class="caption zh">上：$1024$ 个粒子按初始祖先着色，同色的方块来自同一个 $t=0$ 粒子。下：存活的初始祖先数随路径时间的变化（青绿为 ASTRA，橙色为未训练 ASTRA），刻度为各自的重采样步。</p>
+          <p class="caption en">Top: the $1024$ particles colored by initial ancestor, so squares of one color descend from the same particle at $t=0$. Bottom: surviving initial ancestors against path time (teal ASTRA, orange untrained ASTRA), with ticks at each run's resampling steps.</p>
+        </div>
+
+        <h3 id="r-dw"><span class="zh">4.4 双势阱：训练中保住模式</span><span class="en">4.4 Double well: keeping modes in training</span></h3>
+        <p class="zh">二维非对称双势阱把模式概率和阱内形状分开，右阱的精确概率是 $P_R=0.8153$。这里没有物理项，中间密度里与模型无关的部分是一个不含目标信息的高斯，学习残差以因子 $e^{\mathcal E_\theta}$ 乘在它上面。从头训练时，用路径空间反向 KL 训练的 5 个模型中有 3 个塌缩到右阱，ASTRA 的 5 个模型都保住了两个阱，和在精确样本上用同一损失拟合一样（图 8a）。这个机制只保住修正后的组态还能到达的阱。先只在右阱组态上拟合的 5 个模型按训练算法继续训练仍然塌缩，让 $10\%$ 的训练路径只沿高斯的漂移走，并按这个混合精确加权（防御性混合重要性抽样，Hesterberg 1995），5 个模型全部找回左阱（图 8b）。</p>
+        <p class="en">A two-dimensional asymmetric double well separates mode probabilities from the shape inside each well, and the exact probability of the right well is $P_R=0.8153$. There is no physics term here. The model-independent part of the intermediate density is a Gaussian with no target information, and the learned residual multiplies it as the factor $e^{\mathcal E_\theta}$. Trained from scratch, 3 of 5 models trained by reverse KL in path space collapse to the right well, while all 5 ASTRA models keep both wells, as does the same loss on exact samples (Fig. 8a). The mechanism keeps only wells that the corrected configurations still reach. Five models first fitted to right-well configurations stay collapsed under the training algorithm, and when $10\%$ of the training paths follow the Gaussian drift alone and every path is weighted exactly by this mixture (defensive mixture importance sampling, Hesterberg 1995), all five regain the left well (Fig. 8b).</p>
+        <div class="demo" id="demo-dwr">
+          <div class="pane-title"><span class="zh">图 8　双势阱的模式覆盖</span><span class="en">Fig. 8　Mode coverage in the double well</span></div>
+          <div class="controls"><span id="dwr-mode" class="seg">
+            <button data-v="scratch" aria-pressed="true"><span class="zh">(a) 从头训练</span><span class="en">(a) from scratch</span></button>
+            <button data-v="recover" aria-pressed="false"><span class="zh">(b) 丢了左阱的模型</span><span class="en">(b) models that lost the left well</span></button></span>
+            <label><input type="checkbox" id="dwr-runs" checked /> <span class="zh">显示单次运行</span><span class="en">show single runs</span></label>
+          </div>
+          <div id="dwr-out" class="readout"></div>
+          <svg id="dwr-svg" viewBox="0 0 600 280" class="plot"></svg>
+          <p class="caption zh">每个模型的平均右阱概率（大点）与单次 $N=1024$ 运行（小点），虚线为精确值。(a) 从头训练的 5 个模型。(b) 先只在右阱组态上拟合的模型，继续训练时没有或有 $10\%$、$25\%$ 的高斯路径。</p>
+          <p class="caption en">Mean right-well probability of each model (large dots) and single runs of $N=1024$ (small dots), with the exact value dashed. (a) Five models trained from scratch. (b) Models first fitted to right-well configurations, trained on with no, $10\%$ or $25\%$ Gaussian paths.</p>
+        </div>
+
+        <p class="zh">图 9 是训练中回放缓冲区里两个阱的比例，也就是力回归看到的数据。从头训练的 ASTRA 缓冲区几轮内就稳定在精确比例附近。只在右阱上预训练的模型，缓冲区里始终没有左阱组态，训练无从纠正。加入 $10\%$ 高斯路径后，第一轮就有左阱组态进入缓冲区，此后稳定在精确比例。</p>
+        <p class="en">Fig. 9 shows the share of the two wells in the replay buffer during training, which is the data force regression sees. The buffer of ASTRA trained from scratch settles near the exact share within a few rounds. For models pretrained on the right well, the buffer never holds a left-well configuration, so training has nothing to correct. With $10\%$ Gaussian paths, left-well configurations enter the buffer in the first round and the share then stays at the exact value.</p>
+        <div class="demo" id="demo-dw2">
+          <div class="pane-title"><span class="zh">图 9　双势阱的回放缓冲区随训练轮次的变化</span><span class="en">Fig. 9　The double-well replay buffer over training rounds</span></div>
+          <div class="controls">
+            <button id="dw2-play" class="play">play</button>
+            <input type="range" id="dw2-round" min="0" max="20" value="0" step="1" aria-label="training round" style="flex: 1 1 200px" />
+            <span id="dw2-out" class="readout"></span>
+          </div>
+          <svg id="dw2-svg" viewBox="0 0 600 368" class="plot"></svg>
+          <p class="caption zh">左：缓冲区的两阱比例，阱内形状画成精确分布（虚线），只有两阱的相对高度来自数据（5 个模型的平均）。右：每个模型缓冲区中右阱的比例，虚线为精确值 $P_R=0.8153$。三行分别对应图 8a 的 ASTRA，以及图 8b 中只用训练算法和加 $10\%$ 高斯路径的模型。</p>
+          <p class="caption en">Left: the share of the two wells in the buffer, drawn with the exact in-well shape (dashed), so only the relative height of the wells comes from the data (mean of five models). Right: right-well fraction in the buffer of each model, with the exact $P_R=0.8153$ dashed. The rows are the ASTRA models of Fig. 8a and the models of Fig. 8b trained with the training algorithm alone and with $10\%$ Gaussian paths.</p>
+        </div>
+
+      <h2 id="next"><span class="zh">5 下一步</span><span class="en">5 Next steps</span></h2>
+        <p class="zh">下一步是测量粒子数随体积增长的标度，并推广到四维 $SU(3)$ 规范理论、具有拓扑扇区的连续自旋系统（$O(3)$ 和 $CP^{N-1}$ 模型），以及通过与规范链接一起输运的赝费米子场引入动力学费米子。</p>
+        <p class="en">The next steps are to measure how this number grows with the volume, and to extend the construction to four-dimensional $SU(3)$ gauge theory, to continuous spin systems with topological sectors such as the $O(3)$ and $CP^{N-1}$ models, and to dynamical fermions through pseudofermion fields transported together with the gauge links.</p>
+
+      <p class="byline"><span class="zh">论文：<a href="https://arxiv.org/abs/2611.41356">ASTRA: Action-based stochastic transport for lattice field theory，arXiv:2611.41356</a>。</span><span class="en">Paper: <a href="https://arxiv.org/abs/2611.41356">ASTRA: Action-based stochastic transport for lattice field theory, arXiv:2611.41356</a>.</span></p>
+    </main>
+    <script src="app.js"></script>
+    <script src="demo.js"></script>
+  </body>
+</html>
