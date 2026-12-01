@@ -27,28 +27,27 @@
       </div>
     </header>
     <main>
-      <p class="byline">Moxian Qian · <span class="zh">首发</span><span class="en">first posted</span> <time datetime="2026-11-15">2026-11-15</time> · <span class="zh">更新</span><span class="en">updated</span> <time datetime="2026-11-23">2026-11-23</time></p>
+      <p class="byline">Moxian Qian · <span class="zh">首发</span><span class="en">first posted</span> <time datetime="2026-11-15">2026-11-15</time> · <span class="zh">更新</span><span class="en">updated</span> <time datetime="2026-12-01">2026-12-01</time></p>
       <p class="article-links">
         <a href="https://arxiv.org/abs/2607.15682"><span class="zh">NHMC 预印本</span><span class="en">NHMC preprint</span></a> ·
         <a href="/assets/blog/sps/"><span class="zh">SPS 博客</span><span class="en">SPS blog</span></a>
       </p>
 
       <h1>
-        <span class="zh">学习路径上的往返更新：接受率与自相关</span
-        ><span class="en">Metropolis updates on learned round trips: acceptance and autocorrelation</span>
+        <span class="zh">学习路径上的往返更新：可预测的接受率与迁移</span
+        ><span class="en">Metropolis updates on learned round trips: predictable acceptance and transfer</span>
       </h1>
       <p class="lede zh">
         在二维 $\phi^4$ 模型中，格点体积增大时，学习路径的重要性权重集中到少数样本上。因此我们不再对整条路径重加权，而是沿学习路径回退到一个中间场，再从它正向生成新构型，由
         Metropolis 判断接受与否。这样的往返更新对任何训练好的模型都保持目标分布，模型训练得不好只会降低接受率。路径来自我们的采样器 NHMC（神经非平衡哈密顿蒙特卡洛）。往返更新的接受率可以在运行之前由条件功方差通过
-        erfc 预测，自相关时间由接受率决定，近似为 $C(1/\alpha-1/2)$。同一关系还能预测迁移。把在 $L=16$ 上训练的模型冻结后直接用到 $L=64$，远离临界时实测接受率与预测的差别多在 10% 以内。把冻结的 $64\times8$ 模型迁移到 $512\times8$，单向指数平均已经偏离参考，而用往返链提供反向记录的 BAR 仍给出准确的自由能。在临界区，按每次更新计，往返更新在所测尺寸上比哈密顿蒙特卡洛（HMC）去相关更快，但随体积增长得更快。于是临界慢化表现为对路径长度的要求。
+        erfc 预测，自相关时间由接受率决定，近似为 $C(1/\alpha-1/2)$。同一关系还能预测迁移。把在 $L=16$ 上训练的模型冻结后直接用到 $L=24$ 到 64，磁化、磁化率与 Binder 比仍与参考值一致，远离临界时实测接受率与预测相差不超过 30%。把冻结的 $64\times8$ 模型迁移到 $512\times8$，单向指数平均已经偏离参考，而用往返链提供反向记录的 BAR 仍给出准确的自由能。在临界附近，以经过的阶段数计，完整往返的自相关时间不到同一模型独立提议的八分之一，但保持接受率所需的阶段数约按 $V^{1.25}$ 增长。于是临界慢化表现为对路径长度的要求。
       </p>
       <p class="lede en">
         In 2D $\phi^4$, importance weights of learned paths concentrate on a few samples as the volume grows. We therefore stop reweighting whole
         paths. Instead we walk a learned path back to an intermediate field, walk forward to a new configuration, and let a Metropolis test decide.
         These round trips preserve the target distribution for any trained model, and a poorly trained model only lowers the acceptance. The paths come from our sampler NHMC (neural nonequilibrium Hamiltonian Monte Carlo).
         The acceptance of a round trip can be predicted before running from the conditional work variance through erfc, and the autocorrelation time
-        follows from the acceptance, roughly as $C(1/\alpha-1/2)$. The same relation predicts transfer. A model trained at $L=16$ and run frozen at $L=64$ stays mostly within 10% of the predicted acceptance away from criticality. After a frozen $64\times8$ model is transferred to $512\times8$, the one-sided exponential averages have drifted, while BAR with reverse records from round-trip chains still gives accurate free energies. Near criticality and per update, round trips decorrelate faster than
-        Hamiltonian Monte Carlo (HMC) at the measured sizes but grow faster with volume. Critical slowing down thus appears as a requirement on the path length.
+        follows from the acceptance, roughly as $C(1/\alpha-1/2)$. The same relation predicts transfer. A model trained at $L=16$ and run frozen at $L=24$ to 64 still reproduces the reference magnetization, susceptibility and Binder ratio, and away from criticality its acceptance stays within 30% of the prediction. After a frozen $64\times8$ model is transferred to $512\times8$, the one-sided exponential averages have drifted, while BAR with reverse records from round-trip chains still gives accurate free energies. Near criticality and counted in stages, the autocorrelation time of full round trips is less than one eighth of that of independent proposals from the same model, but the number of stages needed to keep the acceptance grows roughly as $V^{1.25}$. Critical slowing down thus appears as a requirement on the path length.
       </p>
 
       <nav class="toc">
@@ -71,7 +70,7 @@
           </p>
           <p>
             我们以二维 $\phi^4$ 理论为测试对象。它是 $L\times L$ 格点上的实标量场，体积 $V=L^2$。耦合 $\kappa$ 控制场的有序程度。$\kappa$
-            小时，场在零附近涨落。$\kappa$ 增大到 $0.265$–$0.27$ 附近时经过临界点。再往上进入破缺相，磁化 $m$（场的格点平均）
+            小时，场在零附近涨落。$\kappa$ 增大到 $\kappa_c\approx0.2705$ 时经过临界点。再往上进入破缺相，磁化 $m$（场的格点平均）
             通常在正值或负值附近涨落。我们关心它的大小 $|m|$ 和符号 $\operatorname{sign}(m)$。作用量和参数见附录。
           </p>
           <h3>机器学习：权重退化</h3>
@@ -98,7 +97,7 @@
           </p>
           <p>
              Our test bed is 2D $\phi^4$ theory. It is a real scalar field on an $L\times L$ lattice with volume $V=L^2$. The coupling $\kappa$ controls how
-            ordered the field is. At small $\kappa$ the field fluctuates around zero. Near $\kappa\approx0.265$–$0.27$ it passes the critical point.
+            ordered the field is. At small $\kappa$ the field fluctuates around zero. Near $\kappa_c\approx0.2705$ it passes the critical point.
             Beyond that it enters the broken phase, where the magnetization $m$ (the lattice average of the field) usually fluctuates around a positive or a negative value. We follow its size $|m|$
             and its sign $\operatorname{sign}(m)$. The action and parameters are in the Appendix.
           </p>
@@ -108,7 +107,7 @@
             weight concentration.
           </p>
           <p>
-             In his October 2026 blog post
+             In an October 2026 blog post
             <a href="https://yuanqidu.github.io/blog/pushing-probabilistic-ml-out-of-equilibrium/"
               >Pushing Probabilistic Machine Learning Out of Equilibrium</a
             >, Yuanqi Du discusses the difficulty that weight degeneracy poses for large systems.
@@ -197,7 +196,7 @@
             <a href="https://doi.org/10.1007/BF00162521">Liu 1996</a>).
           </p>
           <p>
-            The holding comes from how the update is built, not from the paths.  Detailed balance
+            The holding comes from how the update is built, not from the paths. Detailed balance
             only guarantees the target distribution. How fast the chain decorrelates depends on how the update is built.
           </p>
 
@@ -296,7 +295,8 @@
             这里 $a$ 是第 $s$ 段之后正向路径用到的随机数（如动量），$b$ 是从 $x$ 退回 $u_s$ 的反向记录。$f_{\theta,s}$ 和 $r_{\theta,s}$
             是这几段正反转移密度的乘积。新记录中 $x$ 换成 $y$。整个判断只用到作用量和实际的转移概率，不需要 $Z$。$T$ 是模型的总转移段数，$s$ 是回退阶段，重新采样的段数为
             $d=T-s$。$s=0$ 时回到路径起始层，称为完整往返（RT）。$s&gt;0$ 时称为截断往返（pRT）。这种回退再返回的结构与
-            <a href="https://doi.org/10.1007/BF00143556">Neal 1996</a> 的 tempered transitions 相关。
+            <a href="https://doi.org/10.1007/BF00143556">Neal 1996</a> 的 tempered transitions 相关。与本文同期的
+            <a href="https://arxiv.org/abs/2607.11631">MAD-Path（Chen, Liu &amp; Yang 2026）</a>也在扩散路径上构造了带 Metropolis 判断的往返更新。
             回退得到的中间场依赖当前构型，所以往返更新不是独立提议。
           </p>
           <p>
@@ -332,7 +332,8 @@
             $f_{\theta,s}$ and $r_{\theta,s}$ are the products of the forward and reverse transition densities of these stages. In the new record $x$ is replaced by $y$. The test uses only the action
             and the actual transition probabilities, not $Z$. $T$ is the total number of model stages, $s$ is the turning stage, and $d=T-s$ is the
             number of redrawn stages. Returning to the initial layer ($s=0$) gives a full round trip (RT). A turning stage $s&gt;0$ gives a truncated round trip (pRT).
-            This backward-then-forward structure is related to <a href="https://doi.org/10.1007/BF00143556">Neal 1996</a>'s tempered transitions. The
+            This backward-then-forward structure is related to <a href="https://doi.org/10.1007/BF00143556">Neal 1996</a>'s tempered transitions.
+            Concurrently with this work, <a href="https://arxiv.org/abs/2607.11631">MAD-Path (Chen, Liu &amp; Yang 2026)</a> builds Metropolis-adjusted round trips along diffusion paths. The
             intermediate field depends on the current configuration, so a round trip is not an independent proposal.
           </p>
           <p>
@@ -597,11 +598,11 @@
           </div>
           <svg id="law-svg" viewBox="0 0 560 360" class="plot"></svg>
           <p class="caption zh">
-            左：高斯近似 $\alpha_{\rm G}(\sigma)$ 曲线与滑块位置。自相关读数按 $C=1.18$ 估计。右：7
+            左：高斯近似 $\alpha_{\rm G}(\sigma)$ 曲线与滑块位置。自相关读数按 $C=1.19$ 估计。右：7
             组原生模型（$L=8$、12、16）的预测与实测接受率。圆为完整往返，方为截断往返（$s=12$），虚线为 $y=x$。悬停查看数值。
           </p>
           <p class="caption en">
-            Left: the Gaussian approximation $\alpha_{\rm G}(\sigma)$ and slider position. The autocorrelation readout uses $C=1.18$. Right: predicted versus measured acceptance for the 7 native models ($L=8$, 12, 16). Circles are
+            Left: the Gaussian approximation $\alpha_{\rm G}(\sigma)$ and slider position. The autocorrelation readout uses $C=1.19$. Right: predicted versus measured acceptance for the 7 native models ($L=8$, 12, 16). Circles are
             full round trips, squares truncated round trips ($s=12$), and the dashed line is $y=x$. Hover for values.
           </p>
         </div>
@@ -609,8 +610,8 @@
           <h3>自相关与接受率</h3>
           <p>
             图 5 将每组 $(L,\kappa)$ 的实测 $\tau_{\rm int}$ 与第 5 节的基准 $1/\alpha-1/2$
-            对照。在 $L=4$–$16$、13 个耦合的 74 组原生模型上，取对数比的中位数得到完整往返的 $C\approx1.18$，对数残差约 15%。path-IMH
-            在临界附近的大格点上远在基准之上。在 $L=16$、$\kappa=0.27$，两者的平均接受率相近（0.13 与 0.14），path-IMH 的自相关时间却超过完整往返的 18 倍（不低于 180，完整往返为 9.6）。
+            对照。在 $L=4$–$16$、13 个耦合的 74 组原生模型上，取对数比的中位数得到完整往返的 $C\approx1.19$，对数残差约 16%。path-IMH
+            在临界附近的大格点上远在基准之上。在 $L=16$、$\kappa=0.27$，两者的平均接受率相近（0.13 与 0.14），path-IMH 的自相关时间却不低于 176，完整往返为 10.0。两种更新每次经过的阶段数不同，path-IMH 为 $T$，完整往返为 $2T$。按经过的阶段数计，完整往返的优势仍超过八倍。$C$ 略大于 1，与接受概率随构型变化一致。从构型 $x$ 出发的平均接受率记为 $\alpha(x)$，若每次接受都给出独立样本，自相关时间为 $\mathbb E_\pi[1/\alpha(x)]-1/2$，它不小于 $1/\bar\alpha-1/2$。
           </p>
         </div>
         <div class="en">
@@ -618,9 +619,8 @@
           <p>
              Fig. 5 places the measured $\tau_{\rm int}$ of every $(L,\kappa)$
             against the benchmark $1/\alpha-1/2$ of Section 5. Over 74 native models at $L=4$–$16$ and 13 couplings, the median log ratio gives
-            $C\approx1.18$ for full round trips, with an rms log residual of about 15%.  Path-IMH lies far above the benchmark on large lattices near criticality. At $L=16$,
-            $\kappa=0.27$ the two have about the same mean acceptance (0.13 and 0.14), yet the path-IMH autocorrelation time is more than 18 times
-            that of full round trips (at least 180, against 9.6).
+            $C\approx1.19$ for full round trips, with an rms log residual of about 16%.  Path-IMH lies far above the benchmark on large lattices near criticality. At $L=16$,
+            $\kappa=0.27$ the two have about the same mean acceptance (0.13 and 0.14), yet the path-IMH autocorrelation time is at least 176, against 10.0 for full round trips. The two updates pass through different numbers of stages, $T$ for path-IMH and $2T$ for a full round trip. Counted in stages, full round trips are still more than eight times faster. That $C$ is slightly above 1 is consistent with an acceptance probability that varies with the configuration. If $\alpha(x)$ is the mean acceptance from configuration $x$ and every acceptance gives an independent sample, the autocorrelation time is $\mathbb E_\pi[1/\alpha(x)]-1/2$, which is not smaller than $1/\bar\alpha-1/2$.
           </p>
         </div>
         <div class="demo" id="demo-imh">
@@ -630,12 +630,12 @@
           <svg id="imh-svg" viewBox="0 0 560 300" class="plot"></svg>
           <p class="caption zh">
             横轴 $1/\alpha-1/2$ 是以固定概率独立刷新样本的理想基准，纵轴为实测 $\tau_{\rm int}(|m|)$。每个点是一组 $(L,\kappa)$，$L=4$–$16$、13
-            个耦合。实线为 $\tau=1.18\,(1/\alpha-1/2)$。带箭头的点为下界。
+            个耦合。实线为 $\tau=1.19\,(1/\alpha-1/2)$。带箭头的点为下界。
           </p>
           <p class="caption en">
             The horizontal axis $1/\alpha-1/2$ is the ideal benchmark for independent refreshment with constant probability. The vertical axis is the
             measured $\tau_{\rm int}(|m|)$. Each point is one $(L,\kappa)$, with $L=4$–$16$ and 13 couplings. The solid line is
-            $\tau=1.18\,(1/\alpha-1/2)$. Points with arrows are lower bounds.
+            $\tau=1.19\,(1/\alpha-1/2)$. Points with arrows are lower bounds.
           </p>
         </div>
         <div class="zh">
@@ -696,7 +696,13 @@
             pred}=\frac{4\,[\operatorname{erfc}^{-1}(\alpha_*)]^2}{c_s}.$$
           </p>
           <p>
-            图 8 的预测线只用 $L=16$ 定出。它们给出了更大格点上接受率随体积下降的走势。pRT 比 RT 下降得慢得多。从 $L=24$ 到 64，远离临界的 $\kappa=0.24$ 与 $0.30$ 上，长链测得的接受率与预测相差不超过 30%，多数在 10% 以内。在 $\kappa=0.27$，迁移后的接受率低于预测，差距随尺寸增大。$L=48$ 与 64 的 pRT 分别约为预测的 0.53 与 0.30，所以临界附近接受率比这一关系下降得更快。
+            图 8 的预测线只用 $L=16$ 定出。它们给出了更大格点上接受率随体积下降的走势。pRT 比 RT 下降得慢得多。从 $L=24$ 到 64，远离临界的 $\kappa=0.24$ 与 $0.30$ 上，长链测得的接受率与预测相差不超过 30%。在 $\kappa=0.27$，迁移后的接受率低于预测，差距随尺寸增大。$L=48$ 与 64 的 pRT 分别约为预测的 0.53 与 0.30，所以临界附近接受率比这一关系下降得更快。破缺相 $\kappa=0.30$ 的完整往返看起来也与预测相符，但这是两种效应的抵消。冻结模型的每格点条件功方差在 $L=32$ 已增大到 $L=16$ 的约 2.1 倍，按它预测的接受率只有约 0.004。实测是 0.036，因为固定中间场后的功分布有很重的尾巴（超额峰度约 50），平均方差高估了接受率的下降。这种一致不能外推到更大的格点。截断往返的每格点方差几乎不随尺寸变化，它的预测才是可靠的。
+          </p>
+          <p>
+            冻结模型给出的观测量仍然正确。在 $0.20\le\kappa\le0.30$ 的 11 个耦合上，我们把 $L=24$ 到 64 的 $\langle|m|\rangle$、磁化率 $\chi$ 和 Binder 比 $U_4$（磁化四阶矩与二阶矩平方之比构成的累积量）与 HMC 和 Wolff 参考比较。198 个值中 92% 的标准化偏差满足 $|z|\le2$。$L=48$ 与 64 只运行截断往返。
+          </p>
+          <p>
+            迁移的极限由关联长度决定。$\kappa\le0.26$ 时，二阶矩关联长度 $\xi_2$ 在 $L\ge16$ 后不再随 $L$ 变化，最大约 3.6 个格距。冻结模型在更大的格点上遇到的局部涨落与训练时相同，每格点条件功方差从 $L=16$ 到 64 变化不超过 4%。$\kappa=0.27$ 时 $\xi_2$ 从 $L=16$ 的约 11 增到 $L=64$ 的约 29。大格点上出现训练尺寸没有的长波涨落，完整往返的每格点方差在 $L=64$ 增到约 1.9 倍，截断往返增加约 18%。训练尺寸也不能太小。在 $\kappa=0.27$，从 $L_{\rm src}=12$ 和 16 迁移的截断往返，自相关时间接近在目标尺寸上直接训练的模型。从 $L_{\rm src}=4$ 迁移时，路径权重集中到少数路径上，自相关时间长得多。
           </p>
         </div>
         <div class="en">
@@ -713,7 +719,13 @@
             pred}=\frac{4\,[\operatorname{erfc}^{-1}(\alpha_*)]^2}{c_s}.$$
           </p>
           <p>
-            In Fig. 8 the prediction lines are fixed at $L=16$ alone. They capture how acceptance falls with volume on larger lattices. pRT falls much more slowly than RT. From $L=24$ to 64, away from criticality at $\kappa=0.24$ and $0.30$, the long-chain acceptances differ from the prediction by at most 30%, mostly by less than 10%. At $\kappa=0.27$ the transferred acceptance falls below the prediction, increasingly with size. The pRT acceptance at $L=48$ and 64 reaches about 0.53 and 0.30 of the prediction, so near criticality the acceptance falls faster than this relation.
+            In Fig. 8 the prediction lines are fixed at $L=16$ alone. They capture how acceptance falls with volume on larger lattices. pRT falls much more slowly than RT. From $L=24$ to 64, away from criticality at $\kappa=0.24$ and $0.30$, the long-chain acceptances differ from the prediction by at most 30%. At $\kappa=0.27$ the transferred acceptance falls below the prediction, increasingly with size. The pRT acceptance at $L=48$ and 64 reaches about 0.53 and 0.30 of the prediction, so near criticality the acceptance falls faster than this relation. In the broken phase at $\kappa=0.30$ full round trips also seem to follow the prediction, but this comes from two effects that cancel. The per-site conditional work variance of the frozen model at $L=32$ is already about 2.1 times its $L=16$ value, which would predict an acceptance of only about 0.004. The measured value is 0.036, because the work distribution at a fixed intermediate field has a heavy tail (excess kurtosis about 50), so the mean variance overstates the drop. This agreement cannot be extrapolated to larger lattices. For truncated round trips the per-site variance hardly changes with size, and their prediction is the reliable one.
+          </p>
+          <p>
+            The observables of frozen models remain correct. At 11 couplings in $0.20\le\kappa\le0.30$ we compare $\langle|m|\rangle$, the susceptibility $\chi$ and the Binder ratio $U_4$ (a cumulant built from the ratio of the fourth moment of the magnetization to the squared second moment) at $L=24$ to 64 with HMC and Wolff references. Of the 198 values, 92% have a standardized deviation $|z|\le2$. At $L=48$ and 64 we run only truncated round trips.
+          </p>
+          <p>
+            The limit of transfer is set by the correlation length. For $\kappa\le0.26$ the second-moment correlation length $\xi_2$ no longer changes with $L$ for $L\ge16$, with a maximum of about 3.6 lattice spacings. On larger lattices the frozen model meets the same local fluctuations as in training, and the per-site conditional work variance changes by at most 4% from $L=16$ to 64. At $\kappa=0.27$, $\xi_2$ grows from about 11 at $L=16$ to about 29 at $L=64$. Larger lattices contain long-wavelength fluctuations that are absent at the training size, and the per-site variance of full round trips grows by a factor of about 1.9 at $L=64$, that of truncated round trips by about 18%. The training size cannot be too small either. At $\kappa=0.27$, truncated round trips transferred from $L_{\rm src}=12$ and 16 come close to the autocorrelation of models trained directly at the target size. Transferred from $L_{\rm src}=4$, the path weights concentrate on a few paths and the autocorrelation time is much longer.
           </p>
         </div>
         <div class="demo">
@@ -747,18 +759,18 @@
           </p>
         </div>
         <div class="zh">
-          <h3>和 HMC 比：自相关随耦合的变化</h3>
+          <h3>参考算法：自相关随耦合的变化</h3>
           <p>
-            图 9 给出各格点尺寸上 $\tau_{\rm int}$ 随耦合的变化。HMC 和 Wolff 团簇算法作为无需训练的参考（设置见附录）。自相关时间以各算法的一次更新为单位。临界附近，HMC 的 $|m|$ 自相关明显增大。按每次更新计，在 $L=16$、$\kappa=0.27$，完整往返（RT）为 9.6，HMC 为 67。但 RT 的自相关随体积增长得更快。在 $\kappa=0.27$、$L=8$–$16$ 上，完整往返的 $\tau_{\rm int}(|m|)$ 约按 $L^{2.3}$ 增长，HMC 约按 $L^{1.5}$，Wolff 约按 $L^{0.4}$。远离临界时，HMC 的自相关几乎不随 $L$ 变化，两者在 $L=16$ 附近已相当。
+            图 9 给出各格点尺寸上 $\tau_{\rm int}$ 随耦合的变化。HMC 和 Wolff 团簇算法作为无需训练的参考（设置见附录）。自相关时间以各算法的一次更新为单位。各算法一次更新的计算量不同，HMC 参考使用固定的轨迹参数（附录），所以这里不按每次更新比较快慢。按力的计算次数在固定 $\xi/L$ 的物理线上与 HMC 比较，是下一步的工作。图中可以比较的是体积依赖。在 $\kappa=0.27$、$L=8$–$16$ 上，完整往返的 $\tau_{\rm int}(|m|)$ 约按 $L^{2.3}$ 增长，HMC 约按 $L^{1.5}$，Wolff 约按 $L^{0.4}$。
           </p>
           <p>
             $\operatorname{sign}(m)$ 的快速翻转有一部分来自 NHMC 中的随机全局 $\mathbb Z_2$ 翻转。HMC 参考链没有这一步。$|m|$ 不受这一翻转影响，它的自相关更直接地反映学到的路径。
           </p>
         </div>
         <div class="en">
-          <h3>Against HMC: autocorrelation versus coupling</h3>
+          <h3>Reference algorithms: autocorrelation versus coupling</h3>
           <p>
-            Fig. 9 shows $\tau_{\rm int}$ versus coupling at each lattice size. HMC and the Wolff cluster algorithm are references without learning (settings in the Appendix). Autocorrelation times are counted in updates of each algorithm. Near criticality the $|m|$ autocorrelation of HMC grows sharply. Per update, at $L=16$, $\kappa=0.27$ full round trips (RT) give 9.6 and HMC 67. The RT autocorrelation, however, grows faster with volume. At $\kappa=0.27$ over $L=8$–$16$, the full round-trip $\tau_{\rm int}(|m|)$ grows roughly as $L^{2.3}$, HMC as $L^{1.5}$ and Wolff as $L^{0.4}$.  Away from criticality the HMC autocorrelation hardly changes with $L$, and the two are already comparable around $L=16$.
+            Fig. 9 shows $\tau_{\rm int}$ versus coupling at each lattice size. HMC and the Wolff cluster algorithm are references without learning (settings in the Appendix). Autocorrelation times are counted in updates of each algorithm. One update costs a different amount of computation in each algorithm, and the HMC reference uses fixed trajectory parameters (Appendix), so we do not compare speed per update here. A comparison with HMC by the number of force evaluations on lines of constant $\xi/L$ is the next step. What the figure does compare is the volume dependence. At $\kappa=0.27$ over $L=8$–$16$, the full round-trip $\tau_{\rm int}(|m|)$ grows roughly as $L^{2.3}$, HMC as $L^{1.5}$ and Wolff as $L^{0.4}$.
           </p>
           <p>
             Part of the fast $\operatorname{sign}(m)$ flipping comes from the random global $\mathbb Z_2$ flip in NHMC. The HMC reference chain has no such step. $|m|$ is blind to that flip, so its autocorrelation reflects the learned paths more directly.
@@ -856,7 +868,7 @@
           </p>
           <p>
             NHMC 的情形不同。NHMC 每段都重新抽取动量，训练后无法靠细化步长降低功方差。把段内蛙跳子步从 5 增加到 10 只改变该段的数值积分，方差几乎不变（$L=8$ 为 1.23 对
-            1.24，$L=16$ 为 4.37 对 4.48）。起作用的是动量刷新的次数，所以改进路径的办法是训练更多段的模型。表 1 是在 $\kappa=0.27$
+            1.24）。起作用的是动量刷新的次数，所以改进路径的办法是训练更多段的模型。表 1 是在 $\kappa=0.27$
             分别训练不同段数模型的结果。在 $L=4$–$16$、$T=4$–$64$ 上，整条路径的对数权重方差约按 $T^{-0.8}$ 下降。
           </p>
         </div>
@@ -866,8 +878,8 @@
           <p>
             Training more stages reduces the dissipation, and for SDE-type samplers refining the time steps after training may also reduce it. Fig. 10 (right) tests the latter. It refines each trained step into $n$ smaller steps at fixed total integration time, with the networks held at the trained
             step. For all three numbers of training steps ($T=80$, 160, 320) and both couplings, the CMCD variance decreases monotonically in $n$
-            towards a plateau . The DBS response has no fixed pattern. At $\kappa=0.27$ the variance
-            drops by about one third and saturates. At $\kappa=0.30$ the $T=80$ and $T=320$ models become worse , and only
+            towards a plateau. The DBS response has no fixed pattern. At $\kappa=0.27$ the variance
+            drops by about one third and saturates. At $\kappa=0.30$ the $T=80$ and $T=320$ models become worse, and only
             the $T=160$ model improves. CMCD's reverse drift is fixed by the Nelson relation to minus the forward control, $-f_\theta$. Its forward and
             reverse kernels are therefore paired by the same network at any step size, and refinement only reduces the discretization error. The DBS
             reverse network $g_\phi$ is optimized separately at the training discretization and carries no such guarantee after refinement.
@@ -875,7 +887,7 @@
           <p>
             NHMC behaves differently. It redraws the momentum at every stage and cannot lower its work variance by refining steps after training.
             Raising the leapfrog substeps per stage from 5 to 10 changes only the numerical integration within a stage and leaves the variance
-            essentially unchanged (1.23 versus 1.24 at $L=8$, 4.37 versus 4.48 at $L=16$). What matters is the number of momentum refreshments, so
+            essentially unchanged (1.23 versus 1.24 at $L=8$). What matters is the number of momentum refreshments, so
             the way to better paths is to train a model with more stages. Table 1 shows models trained separately with different stage counts at
             $\kappa=0.27$. Over $L=4$–$16$ and $T=4$–$64$ the full-path log-weight variance decreases roughly as $T^{-0.8}$.
           </p>
@@ -898,7 +910,7 @@
           </thead>
           <tbody>
             <tr><th scope="row">4</th><td>1.28</td><td>0.755</td><td>0.427</td><td>0.241</td><td>0.142</td><td>−0.80 ± 0.01</td></tr>
-            <tr><th scope="row">6</th><td>2.29</td><td>1.35</td><td>0.757</td><td>0.419</td><td>0.256*</td><td>−0.80 ± 0.02</td></tr>
+            <tr><th scope="row">6</th><td>2.29</td><td>1.35</td><td>0.757</td><td>0.419</td><td>0.253</td><td>−0.80 ± 0.02</td></tr>
             <tr><th scope="row">8</th><td>3.51</td><td>2.14</td><td>1.22</td><td>0.679</td><td>0.382*</td><td>−0.81 ± 0.03</td></tr>
             <tr><th scope="row">16</th><td>–</td><td>7.32*</td><td>4.37*</td><td>2.48*</td><td>1.42*</td><td>−0.79 ± 0.03</td></tr>
           </tbody>
@@ -929,7 +941,7 @@
           <h3>配分函数与自由能</h3>
           <p>
             完整正反路径的概率比给出配分函数的无偏估计 $\mathbb E_Q[e^{-W}]=Z$。从目标分布出发的完整反向记录给出同一个配分函数的反向估计。我们从链上记录的构型退回路径起点，得到完整的反向路径，再与正向路径一起代入
-            Bennett 接受率方法（BAR）做双向估计。反向记录来自同一模型的往返链，所以不需要外部平衡模拟。图 11 比较方形格点上的估计。在 $L=16$，正向估计在 $\kappa=0.28$ 偏差最大，为 0.13。三种链给出的
+            Bennett 接受率方法（BAR）做双向估计。反向记录来自同一模型的往返链，所以不需要外部平衡模拟。图 11 比较方形格点上的估计。在 $L=16$，正向估计在 $\kappa=0.28$ 偏差最大，$\log Z$ 偏差 0.13，即每格点 $5.1\times10^{-4}$。三种链给出的
             BAR 都与热力学积分（TI）相差约 0.02 以内。
           </p>
         </div>
@@ -939,7 +951,7 @@
             Complete forward and reverse path-probability ratios give an unbiased estimate of the partition function, $\mathbb E_Q[e^{-W}]=Z$.
             Complete reverse records started from the target distribution give a reverse estimate of the same partition function. We walk recorded chain configurations back to the start of the path and combine these complete reverse
             paths with forward paths in the Bennett acceptance ratio (BAR), a bidirectional estimate. The reverse records come from round-trip chains of
-            the same model, so no external equilibrium simulation is needed. Fig. 11 compares the estimates on square lattices. At $L=16$ the forward estimate deviates most at $\kappa=0.28$, by 0.13.
+            the same model, so no external equilibrium simulation is needed. Fig. 11 compares the estimates on square lattices. At $L=16$ the forward estimate deviates most at $\kappa=0.28$, by 0.13 in $\log Z$, or $5.1\times10^{-4}$ per site.
             BAR from all three chains stays within about 0.02 of thermodynamic integration (TI).
           </p>
         </div>
@@ -1000,18 +1012,18 @@
         <div class="zh">
 
           <p>
-            <b>机器学习。</b>权重退化并不妨碍往返更新。在 $L=16$ 临界附近，正向路径的有效样本比例已降到 $10^{-3}$–$10^{-2}$，完整往返仍保持约 0.14 的接受率。接受率可以由条件功方差通过 erfc 事先预测。往返更新对任何训练好的模型都是精确的。模型训练得不够好时，代价只是接受率降低，不会使结果出错。冻结模型迁移到 $512\times8$ 后，单向指数平均已经偏离热力学积分，而用往返链提供反向记录的 BAR 仍与它一致。
+            <b>机器学习。</b>权重退化并不妨碍往返更新。在 $L=16$ 临界附近，正向路径的有效样本比例已降到 $10^{-3}$–$10^{-2}$，完整往返仍保持约 0.14 的接受率，并且这一接受率可以事先预测。反向记录还让 BAR 在单向估计失效的 $512\times8$ 上给出准确的自由能。
           </p>
           <p>
-            <b>格点场论。</b>在二维 $\phi^4$ 的临界区，按每次更新计，往返更新的 $|m|$ 自相关时间在所测尺寸上短于 HMC（$L=16$、$\kappa=0.27$ 为 9.6 对 67），但随体积增长得更快。原因是自相关只通过接受率依赖体积与耦合，而条件功方差在临界附近最大，并随体积线性增长。所以在往返更新中，第 1 节所说的临界慢化表现为一个可以预先计算的要求，即保持接受率所需的路径长度。按所测尺寸外推，段数需按 $T\propto V^{1.25}$ 增长。
+            <b>格点场论。</b>往返更新的自相关只通过接受率依赖体积与耦合，而条件功方差在临界附近最大，并随体积增长。所以第 1 节所说的临界慢化在这里表现为保持接受率所需的路径长度。按所测尺寸外推，段数需按 $T\propto V^{1.25}$ 增长。
           </p>
 
           <p>
             <b>MCMC。</b>学到的非平衡路径和
-            <a href="https://doi.org/10.1103/PhysRevLett.62.361">Wolff 团簇翻转</a>一样，是一种集体更新。RT/pRT 把它变成保持目标分布的 Metropolis 更新。在相近的平均接受率下，完整往返比 path-IMH 去相关快得多。
+            <a href="https://doi.org/10.1103/PhysRevLett.62.361">Wolff 团簇翻转</a>一样，是一种集体更新。RT/pRT 把它变成保持目标分布的 Metropolis 更新。在相近的平均接受率下，完整往返不会像 path-IMH 那样在大权重状态上长时间停留。
           </p>
           <p>
-            <b>下一步。</b>我们要在更大格点上直接检验 $T\propto V^{1.25}$。接受率关系可以在每一步迁移之前预测冻结模型还能用多远，所以我们也会沿体积或耦合逐步迁移参考分布与路径。我们还想知道拓扑冻结是否同样表现为对路径长度的要求。真正的检验在四维 $\mathrm{SU}(3)$ 的细格距上，按每次更新比较 $\tau_{\rm int}(Q)$ 与 HMC、边界条件并行回火（PTBC）以及随机归一化流（SNF）。
+            <b>下一步。</b>往返链在任意模型参数下都给出目标样本。训练中我们已经用它们作为缓冲区，下一步是系统地用这一缓冲区改进多个模型或训练小的修正网络，这也适用于其他双向路径模型。降低路径的成本同样重要，包括减少保持接受率所需的阶段数与每个阶段的计算，并在固定 $\xi/L$ 的物理线上按力的计算次数与 HMC 比较。往返更新也可以用于规范理论。在规范场上，结构化的参考分布可以帮助训练。我们的目的始终是得到准确的观测量与组态，用来研究物理。
           </p>
 
 
@@ -1039,7 +1051,7 @@
               >Richter &amp; Berner 2024</a
             >（DBS）；<a href="https://arxiv.org/abs/2503.01006">Blessing 等 2025</a>（UDB，欠阻尼扩散桥）；<a href="https://arxiv.org/abs/2606.13790"
               >arXiv:2606.13790</a
-            >（SPS）；Y. Du，<a href="https://yuanqidu.github.io/blog/pushing-probabilistic-ml-out-of-equilibrium/"
+            >（SPS）；<a href="https://arxiv.org/abs/2607.11631">Chen, Liu &amp; Yang 2026</a>（MAD-Path，扩散路径上的往返更新）；<a href="https://arxiv.org/abs/0907.5491">Lüscher 2010</a>（平凡化映射）；<a href="https://arxiv.org/abs/1802.02840">Li &amp; Wang 2018</a>、<a href="https://arxiv.org/abs/1910.00024">Li 等 2020</a>（学习的映射与正则变换）；<a href="https://arxiv.org/abs/2408.12057">Syed 等 2026</a>（退火序贯蒙特卡洛的步数标度）；Y. Du，<a href="https://yuanqidu.github.io/blog/pushing-probabilistic-ml-out-of-equilibrium/"
               >Pushing Probabilistic Machine Learning Out of Equilibrium</a
             >（2026 博客）。
           </p>
@@ -1047,17 +1059,17 @@
         <div class="en">
 
           <p>
-            <b>Machine learning.</b> Weight degeneracy does not prevent round-trip updates. Near criticality at $L=16$ the effective sample fraction of forward paths is down to $10^{-3}$–$10^{-2}$ , yet full round trips keep an acceptance of about 0.14. The acceptance can be predicted in advance from the conditional work variance through erfc. Round trips are exact for any trained model. A less well trained model only lowers the acceptance and does not make the results wrong.  After a frozen model is transferred to $512\times8$, the one-sided exponential averages have drifted from thermodynamic integration, while BAR with reverse records from round-trip chains still agrees with it.
+            <b>Machine learning.</b> Weight degeneracy does not prevent round-trip updates. Near criticality at $L=16$ the effective sample fraction of forward paths is down to $10^{-3}$–$10^{-2}$, yet full round trips keep an acceptance of about 0.14, and this acceptance can be predicted in advance. The reverse records also let BAR give accurate free energies at $512\times8$, where the one-sided estimates fail.
           </p>
           <p>
-            <b>Lattice field theory.</b> In the critical region of 2D $\phi^4$, the per-update $|m|$ autocorrelation time of round trips is below that of HMC at the measured sizes (9.6 versus 67 at $L=16$, $\kappa=0.27$), but it grows faster with volume. The reason is that the autocorrelation depends on volume and coupling only through the acceptance, while the conditional work variance peaks near criticality and grows linearly with volume. For round trips, the critical slowing down of Section 1 therefore appears as a computable requirement, the path length needed to keep the acceptance. Extrapolating the measured sizes, the stage count must grow as $T\propto V^{1.25}$.
+            <b>Lattice field theory.</b> The autocorrelation of round trips depends on volume and coupling only through the acceptance, while the conditional work variance peaks near criticality and grows with volume. The critical slowing down of Section 1 therefore appears here as the path length needed to keep the acceptance. Extrapolating the measured sizes, the stage count must grow as $T\propto V^{1.25}$.
           </p>
           <p>
             <b>MCMC.</b> Like a
-            <a href="https://doi.org/10.1103/PhysRevLett.62.361">Wolff cluster flip</a>, a learned nonequilibrium path is a collective update. RT/pRT turn it into a Metropolis update that preserves the target distribution. At similar mean acceptance, full round trips decorrelate much faster than path-IMH.
+            <a href="https://doi.org/10.1103/PhysRevLett.62.361">Wolff cluster flip</a>, a learned nonequilibrium path is a collective update. RT/pRT turn it into a Metropolis update that preserves the target distribution. At similar mean acceptance, full round trips do not stay in states of large weight the way path-IMH does.
           </p>
           <p>
-            <b>Next.</b> We want to test $T\propto V^{1.25}$ directly on larger lattices. The acceptance relation predicts before each step how far a frozen model can be carried, so we will also move reference distributions and paths step by step in volume or coupling. We also want to know whether topological freezing likewise appears as a requirement on the path length. The decisive test is 4D $\mathrm{SU}(3)$ at fine lattice spacing, comparing $\tau_{\rm int}(Q)$ per update with HMC, parallel tempering on boundary conditions (PTBC) and stochastic normalizing flows (SNF).
+            <b>Next.</b> Round-trip chains give target samples for any model parameters. Our training already uses them as a buffer, and the next step is to use this buffer systematically to improve several models or to train small correction networks, which applies to other bidirectional path models as well. Lowering the cost of the paths is equally important, both the number of stages needed to keep the acceptance and the computation per stage, together with a comparison with HMC by the number of force evaluations on lines of constant $\xi/L$. Round-trip updates can also be applied to gauge theories. There, structured reference distributions can help the training. Our goal remains accurate observables and configurations for studying physics.
           </p>
 
 
@@ -1081,7 +1093,11 @@
             2021, Abbott et al. 2023 (scalability of flows); <a href="https://arxiv.org/abs/2307.01050">Vargas et al. 2024</a> (CMCD);
             <a href="https://arxiv.org/abs/2307.01198">Richter &amp; Berner 2024</a> (DBS);
             <a href="https://arxiv.org/abs/2503.01006">Blessing et al. 2025</a> (UDB, underdamped diffusion bridges);
-            <a href="https://arxiv.org/abs/2606.13790">arXiv:2606.13790</a> (SPS); Y. Du,
+            <a href="https://arxiv.org/abs/2606.13790">arXiv:2606.13790</a> (SPS);
+            <a href="https://arxiv.org/abs/2607.11631">Chen, Liu &amp; Yang 2026</a> (MAD-Path, round trips on diffusion paths);
+            <a href="https://arxiv.org/abs/0907.5491">Lüscher 2010</a> (trivializing maps);
+            <a href="https://arxiv.org/abs/1802.02840">Li &amp; Wang 2018</a>, <a href="https://arxiv.org/abs/1910.00024">Li et al. 2020</a> (learned maps and canonical transformations);
+            <a href="https://arxiv.org/abs/2408.12057">Syed et al. 2026</a> (step scaling of annealed SMC); Y. Du,
             <a href="https://yuanqidu.github.io/blog/pushing-probabilistic-ml-out-of-equilibrium/"
               >Pushing Probabilistic Machine Learning Out of Equilibrium</a
             >

@@ -315,10 +315,10 @@
     const s = +$("l-s").value;
     $("l-sv").textContent = s.toFixed(2);
     const a = erfc(s / 2),
-      C = 1.18,
+      C = 1.19,
       tau = C * (1 / a - 0.5);
     const zh = !document.body.classList.contains("lang-en");
-    $("l-out").textContent = (zh ? "高斯近似 " : "Gaussian approximation ") + `α ≈ ${fmt(a)} · τ_int ≈ ${fmt(tau, 1)} (C = 1.18)`;
+    $("l-out").textContent = (zh ? "高斯近似 " : "Gaussian approximation ") + `α ≈ ${fmt(a)} · τ_int ≈ ${fmt(tau, 1)} (C = 1.19)`;
     svg.innerHTML = "";
     // left: alpha(sigma)
     const X0 = 64,
@@ -710,7 +710,7 @@
       "#9aa1ad",
       "4 3"
     );
-    el(svg, "text", { x: xs(95), y: ys(12), "text-anchor": "end", class: "tick" }, "τ = 1.18(1/α − 1/2)");
+    el(svg, "text", { x: xs(95), y: ys(12), "text-anchor": "end", class: "tick" }, "τ = 1.19(1/α − 1/2)");
     const name = { RT: "RT", IMH: "path-IMH" };
     ["RT", "IMH"].forEach((m) =>
       (D.chains || [])
