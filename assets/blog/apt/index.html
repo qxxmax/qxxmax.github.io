@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Flows in replica exchange · 副本交换里的流</title>
+    <title>Flows in replica exchange against topological freezing · 缓解拓扑冻结的副本交换</title>
     <meta name="author" content="Moxian Qian" />
     <meta
       name="description"
@@ -32,7 +32,7 @@
         <a href="https://qxxmax.github.io/assets/blog/astra/"><span class="zh">ASTRA 博客</span><span class="en">ASTRA blog</span></a> ·
         <a href="https://qxxmax.github.io/assets/blog/nhmc/"><span class="zh">NHMC 博客</span><span class="en">NHMC blog</span></a>
       </p>
-      <h1><span class="zh">副本交换里的流：省下了力，没省下时间</span><span class="en">Flows in replica exchange: fewer forces, not less time</span></h1>
+      <h1><span class="zh">缓解拓扑冻结的副本交换：流省下了力，没省下时间</span><span class="en">Flows in replica exchange against topological freezing: fewer forces, not less time</span></h1>
       <p class="lede zh">并行回火（PT）沿一串耦合不同的副本，把拓扑扇区从粗格子送到细格子。我们把相邻副本之间的普通交换换成一个学习到的归一化流映射，在二维紧致 U(1) 规范理论里测量它的效果，这里每个结果都能和精确值对照。按规范力的计算次数算，流让副本梯子变短，让每个独立样本更便宜，也让热启动和冷启动更快达到平衡。按 GPU 时间算，它贵得多。</p>
       <p class="lede en">Parallel tempering (PT) carries topological sectors from coarse to fine lattices along a ladder of replicas at different couplings. We replace the plain swap between neighbouring replicas by a learned normalizing-flow map and measure the effect in two-dimensional compact U(1) gauge theory, where every result can be checked against an exact value. Counted in gauge-force evaluations, the flow shortens the ladder, makes each independent sample cheaper and equilibrates faster from hot and cold starts. Counted in GPU time, it is far more expensive.</p>
 
@@ -84,8 +84,8 @@
           </div>
           <div id="flow-out2" class="readout"></div>
           <svg id="flow-svg2" viewBox="0 0 600 230" class="plot"></svg>
-          <p class="caption zh">上：$64\times64$ 格子上 NF-APT 梯子相邻的两级 $\beta_\ell=6.55$ 和 $\beta_h=7.47$，各取 512 个精确平衡构型。实心直方图是正向功 $W_F$，空心是 $-W_R$，两者在自由能差 $\Delta F$（虚线）处相交（涨落关系），间距越小接受率越高。普通交换的接受率由小方格分布解析算出（鞍点近似）。下：每个格子的 NF-APT 梯子上，每对相邻耦合的流交换接受率（实心）和普通交换接受率（空心）。$L=46$ 和 58 用在 $16\times16$ 与 $18\times18$ 上训练的流，其余用只在 $16\times16$ 上训练的流。</p>
-          <p class="caption en">Top: neighbouring rungs $\beta_\ell=6.55$ and $\beta_h=7.47$ of the NF-APT ladder on a $64\times64$ lattice, 512 exact equilibrium configurations each. Filled histogram the forward work $W_F$, open $-W_R$. They cross at the free-energy difference $\Delta F$ (dashed, fluctuation relation), and the smaller the gap, the higher the acceptance. The plain-swap acceptance is computed analytically from the plaquette distribution (saddle-point approximation). Bottom: flow acceptance (filled) and plain-swap acceptance (open) for every neighbouring pair of the NF-APT ladder on each lattice. $L=46$ and 58 use the flow trained on $16\times16$ and $18\times18$, the others the flow trained on $16\times16$ only.</p>
+          <p class="caption zh">上：$64\times64$ 格子上 NF-APT 梯子相邻的两级 $\beta_\ell=6.55$ 和 $\beta_h=7.47$，各取 512 个直接从精确分布抽出的平衡构型（小方格角独立抽样，不经马尔可夫链）。实心直方图是正向功 $W_F$，空心是 $-W_R$，两者在自由能差 $\Delta F$（虚线）处相交（涨落关系），间距越小接受率越高。普通交换的接受率由小方格分布解析算出（鞍点近似）。下：每个格子的 NF-APT 梯子上，每对相邻耦合的流交换接受率（实心）和普通交换接受率（空心）。$L=46$ 和 58 用在 $16\times16$ 与 $18\times18$ 上训练的流，其余用只在 $16\times16$ 上训练的流。</p>
+          <p class="caption en">Top: neighbouring rungs $\beta_\ell=6.55$ and $\beta_h=7.47$ of the NF-APT ladder on a $64\times64$ lattice, 512 equilibrium configurations each, drawn directly from the exact distribution (independent plaquette angles, no Markov chain). Filled histogram the forward work $W_F$, open $-W_R$. They cross at the free-energy difference $\Delta F$ (dashed, fluctuation relation), and the smaller the gap, the higher the acceptance. The plain-swap acceptance is computed analytically from the plaquette distribution (saddle-point approximation). Bottom: flow acceptance (filled) and plain-swap acceptance (open) for every neighbouring pair of the NF-APT ladder on each lattice. $L=46$ and 58 use the flow trained on $16\times16$ and $18\times18$, the others the flow trained on $16\times16$ only.</p>
         </div>
 
         <h3><span class="zh">以耦合为条件的流</span><span class="en">A flow conditioned on the couplings</span></h3>
@@ -114,7 +114,7 @@
           <p>Each turn at the bottom starts a completed round trip with probability $a_0$, so $$\tau_{\rm pred}=\frac{2R}{a_0}=2R\Big(1+\sum_i\frac{r_i}{1-r_i}\Big)$$ sweeps. With $R$ configurations the ladder completes $R/\tau_{\rm pred}=1/(2+2\sum_i r_i/(1-r_i))$ round trips per sweep, the round-trip rate of nonreversible PT theory.</p>
         </details>
         <div class="demo" id="demo-ladder">
-          <div class="pane-title"><span class="zh">图 3　更短的阶梯，副本走得动，但往返比预测慢</span><span class="en">Fig. 3　A shorter ladder that replicas travel, with round trips slower than predicted</span></div>
+          <div class="pane-title"><span class="zh">图 3　更短的阶梯，副本走得动</span><span class="en">Fig. 3　A shorter ladder that replicas travel</span></div>
           <div class="controls">
             <button id="ladder-play" class="play">play</button>
             <span id="ladder-L" class="seg"><button data-v="32">L = 32</button><button data-v="40">40</button><button data-v="46">46</button><button data-v="52">52</button><button data-v="58">58</button><button data-v="64" aria-pressed="true">64</button></span>
@@ -122,13 +122,12 @@
           </div>
           <div class="controls">
             <span id="ladder-nf" class="seg"><button data-v="NF" aria-pressed="true"><span class="zh">NF-APT 运行用的阶梯</span><span class="en">NF-APT ladder of the run</span></button><button data-v="NFdense"><span class="zh">稠密阶梯</span><span class="en">dense ladder</span></button></span>
-            <span id="ladder-rt" class="seg"><button data-v="tau" aria-pressed="true"><span class="zh">往返时间</span><span class="en">round-trip time</span></button><button data-v="ratio"><span class="zh">实测 / 预测</span><span class="en">measured / predicted</span></button></span>
           </div>
           <div id="ladder-out" class="readout"></div>
           <svg id="ladder-svg" viewBox="0 0 600 330" class="plot"></svg>
           <svg id="ladder-rtsvg" viewBox="0 0 600 190" class="plot"></svg>
-          <p class="caption zh">上：选定 $L$ 下 NF-APT 和一种对照方法的副本阶梯。每个节点是一个副本，横向位置是它的耦合 $\beta$（对数刻度，从 $\beta_0=3$ 到目标耦合），相邻节点之间的色条是交换接受率，颜色越深接受率越高。圆点是同一条链里三个组态的实际位置，开始时它们分别在第一、中间和最后一级。中：这三个组态在阶梯上的位置随规范力计算次数的变化，两种方法用同样的力计算预算，等于这条 NF-APT 链在该 $L$ 上的预算。下：每个组态的往返时间（扫描数），实心为实测，空心虚线为非可逆 PT（NRPT）的预测 $2R\,(1+\sum_i r_i/(1-r_i))$，$r_i$ 是第 $i$ 对的拒绝率。数据为论文 D 在 HIM CPU 上的运行，接受率与往返时间是每组全部运行的平均，路径取自每组的一条链。</p>
-          <p class="caption en">Top: the replica ladders of NF-APT and one alternative at the selected $L$. Each node is a replica placed at its coupling $\beta$ (log scale, from $\beta_0=3$ to the target coupling), and the bar between neighbours shows the swap acceptance, darker for higher acceptance. The dots are the actual positions of three configurations of one chain, which start on the first, middle and last rung. Middle: the rung of these three configurations against gauge-force evaluations, with the same force budget for both methods, equal to that of the NF-APT chain at this $L$. Bottom: round-trip time per configuration in sweeps, measured (filled) and the prediction of nonreversible PT (NRPT) $2R\,(1+\sum_i r_i/(1-r_i))$ (open, dashed), where $r_i$ is the rejection rate of pair $i$. Data are the paper D runs on HIM CPUs. Acceptances and round-trip times average all runs of a set, and the walks come from one chain per set.</p>
+          <p class="caption zh">图中全部是实际运行的测量。上：选定 $L$ 下 NF-APT 和一种对照方法的副本阶梯。每个节点是一个副本，横向位置是它的耦合 $\beta$（对数刻度，从 $\beta_0=3$ 到目标耦合），相邻节点之间的色条是交换接受率，颜色越深接受率越高。圆点是同一条链里三个组态的实际位置，开始时它们分别在第一、中间和最后一级。中：这三个组态在阶梯上的位置随规范力计算次数的变化，两种方法用同样的力计算预算，等于这条 NF-APT 链在该 $L$ 上的预算。下：每个组态实测的往返时间（扫描数），空心点为未通过冷热起点检验的组。接受率与往返时间是每组全部 CPU 运行的平均，组态的位置是一条链在生产阶段逐个 sweep 记录下来的实际位置。</p>
+          <p class="caption en">Everything shown is measured in actual runs. Top: the replica ladders of NF-APT and one alternative at the selected $L$. Each node is a replica placed at its coupling $\beta$ (log scale, from $\beta_0=3$ to the target coupling), and the bar between neighbours shows the swap acceptance, darker for higher acceptance. The dots are the actual positions of three configurations of one chain, which start on the first, middle and last rung. Middle: the rung of these three configurations against gauge-force evaluations, with the same force budget for both methods, equal to that of the NF-APT chain at this $L$. Bottom: measured round-trip time per configuration in sweeps, open markers for sets not accepted in the hot/cold check. Acceptances and round-trip times average all CPU runs of a set, and the positions of the configurations are recorded sweep by sweep in the production phase of one chain.</p>
         </div>
 
         <h3 id="r-equil"><span class="zh">3.3 更快达到平衡</span><span class="en">3.3 Faster equilibration</span></h3>
@@ -146,8 +145,8 @@
           </div>
           <div id="equil-out" class="readout"></div>
           <svg id="equil-svg" viewBox="0 0 600 354" class="plot"></svg>
-          <p class="caption zh">每次运行有 32 个独立拷贝，每个拷贝是一整条副本梯子，都从热启动（随机组态，虚线）或冷启动（单位组态，实线）出发。横轴是每个拷贝累计用掉的规范力次数，纵轴是目标耦合处的 $Q^2/\langle Q^2\rangle_{\rm exact}$ 先对 32 个拷贝平均、再对最近五分之一的运行时间做滑动平均，也就是 $\chi_t/\chi_t^{\rm exact}$ 的滑动估计。灰色带是精确值上下 10%，横轴上的三角标出滑动估计第一次进入这条带的位置，横条是对拷贝做 bootstrap 得到的 68% 区间。PT 3 步是两个格子上平衡最快的其他方法。数据来自 GPU 矩阵。在另一套独立的 CPU 运行里，NF-APT 在 $L=32$ 和 46 上平衡所需的规范力少 4 到 5 倍。</p>
-          <p class="caption en">Each run has 32 independent copies of the whole replica ladder, all started hot (random configuration, dashed) or cold (unit configuration, solid). The horizontal axis is the number of gauge-force evaluations used per copy. The vertical axis is $Q^2/\langle Q^2\rangle_{\rm exact}$ at the target coupling, averaged over the 32 copies and then over the most recent fifth of the run, a running estimate of $\chi_t/\chi_t^{\rm exact}$. The grey band marks 10% around the exact value, the triangles on the axis mark where the running estimate first enters it, and the bars are 68% intervals from a bootstrap over copies. PT with 3 steps is the fastest other method to equilibrate on both lattices. The data are from the GPU matrix. In an independent set of CPU runs NF-APT needs 4 to 5 times fewer gauge-force evaluations to equilibrate at $L=32$ and 46.</p>
+          <p class="caption zh">每次运行有 32 个独立拷贝，每个拷贝是一整条副本梯子，都从热启动（随机组态，虚线）或冷启动（单位组态，实线）出发。横轴是每个拷贝累计用掉的规范力次数，纵轴是目标耦合处的 $Q^2/\langle Q^2\rangle_{\rm exact}$ 先对 32 个拷贝平均、再对最近五分之一的运行时间做滑动平均，也就是 $\chi_t/\chi_t^{\rm exact}$ 的滑动估计。灰色带是精确值上下 10%，横轴上的三角标出滑动估计第一次进入这条带的位置，横条是对拷贝做 bootstrap 得到的 68% 区间。PT 3 步是两个格子上平衡最快的其他方法。数据来自 GPU 运行。在另一套独立的 CPU 运行里，NF-APT 在 $L=32$ 和 46 上平衡所需的规范力少 4 到 5 倍。</p>
+          <p class="caption en">Each run has 32 independent copies of the whole replica ladder, all started hot (random configuration, dashed) or cold (unit configuration, solid). The horizontal axis is the number of gauge-force evaluations used per copy. The vertical axis is $Q^2/\langle Q^2\rangle_{\rm exact}$ at the target coupling, averaged over the 32 copies and then over the most recent fifth of the run, a running estimate of $\chi_t/\chi_t^{\rm exact}$. The grey band marks 10% around the exact value, the triangles on the axis mark where the running estimate first enters it, and the bars are 68% intervals from a bootstrap over copies. PT with 3 steps is the fastest other method to equilibrate on both lattices. The data are from the GPU runs. In an independent set of CPU runs NF-APT needs 4 to 5 times fewer gauge-force evaluations to equilibrate at $L=32$ and 46.</p>
         </div>
 
         <h3 id="r-cost"><span class="zh">3.4 两笔账</span><span class="en">3.4 Two accounts of the cost</span></h3>
@@ -166,8 +165,8 @@
           </div>
           <div id="cost-out" class="readout"></div>
           <svg id="cost-svg" viewBox="0 0 600 360" class="plot"></svg>
-          <p class="caption zh">纵轴是得到一个独立样本所需的代价，独立样本数由 64 条独立链之间的方差给出，误差棒为 68% 区间。上方读数给出所选 $L$ 上 NF-APT 与最便宜的其他方法之比，把鼠标放在某个 $L$ 上或点击它即可。每个方法只画在 GPU 矩阵里收敛了的格子上，没收敛的组合不画，所以 $L=58$ 上只有 NF-APT。$L=64$ 的 NF-APT 是在 A100 上跑的。</p>
-          <p class="caption en">The vertical axis is the cost of one independent sample, with the number of independent samples taken from the variance between 64 independent chains. Error bars are 68% intervals. Each method is drawn only on lattices where it converged in the GPU matrix, and the other combinations are left out, so at $L=58$ only NF-APT appears. NF-APT at $L=64$ ran on an A100.</p>
+          <p class="caption zh">纵轴是得到一个独立样本所需的代价，独立样本数由 64 条独立链之间的方差给出，误差棒为 68% 区间。上方读数给出所选 $L$ 上 NF-APT 与最便宜的其他方法之比，把鼠标放在某个 $L$ 上或点击它即可。每个方法只画在 GPU 运行中收敛了的格子上，没收敛的组合不画，所以 $L=58$ 上只有 NF-APT。$L=64$ 的 NF-APT 是在 A100 上跑的。</p>
+          <p class="caption en">The vertical axis is the cost of one independent sample, with the number of independent samples taken from the variance between 64 independent chains. Error bars are 68% intervals. Each method is drawn only on lattices where it converged in the GPU runs, and the other combinations are left out, so at $L=58$ only NF-APT appears. NF-APT at $L=64$ ran on an A100.</p>
         </div>
 
         <p class="zh">差别来自映射的开销。在每个格点上，一次映射的浮点运算量约是一次力的 $5\times10^4$ 倍，在 H100 上一次映射的耗时相当于 300 到 600 次力。$L=64$ 上 NF-APT 每一步算 64 次力和 15 次映射，映射的耗时相当于约 6000 次力。要在时间上和对照方法打平，一次映射最多只能花 4 到 9 次力的时间。按力计的代价随 $L^z$ 增长，CPU 运行给出 NF-APT 的 $z=5.5$，其他方法在 5.4 到 7.6 之间，流把代价降了一个常数倍，没有改变它的增长。</p>
