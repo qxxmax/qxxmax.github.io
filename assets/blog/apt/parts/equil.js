@@ -171,7 +171,7 @@
   onLang(draw);
 
   const q = location.search;
-  const qL = q.match(/equil_L=(46|64)/), qx = q.match(/equil_x=([\d.]+)/), qa = /equil_all/.test(q);
+  const qL = q.match(/equil_L=(32|46|64)/), qx = q.match(/equil_x=([\d.]+)/), qa = /equil_all/.test(q);
   if (qL) L = +qL[1];
   if (qa) mode = "all";
   document.querySelectorAll("#equil-L button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.v === L));

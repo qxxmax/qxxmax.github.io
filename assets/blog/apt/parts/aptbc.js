@@ -1,5 +1,5 @@
 // Fig. aptbc: PTBC with a defect-window flow (NF-APT-BC) and with band-local switching (APT-BC) at L=32, ratios to PTBC.
-// Data: window.APT_aptbc from parts/build_aptbc.py (HIM job 98294). URL: ?aptbc_est=tau selects the second estimator.
+// Data: window.APT_aptbc from parts/build_aptbc.py. URL: ?aptbc_est=tau selects the second estimator.
 (function () {
   "use strict";
   const B = window.BLOG, D = window.APT_aptbc;

@@ -1,16 +1,16 @@
-// Fig. cost: two accounts. Cost per independent sample vs L, gauge-force evaluations <-> H100 seconds (animated toggle).
+// Fig. cost: two accounts. Cost per independent sample vs L, gauge-force evaluations <-> GPU seconds (animated toggle).
 (function () {
   "use strict";
   const C = window.APT_COST, B = window.BLOG;
   if (!C || !B || !document.getElementById("cost-svg")) return;
   const { $, el, tr, onLang, INK, GRAY } = B;
   const svg = $("cost-svg");
-  const COL = { NF: "#1b8a7a", PT3: "#d9644a", PT: "#e0a03a", PTloc4: "#8e3b12", K1: "#8a94a0", K3: "#6b7480", K5: "#4a5361" };
+  const COL = { NF: "#1b8a7a", PT3: "#d9644a", PT: "#e0a03a", PTloc4: "#8e3b12", K1: "#8a94a0", K3: "#6b7480", K5: "#4a5361", PTt: "#d9644a" };
   const NAME = {
     NF: ["NF-APT", "NF-APT"], PT3: ["PT 3 步", "PT, 3 steps"], PT: ["PT 5 步", "PT, 5 steps"], PTloc4: ["PT-4H", "PT-4H"],
-    K1: ["APT K=1", "APT K=1"], K3: ["APT K=3", "APT K=3"], K5: ["APT K=5", "APT K=5"],
+    K1: ["APT K=1", "APT K=1"], K3: ["APT K=3", "APT K=3"], K5: ["APT K=5", "APT K=5"], PTt: ["调优的 PT", "tuned PT"],
   };
-  const ORDER = ["PT3", "PT", "PTloc4", "K1", "K3", "K5", "NF"];
+  const ORDER = ["PT3", "PT", "PTloc4", "K1", "K3", "K5", "PTt", "NF"];
   const nm = (m) => tr(NAME[m][0], NAME[m][1]);
   const X0 = 74, X1 = 584, Y0 = 62, Y1 = 312;
   const LS = C.Ls, lx = (L) => Math.log(L);
@@ -32,6 +32,7 @@
     }
     return v >= 100 ? Math.round(v).toString() : v.toPrecision(2);
   };
+  const diamond = (x, y, r) => `M${x},${y - r}L${x + r},${y}L${x},${y + r}L${x - r},${y}Z`;
   const r1 = (x) => (x >= 10 ? Math.round(x).toString() : x.toFixed(1));
 
   function draw() {
@@ -55,15 +56,16 @@
     el(svg, "line", { x1: X0, x2: X1, y1: Y1, y2: Y1, stroke: INK, "stroke-width": 0.8 });
     el(svg, "line", { x1: X0, x2: X0, y1: Y0 - 4, y2: Y1, stroke: INK, "stroke-width": 0.8 });
     el(svg, "text", { x: (X0 + X1) / 2, y: Y1 + 34, "text-anchor": "middle", "font-size": 11.5, fill: INK }, tr("格子边长 L", "lattice size L"));
-    const yl = u < 0.5 ? tr("规范力次数 / 独立样本", "gauge forces per sample") : tr("H100 秒 / 独立样本", "H100 s per sample");
+    const yl = u < 0.5 ? tr("规范力次数 / 独立样本", "gauge forces per sample") : tr("GPU 秒 / 独立样本", "GPU s per sample");
     const ym = (Y0 + Y1) / 2;
     el(svg, "text", { x: X0 - 48, y: ym, "text-anchor": "middle", "font-size": 11.5, fill: INK, transform: `rotate(-90 ${X0 - 48} ${ym})` }, yl);
     // legend (two rows)
     ORDER.forEach((m, i) => {
       const row = i < 4 ? 0 : 1, col = i < 4 ? i : i - 4;
       const x = X0 + 6 + col * 128, y = 14 + row * 18;
-      el(svg, "line", { x1: x, x2: x + 18, y1: y, y2: y, stroke: COL[m], "stroke-width": m === "NF" ? 3 : 1.5 });
-      el(svg, "circle", { cx: x + 9, cy: y, r: m === "NF" ? 4 : 3, fill: COL[m] });
+      if (m !== "PTt") el(svg, "line", { x1: x, x2: x + 18, y1: y, y2: y, stroke: COL[m], "stroke-width": m === "NF" ? 3 : 1.5 });
+      if (m === "PTt") el(svg, "path", { d: diamond(x + 9, y, 4.2), fill: "#fff", stroke: COL[m], "stroke-width": 1.5 });
+      else el(svg, "circle", { cx: x + 9, cy: y, r: m === "NF" ? 4 : 3, fill: COL[m] });
       el(svg, "text", { x: x + 24, y: y + 4, "font-size": 11.5, fill: m === "NF" ? COL.NF : INK, "font-weight": m === "NF" ? 700 : 400 }, nm(m));
     });
     // series: alternatives first, NF on top. Lines only between neighbouring accepted L.
@@ -78,7 +80,8 @@
         const x = xs(p.L) + (nf ? 0 : (ORDER.indexOf(m) - 2.5) * 1.6);
         const lo = ys(p.flo, p.slo), hi = ys(p.fhi, p.shi), y = ys(p.f, p.s);
         el(svg, "line", { x1: x, x2: x, y1: lo, y2: hi, stroke: col, "stroke-width": nf ? 1.8 : 1.1, opacity: 0.8 });
-        const c = el(svg, "circle", { cx: x, cy: y, r: nf ? 5.5 : 3.6, fill: col, stroke: "#fff", "stroke-width": nf ? 1.5 : 1 });
+        const c = m === "PTt" ? el(svg, "path", { d: diamond(x, y, 5), fill: "#fff", stroke: col, "stroke-width": 1.6 })
+          : el(svg, "circle", { cx: x, cy: y, r: nf ? 5.5 : 3.6, fill: col, stroke: "#fff", "stroke-width": nf ? 1.5 : 1 });
         el(c, "title", {}).textContent = `${NAME[m][1]}, L = ${p.L}: ${Math.round(p.f)} forces, ${p.s.toPrecision(3)} s (${p.dev}) per independent sample`;
       });
     });
@@ -89,32 +92,59 @@
     readout(L0);
   }
 
+
+  // decomposition: forces per independent sample = forces per sweep x 2 tau_int
+  function drawSplit() {
+    const sv = $("cost-split");
+    if (!sv || !C.split) return;
+    sv.innerHTML = "";
+    const P = [[70, 300, [1, 4], tr("自相关时间 τ_{int}（sweep）", "autocorrelation time τ_{int} (sweeps)"), "tau"],
+               [370, 590, [1, 4], tr("每个 sweep 的力", "forces per sweep"), "fps"]];
+    const Y0s = 22, Y1s = 170;
+    P.forEach(([x0, x1, dom, title, key]) => {
+      const xsp = (L) => x0 + ((lx(L) - xl) / (xh - xl)) * (x1 - x0);
+      const ysp = (v) => Y1s - ((lg(v) - dom[0]) / (dom[1] - dom[0])) * (Y1s - Y0s);
+      for (let e = dom[0]; e <= dom[1]; e++) {
+        el(sv, "line", { x1: x0, x2: x1, y1: ysp(10 ** e), y2: ysp(10 ** e), stroke: "#eceef1" });
+        el(sv, "text", { x: x0 - 6, y: ysp(10 ** e) + 4, "text-anchor": "end", "font-size": 10.5, fill: GRAY }, e === 1 ? "10" : `10^{${e}}`);
+      }
+      el(sv, "line", { x1: x0, x2: x1, y1: Y1s, y2: Y1s, stroke: INK, "stroke-width": 0.8 });
+      el(sv, "line", { x1: x0, x2: x0, y1: Y0s, y2: Y1s, stroke: INK, "stroke-width": 0.8 });
+      [32, 46, 64].forEach((L) => el(sv, "text", { x: xsp(L), y: Y1s + 14, "text-anchor": "middle", "font-size": 10.5, fill: GRAY }, String(L)));
+      el(sv, "text", { x: (x0 + x1) / 2, y: Y1s + 30, "text-anchor": "middle", "font-size": 11, fill: INK }, "L");
+      el(sv, "text", { x: x0, y: Y0s - 8, "font-size": 11.5, "font-weight": 600, fill: INK }, title);
+      ["PT3", "PT", "PTloc4", "K1", "K3", "K5", "NF"].forEach((m) => {
+        const Q = C.split.filter((p) => p.m === m).sort((a, b) => a.L - b.L), nf = m === "NF", col = COL[m];
+        const d = Q.map((p, i) => (i ? "L" : "M") + xsp(p.L).toFixed(1) + "," + ysp(p[key]).toFixed(1)).join("");
+        el(sv, "path", { d, fill: "none", stroke: col, "stroke-width": nf ? 2.6 : 1.2, opacity: nf ? 1 : 0.8 });
+        Q.forEach((p) => {
+          if (key === "tau") el(sv, "line", { x1: xsp(p.L), x2: xsp(p.L), y1: ysp(p.tlo), y2: ysp(p.thi), stroke: col, "stroke-width": nf ? 1.6 : 1, opacity: nf ? 1 : 0.7 });
+          const c = el(sv, "circle", { cx: xsp(p.L), cy: ysp(p[key]), r: nf ? 3.6 : 2.4, fill: col });
+          el(c, "title", {}).textContent = `${nm(m)} L=${p.L}: ${Math.round(p[key])}`;
+        });
+      });
+    });
+  }
+
   function readout(L) {
     const r = C.ratio[L], nf = C.pts.find((p) => p.m === "NF" && p.L === L);
     const alts = C.pts.filter((p) => p.m !== "NF" && p.L === L);
     const sec = u >= 0.5;
-    if (!r) {
-      $("cost-out").innerHTML = tr(
-        `L = ${L} 时，NF-APT 每个独立样本 ${sec ? sci(nf.s) + " H100 秒" : sci(nf.f) + " 次规范力"}，其他方法在 GPU 矩阵里都没有收敛，没有可比的对象。`,
-        `L = ${L}. NF-APT needs ${sec ? sci(nf.s) + " H100 s" : sci(nf.f) + " gauge-force evaluations"} per independent sample. No other method converged here in the GPU matrix, so there is no comparison.`
-      );
-      return;
-    }
     const key = sec ? "s" : "f";
     const rank = 1 + alts.filter((p) => p[key] < nf[key]).length, n = alts.length + 1;
     const pos = rank === 1 ? tr("最便宜", "cheapest") : rank === n ? tr("最贵", "most expensive") : tr(`第 ${rank} 便宜`, `rank ${rank}`);
-    const dev = nf.dev === "A100" ? tr("（A100）", " (A100)") : "";
+    const iv = (a, f) => `${f(a[0])} ${tr("到", "to")} ${f(a[1])}`;
     if (!sec) {
-      const a = alts.find((p) => p.m === r.fm);
+      const a = alts.find((p) => p.m === r.fm), f1 = (x) => x.toFixed(1);
       $("cost-out").innerHTML = tr(
-        `L = ${L} 时，NF-APT 每个独立样本 ${sci(nf.f)} 次规范力，最便宜的其他方法 ${nm(r.fm)} 要 ${sci(a.f)} 次。<b style="color:${COL.NF}">NF-APT 便宜 ${r.f.toFixed(1)} 倍</b>（68% 区间 ${r.f68[0].toFixed(1)} 到 ${r.f68[1].toFixed(1)}），在 ${n} 个方法里${pos}。`,
-        `L = ${L}. NF-APT needs ${sci(nf.f)} gauge-force evaluations per independent sample, the cheapest other method (${nm(r.fm)}) ${sci(a.f)}. <b style="color:${COL.NF}">NF-APT is ${r.f.toFixed(1)} times cheaper</b> (68% interval ${r.f68[0].toFixed(1)} to ${r.f68[1].toFixed(1)}), ${pos} of ${n} methods.`
+        `L = ${L} 时，NF-APT 每个独立样本 ${sci(nf.f)} 次规范力，最便宜的其他方法（${nm(r.fm)}）要 ${sci(a.f)} 次。<b style="color:${COL.NF}">NF-APT 便宜 ${r.f.toFixed(1)} 倍</b>（68% 区间 ${iv(r.f68, f1)}，95% 区间 ${iv(r.f95, f1)}），在 ${n} 个方法里${pos}。`,
+        `L = ${L}. NF-APT needs ${sci(nf.f)} gauge-force evaluations per independent sample, the cheapest other method (${nm(r.fm)}) ${sci(a.f)}. <b style="color:${COL.NF}">NF-APT is ${r.f.toFixed(1)} times cheaper</b> (68% interval ${iv(r.f68, f1)}, 95% interval ${iv(r.f95, f1)}), ${pos} of ${n} methods.`
       );
     } else {
       const a = alts.find((p) => p.m === r.sm);
       $("cost-out").innerHTML = tr(
-        `L = ${L} 时，NF-APT 每个独立样本 ${sci(nf.s)} 秒${dev}，最便宜的其他方法 ${nm(r.sm)} 要 ${sci(a.s)} 秒。<b style="color:#d9644a">NF-APT 贵 ${r1(r.s)} 倍</b>（68% 区间 ${r1(r.s68[0])} 到 ${r1(r.s68[1])}），在 ${n} 个方法里${pos}。`,
-        `L = ${L}. NF-APT needs ${sci(nf.s)} s${dev} per independent sample, the cheapest other method (${nm(r.sm)}) ${sci(a.s)} s. <b style="color:#d9644a">NF-APT is ${r1(r.s)} times more expensive</b> (68% interval ${r1(r.s68[0])} to ${r1(r.s68[1])}), ${pos} of ${n} methods.`
+        `L = ${L} 时，NF-APT 每个独立样本 ${sci(nf.s)} 秒（${nf.dev}），最便宜的其他方法（${nm(r.sm)}）要 ${sci(a.s)} 秒（${a.dev}）。<b style="color:#d9644a">NF-APT 贵 ${r1(r.s)} 倍</b>（68% 区间 ${iv(r.s68, r1)}），在 ${n} 个方法里${pos}。`,
+        `L = ${L}. NF-APT needs ${sci(nf.s)} s (${nf.dev}) per independent sample, the cheapest other method (${nm(r.sm)}) ${sci(a.s)} s (${a.dev}). <b style="color:#d9644a">NF-APT is ${r1(r.s)} times more expensive</b> (68% interval ${iv(r.s68, r1)}), ${pos} of ${n} methods.`
       );
     }
   }
@@ -192,4 +222,6 @@
     }
   }, { threshold: 0.6 });
   io.observe(svg);
+  drawSplit();
+  onLang(drawSplit);
 })();

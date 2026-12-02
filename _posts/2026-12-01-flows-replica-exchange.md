@@ -8,13 +8,13 @@ related_posts: false
 ---
 
 <div class="zh" markdown="1">
-把并行回火里相邻副本的普通交换换成学习到的归一化流映射。梯子变短，每个独立样本所需的规范力少 2 到 3 倍，平衡更快；按 GPU 时间算却贵得多。正文包含中英文讲解、交互图和推导。
+把并行回火里相邻副本的普通交换换成学习到的归一化流映射。梯子变短，每个独立样本所需的规范力少 1.4 到 2.9 倍，平衡更快；按 GPU 时间算却贵得多。正文包含中英文讲解、交互图和推导。
 
 [阅读全文与交互图](/assets/blog/apt/)
 </div>
 
 <div class="en" markdown="1">
-Replacing the plain swap between neighbouring replicas in parallel tempering by a learned normalizing-flow map. The ladder gets shorter, an independent sample needs 2 to 3 times fewer gauge forces and equilibration is faster, while GPU time grows far larger. Bilingual text, interactive figures and derivations.
+Replacing the plain swap between neighbouring replicas in parallel tempering by a learned normalizing-flow map. The ladder gets shorter, an independent sample needs 1.4 to 2.9 times fewer gauge forces and equilibration is faster, while GPU time grows far larger. Bilingual text, interactive figures and derivations.
 
 [Read the full post and interactive figures](/assets/blog/apt/)
 </div>

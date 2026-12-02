@@ -151,7 +151,7 @@
       ? `Λ = ${lam(nfd)} ${tr(`（稠密阶梯，${nfd.R} 个副本）`, `(dense ladder, ${nfd.R} replicas)`)}`
       : `Λ = ${lam(nfd)}`;
     const best = D.best[String(L)];
-    const bestTxt = best === st.alt ? tr("（此 L 上力计算最省的已接受对照）", " (cheapest accepted alternative at this L)") : "";
+    const bestTxt = best === st.alt ? tr("（六种对照里此 L 上每个独立样本用力最少的）", " (fewest forces per independent sample of the six alternatives at this L)") : "";
     const rt = (s) => `${fmtHtml(s.tau_meas)}${tr(" 次扫描", " sweeps")}`;
     const fail = al.passed === false ? tr("，该组未通过冷热起点检验", ", set not accepted in the hot/cold check") : "";
     $("ladder-out").innerHTML =
