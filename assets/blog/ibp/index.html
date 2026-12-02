@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>不抽样的格点场论：用分部积分精确计算</title>
+    <title>Lattice field theory without sampling · 不抽样的格点场论</title>
     <meta name="author" content="Moxian Qian" />
     <link rel="stylesheet" href="katex/katex.min.css" />
     <script defer src="katex/katex.min.js"></script>
@@ -14,101 +14,170 @@
       figure img { width: 100%; max-width: 860px; display: block; margin: 0 auto; }
       figure.small img { max-width: 420px; }
       figcaption { font-size: 0.9em; color: #444; margin-top: 0.4em; }
+      figcaption p { margin: 0.3em 0; }
       .num { border-left: 3px solid #2a7; padding-left: 0.8em; margin: 0.8em 0; }
       .warn { border-left: 3px solid #c63; padding-left: 0.8em; margin: 0.8em 0; }
+      body.lang-both h3 .en { display: block; font-size: 0.8em; color: var(--ink2); font-weight: 600; }
     </style>
   </head>
-  <body class="lang-zh">
+  <body class="lang-en">
+    <header class="bar">
+      <nav class="site-links" aria-label="Site navigation"
+        ><a href="https://qxxmax.github.io/">Moxian Qian</a><a href="https://qxxmax.github.io/blog/">Blog</a></nav
+      >
+      <span class="brand">Lattice IBP</span>
+      <div class="switch">
+        <button data-lang="en" aria-pressed="true">English</button>
+        <button data-lang="zh" aria-pressed="false">中文</button>
+        <button data-lang="both" aria-pressed="false">EN / 中文</button>
+      </div>
+    </header>
     <main>
       <p class="byline">Moxian Qian</p>
-      <h1>不抽样的格点场论：用分部积分精确计算</h1>
-      <p class="lede">
+      <h1><span class="zh">不抽样的格点场论：用分部积分精确计算</span><span class="en">Lattice field theory without sampling: exact results from integration by parts</span></h1>
+      <p class="lede zh">
         复作用量下 $e^{-S}$ 不是概率，格点 Monte Carlo 因此失灵，这就是符号问题。
         本文讲一条不抽样的路线。用分部积分把格点积分化成有限个主积分，再解它们关于跳跃参数的微分方程，在小格子上得到任意精度的精确结果，复权重并不让它变难。
       </p>
+      <p class="lede en">
+        For a complex action $e^{-S}$ is not a probability, so lattice Monte Carlo fails. This is the sign problem.
+        This post describes a route that does not sample. Integration by parts reduces the lattice integrals to a finite set of master integrals, and solving their differential equations in the hopping parameter gives exact results of arbitrary precision on small lattices. Complex weights do not make it any harder.
+      </p>
 
       <nav class="toc">
-        <a href="#ch0">0　为什么不能只靠采样</a>
-        <a href="#ch1">1　物理问题：有限密度的 Bose 气体</a>
-        <a href="#ch2">2　方法 I：分部积分把无穷多个积分变成有限个</a>
-        <a href="#ch3">3　方法 II：对跳跃参数的微分方程</a>
-        <a href="#ch4">4　Bose 气体的结果</a>
-        <a href="#ch5">5　实时间、费米子、U(1) 与 SU(3)</a>
-        <a href="#ch6">6　边界在哪里，为什么</a>
-        <a href="#ch7">7　和已有方法的关系</a>
-        <a href="#ch8">8　下一步</a>
+        <a href="#ch0"><span class="zh">0　为什么不能只靠采样</span><span class="en">0 Why sampling alone is not enough</span></a>
+        <a href="#ch1"><span class="zh">1　物理问题：有限密度的 Bose 气体</span><span class="en">1 The physics problem, a Bose gas at finite density</span></a>
+        <a href="#ch2"><span class="zh">2　方法 I：分部积分把无穷多个积分变成有限个</span><span class="en">2 Method I, integration by parts turns infinitely many integrals into finitely many</span></a>
+        <a href="#ch3"><span class="zh">3　方法 II：对跳跃参数的微分方程</span><span class="en">3 Method II, differential equations in the hopping parameter</span></a>
+        <a href="#ch4"><span class="zh">4　Bose 气体的结果</span><span class="en">4 Results for the Bose gas</span></a>
+        <a href="#ch5"><span class="zh">5　实时间、费米子、U(1) 与 SU(3)</span><span class="en">5 Real time, fermions, U(1) and SU(3)</span></a>
+        <a href="#ch6"><span class="zh">6　边界在哪里，为什么</span><span class="en">6 Where the limits are, and why</span></a>
+        <a href="#ch7"><span class="zh">7　和已有方法的关系</span><span class="en">7 Relation to existing methods</span></a>
+        <a href="#ch8"><span class="zh">8　下一步</span><span class="en">8 Next steps</span></a>
       </nav>
 
       <section id="ch0">
-        <h2>0　为什么不能只靠采样</h2>
-        <p>格点场论的期望值写成</p>
+        <h2><span class="zh">0　为什么不能只靠采样</span><span class="en">0 Why sampling alone is not enough</span></h2>
+        <p class="zh">格点场论的期望值写成</p>
+        <p class="en">In lattice field theory an expectation value reads</p>
         <p>$$\langle O\rangle=\frac{1}{Z}\int \mathcal D\phi\;O[\phi]\,e^{-S[\phi]} .$$</p>
-        <p>
+        <p class="zh">
           Monte Carlo 把 $e^{-S}$ 当成概率，用一条 Markov 链去抽样。这条路在三个地方会出问题。链可能走得太慢（临界减慢），
           可能走不到该去的地方（拓扑冻结），$e^{-S}$ 也可能根本不是概率（符号问题）。下面用我们自己跑的 HMC（混合 Monte Carlo）数据把这三件事摆出来。
         </p>
+        <p class="en">
+          Monte Carlo treats $e^{-S}$ as a probability and samples it with a Markov chain. This can go wrong in three places. The chain can move too slowly (critical slowing down),
+          it can fail to reach where it should go (topological freezing), and $e^{-S}$ may not be a probability at all (the sign problem). Below we show all three with data from our own HMC (hybrid Monte Carlo) runs.
+        </p>
 
         <figure>
-          <img src="figs/fig_sampling.png" alt="HMC 拓扑荷历史、拓扑冻结与临界减慢" />
+          <img src="figs/fig_sampling.png" alt="HMC topological charge histories, topological freezing and critical slowing down / HMC 拓扑荷历史、拓扑冻结与临界减慢" />
           <figcaption>
-            <b>图 0.1</b>　我们的 HMC 数据。(a) 二维 U(1) 规范理论里拓扑荷 $Q$ 随 Monte Carlo 时间的变化，从上到下 $\beta$ 越来越大。
-            (b) $Q$ 的自相关时间随 $\beta$ 的变化，空心点是下界。(c) 二维 $\phi^4$ 在临界点附近，磁化的自相关时间随格子边长 $L$ 的变化。
+            <p class="zh"><b>图 0.1</b>　我们的 HMC 数据。(a) 二维 U(1) 规范理论里拓扑荷 $Q$ 随 Monte Carlo 时间的变化，从上到下 $\beta$ 越来越大。
+            (b) $Q$ 的自相关时间随 $\beta$ 的变化，空心点是下界。(c) 二维 $\phi^4$ 在临界点附近，磁化的自相关时间随格子边长 $L$ 的变化。</p>
+            <p class="en"><b>Fig. 0.1</b> Our HMC data. (a) The topological charge $Q$ of two-dimensional U(1) gauge theory against Monte Carlo time, with $\beta$ increasing from top to bottom.
+            (b) The autocorrelation time of $Q$ against $\beta$. Open symbols are lower bounds. (c) The autocorrelation time of the magnetization of two-dimensional $\phi^4$ near the critical point against the lattice size $L$.</p>
           </figcaption>
         </figure>
 
-        <h3>0.1　临界减慢</h3>
-        <p>
+        <h3><span class="zh">0.1　临界减慢</span><span class="en">0.1 Critical slowing down</span></h3>
+        <p class="zh">
           衡量链走得多慢的量是<b>积分自相关时间</b> $\tau_{\rm int}$，$N$ 个样本只相当于 $N/(2\tau_{\rm int})$ 个独立样本。
           在相变点附近，关联长度 $\xi$ 变大。局部更新要把信息传过 $\xi$ 那么远，构型才能忘掉自己，于是 $\tau_{\rm int}\propto\xi^{z}$，
           在边长为 $L$ 的有限格子上就是 $\tau_{\rm int}\propto L^{z}$。
         </p>
-        <p>
+        <p class="en">
+          How slowly a chain moves is measured by the <b>integrated autocorrelation time</b> $\tau_{\rm int}$. $N$ samples are worth only $N/(2\tau_{\rm int})$ independent ones.
+          Near a phase transition the correlation length $\xi$ grows. A local update has to carry information across a distance $\xi$ before a configuration forgets itself, so $\tau_{\rm int}\propto\xi^{z}$,
+          which on a finite lattice of size $L$ becomes $\tau_{\rm int}\propto L^{z}$.
+        </p>
+        <p class="zh">
           我们的 $\phi^4$ HMC 在 $L$ 从 8 到 32 时，$\tau_{\rm int}$ 从 15 涨到约 500，$z\approx2.4$（图 0.1c）。Fourier 加速给每个动量模不同的步长，让长波模走得和短波模一样快，
           它把 $\tau_{\rm int}$ 压低了一个数量级，但增长的趋势还在。
         </p>
-        <p>
+        <p class="en">
+          In our $\phi^4$ HMC, $\tau_{\rm int}$ grows from 15 to about 500 as $L$ goes from 8 to 32, so $z\approx2.4$ (Fig. 0.1c). Fourier acceleration gives each momentum mode its own step size so that long-wavelength modes move as fast as short-wavelength ones.
+          It lowers $\tau_{\rm int}$ by an order of magnitude, but the growth remains.
+        </p>
+        <p class="zh">
           对自旋系统，这个问题已经被<b>团簇算法</b>（Wolff）解决了。它在同号的相邻自旋之间以一定概率连键，把连起来的一整团一起翻转。
           这些团恰好就是物理上关联在一起的区域，大小自动跟着 $\xi$ 长大，所以一步就能在尺度 $\xi$ 上更新。
           二维 Ising 模型上，局部算法的 $z\approx2.2$，Wolff 算法降到约 0.25。$\phi^4$ 也能借用这个办法，规范理论却没有同样好用的团簇算法。
         </p>
+        <p class="en">
+          For spin systems this problem has been solved by <b>cluster algorithms</b> (Wolff). Bonds are placed with some probability between neighbouring spins of the same sign, and each connected cluster is flipped as a whole.
+          The clusters are exactly the physically correlated regions, and their size grows with $\xi$ by itself, so a single step updates the system on the scale $\xi$.
+          In the two-dimensional Ising model local algorithms have $z\approx2.2$, while the Wolff algorithm brings it down to about 0.25. $\phi^4$ can borrow this idea, but gauge theories have no cluster algorithm that works as well.
+        </p>
 
-        <h3>0.2　拓扑冻结</h3>
-        <p>
+        <h3><span class="zh">0.2　拓扑冻结</span><span class="en">0.2 Topological freezing</span></h3>
+        <p class="zh">
           二维 U(1) 规范理论的变量是格点链上的相位，$\beta$ 是耦合常数的倒数，越大越接近连续极限。规范场有一个只取整数的<b>拓扑荷</b> $Q$。
           从一个 $Q$ 换到另一个，构型必须翻过一个随 $\beta$ 增高的作用量势垒，到连续极限时不同的 $Q$ 之间完全隔开。
           $\beta$ 每增加 1，$Q$ 的自相关时间就乘约 6（图 0.1b）。到 $\beta=24$，16 条链各走 20 万步，$Q$ 一次都没变，每条链都停在起点所在的扇区（图 0.1a 最下面）。
         </p>
-        <div class="warn">
+        <p class="en">
+          The variables of two-dimensional U(1) gauge theory are phases on the lattice links, and $\beta$ is the inverse coupling. The larger $\beta$, the closer to the continuum limit. The gauge field carries an integer-valued <b>topological charge</b> $Q$.
+          To change from one $Q$ to another a configuration has to cross an action barrier that grows with $\beta$, and in the continuum limit the different $Q$ are completely separated.
+          Each unit increase of $\beta$ multiplies the autocorrelation time of $Q$ by about 6 (Fig. 0.1b). At $\beta=24$, 16 chains of 200,000 steps each never change $Q$ once, and every chain stays in the sector it started in (bottom of Fig. 0.1a).
+        </p>
+        <div class="warn zh">
           麻烦在于它不报警。plaquette 是最小方格四条链相位之和的余弦，$\beta=7$ 时它的自相关时间只有 14，看上去一切正常，而 $Q$ 的自相关时间约 1 万。
           冻结的链给出的 $\langle Q^2\rangle$ 可以错得离谱，$L=32$、$\beta=12$ 时是 40，精确值是 2.3。Wilson 圈（沿闭合回路的链变量乘积）也跟着偏，
           $L=32$、$\beta=7$ 时 $4\times4$ 的 Wilson 圈偏低约 0.01。
         </div>
+        <div class="warn en">
+          The trouble is that nothing raises an alarm. The plaquette, the cosine of the sum of the four link phases around the smallest square, has an autocorrelation time of only 14 at $\beta=7$ and everything looks fine, while the autocorrelation time of $Q$ is about 10,000.
+          A frozen chain can get $\langle Q^2\rangle$ badly wrong. At $L=32$ and $\beta=12$ it gives 40 where the exact value is 2.3. Wilson loops (products of link variables around a closed path) are biased as well,
+          and at $L=32$, $\beta=7$ the $4\times4$ Wilson loop comes out about 0.01 too low.
+        </div>
 
-        <h3>0.3　符号问题</h3>
-        <p>
-          有限密度（化学势 $\mu\neq0$）或实时间时，$S$ 是复数，$e^{-S}$ 不再是概率。通常只用它的模去抽样，再把相位 $e^{i\varphi}$ 乘回去，这叫<b>相位淬火</b>，记作 pq，
+        <h3><span class="zh">0.3　符号问题</span><span class="en">0.3 The sign problem</span></h3>
+        <p class="zh">
+          有限密度（化学势 $\mu\neq0$）或实时间时，$S$ 是复数，$e^{-S}$ 不再是概率。
+          格点上的欧氏时间 $\tau$ 本来就是从实时间 $t$ 经 Wick 转动 $t=-i\tau$ 得来的，它把振荡的 $e^{iS_M}$ 变成实的 $e^{-S_E}$，要算实时间的量就得把这个转动撤回，权重随之变成复数。
+          通常只用它的模去抽样，再把相位 $e^{i\varphi}$ 乘回去，这叫<b>相位淬火</b>，记作 pq，
           $$\langle O\rangle=\frac{\langle O\,e^{i\varphi}\rangle_{\rm pq}}{\langle e^{i\varphi}\rangle_{\rm pq}},\qquad
           \langle e^{i\varphi}\rangle_{\rm pq}=\frac{Z}{Z_{\rm pq}}=e^{-V\Delta f}.$$
           这里 $V$ 是体积，$\Delta f$ 是两个系综每单位体积的自由能之差。分母随 $V$ 指数地变小，所需样本数按 $1/\langle e^{i\varphi}\rangle^2$ 增长。
         </p>
-        <p>
+        <p class="en">
+          At finite density (chemical potential $\mu\neq0$) or in real time $S$ is complex and $e^{-S}$ is no longer a probability.
+          The Euclidean time $\tau$ of the lattice is itself obtained from real time $t$ by the Wick rotation $t=-i\tau$, which turns the oscillating $e^{iS_M}$ into the real $e^{-S_E}$. Real-time quantities require undoing this rotation, and the weight becomes complex.
+          The usual remedy samples with the modulus alone and multiplies the phase $e^{i\varphi}$ back in. This is called <b>phase quenching</b> and is denoted pq,
+          $$\langle O\rangle=\frac{\langle O\,e^{i\varphi}\rangle_{\rm pq}}{\langle e^{i\varphi}\rangle_{\rm pq}},\qquad
+          \langle e^{i\varphi}\rangle_{\rm pq}=\frac{Z}{Z_{\rm pq}}=e^{-V\Delta f}.$$
+          Here $V$ is the volume and $\Delta f$ is the difference in free energy per unit volume between the two ensembles. The denominator falls exponentially with $V$, and the number of samples needed grows like $1/\langle e^{i\varphi}\rangle^2$.
+        </p>
+        <p class="zh">
           这不只是玩具模型的问题。QCD 在重夸克极限下的有效理论（Fromm、Langelage、Lottini、Philipsen 2012）是研究有限密度的常用模型，
           在三维格子上它的平均相位随体积指数衰减，衰减最快的地方在半填充两侧（Bühlmann、Wenger 2021）。第 5 章用精确结果看到同样的图像。
         </p>
-        <p>
+        <p class="en">
+          This is not just a problem of toy models. The effective theory of QCD in the heavy-quark limit (Fromm, Langelage, Lottini, Philipsen 2012) is a standard model for studying finite density.
+          On three-dimensional lattices its average phase decays exponentially with the volume, fastest on either side of half filling (Bühlmann, Wenger 2021). Section 5 sees the same picture in exact results.
+        </p>
+        <p class="zh">
           绕开符号问题的另一条路是复 Langevin。它把场复化，让随机过程在复平面上走，不需要正的权重，但不保证收敛到对的答案，5.1 节有一个例子。
         </p>
+        <p class="en">
+          Another way around the sign problem is complex Langevin. It complexifies the field and lets a stochastic process move in the complex plane. It needs no positive weight, but it is not guaranteed to converge to the right answer. Section 5.1 has an example.
+        </p>
 
-        <h3>0.4　本文的回答</h3>
-        <p>
+        <h3><span class="zh">0.4　本文的回答</span><span class="en">0.4 The answer of this post</span></h3>
+        <p class="zh">
           后面的方法不抽样，没有 Markov 链，复权重只改变方程的系数。它的代价是另一种指数增长，独立积分（主积分）的个数随格点数指数增长，所以只能做小格子。
           临界减慢和拓扑冻结要在大格子上才显现，本文针对的是第三个问题。在小格子上，无论相位抵消得多厉害，它都给出任意精度的精确值，可以用来检验复 Langevin 这类绕开符号问题的方法。
+        </p>
+        <p class="en">
+          The method below does not sample. There is no Markov chain, and a complex weight only changes the coefficients of the equations. Its price is a different exponential growth. The number of independent integrals (master integrals) grows exponentially with the number of sites, so only small lattices are possible.
+          Critical slowing down and topological freezing show up only on large lattices, and this post addresses the third problem. On small lattices the method gives exact values of arbitrary precision however strong the phase cancellation is, and these values can be used to test methods such as complex Langevin that work around the sign problem.
         </p>
       </section>
 
       <section id="ch1">
-        <h2>1　物理问题：有限密度的 Bose 气体</h2>
-        <p>
+        <h2><span class="zh">1　物理问题：有限密度的 Bose 气体</span><span class="en">1 The physics problem, a Bose gas at finite density</span></h2>
+        <p class="zh">
           最简单、但已经有符号问题的模型，是带化学势的<b>相对论 Bose 气体</b>，即复标量场 $\phi^4$。格点上的作用量是
           $$S=\sum_x\Big[\eta\,|\phi_x|^2+\lambda|\phi_x|^4\Big]-\sum_{x,\nu}\Big(e^{\mu\delta_{\nu0}}\,\phi_x^*\phi_{x+\hat\nu}+e^{-\mu\delta_{\nu0}}\,\phi_{x+\hat\nu}^*\phi_x\Big),
           \qquad \eta=2d+m^2 ,$$
@@ -116,16 +185,28 @@
           下文取 $m^2=\lambda=1$。要算的是场的涨落和粒子数密度
           $$\langle|\phi|^2\rangle,\qquad n=\frac{1}{V}\frac{\partial\ln Z}{\partial\mu}=\frac1V\Big\langle\sum_x\big(e^{\mu}\phi_x^*\phi_{x+\hat0}-e^{-\mu}\phi_{x+\hat0}^*\phi_x\big)\Big\rangle .$$
         </p>
-        <p>
+        <p class="en">
+          The simplest model that already has a sign problem is the <b>relativistic Bose gas</b> at nonzero chemical potential, that is, a complex scalar $\phi^4$ field. Its lattice action is
+          $$S=\sum_x\Big[\eta\,|\phi_x|^2+\lambda|\phi_x|^4\Big]-\sum_{x,\nu}\Big(e^{\mu\delta_{\nu0}}\,\phi_x^*\phi_{x+\hat\nu}+e^{-\mu\delta_{\nu0}}\,\phi_{x+\hat\nu}^*\phi_x\Big),
+          \qquad \eta=2d+m^2 ,$$
+          where $d$ is the dimension, $\hat\nu$ is the unit step in direction $\nu$ and $\nu=0$ is the time direction. The chemical potential $\mu$ enters only the hopping terms in the time direction, as a factor $e^{\mu}$ forward and $e^{-\mu}$ backward. For $\mu\neq0$ the two terms are no longer complex conjugates of each other and $S$ becomes complex.
+          Below we take $m^2=\lambda=1$. We want the field fluctuation and the particle number density
+          $$\langle|\phi|^2\rangle,\qquad n=\frac{1}{V}\frac{\partial\ln Z}{\partial\mu}=\frac1V\Big\langle\sum_x\big(e^{\mu}\phi_x^*\phi_{x+\hat0}-e^{-\mu}\phi_{x+\hat0}^*\phi_x\big)\Big\rangle .$$
+        </p>
+        <p class="zh">
           这个模型在大体积上已经有别的解法。把场改写成整数的流变量（对偶表示）后权重变正，可以用 worm 算法抽样，复 Langevin 在这里也能用。我们选它，正是因为有这些方法可以对照。
           之后同一套方法推广到实时间、费米子、U(1) 规范场和 SU(3) 的重夸克有效理论。
+        </p>
+        <p class="en">
+          At large volume this model can already be solved in other ways. Rewritten in integer flux variables (the dual representation) its weight is positive and can be sampled with a worm algorithm, and complex Langevin works here too. We chose it precisely because these methods are available for comparison.
+          The same machinery is then extended to real time, fermions, U(1) gauge fields and the SU(3) heavy-quark effective theory.
         </p>
       </section>
 
       <section id="ch2">
-        <h2>2　方法 I：分部积分把无穷多个积分变成有限个</h2>
-        <h3>2.1　单个格点</h3>
-        <p>
+        <h2><span class="zh">2　方法 I：分部积分把无穷多个积分变成有限个</span><span class="en">2 Method I, integration by parts turns infinitely many integrals into finitely many</span></h2>
+        <h3><span class="zh">2.1　单个格点</span><span class="en">2.1 A single site</span></h3>
+        <p class="zh">
           只有一个格点、没有跳跃时，$\phi$ 的辐角可以直接积掉，剩下 $r=|\phi|^2$ 上的一维积分。定义一族积分
           $$J_a=\int_0^\infty dr\; r^a\,e^{-\eta r-\lambda r^2},\qquad a=0,1,2,\dots$$
           全导数的积分为零，于是
@@ -134,233 +215,407 @@
           例如对 $\eta$ 求导等于在被积函数里乘 $-r$，再用上面的关系消掉 $J_2$，就得到
           $$\frac{d}{d\eta}\begin{pmatrix}J_0\\ J_1\end{pmatrix}=\begin{pmatrix}0&-1\\[2pt] -\frac{1}{2\lambda}&\frac{\eta}{2\lambda}\end{pmatrix}\begin{pmatrix}J_0\\ J_1\end{pmatrix}.$$
         </p>
-        <div class="num">
+        <p class="en">
+          With a single site and no hopping, the phase of $\phi$ integrates out directly and leaves a one-dimensional integral over $r=|\phi|^2$. Define the family of integrals
+          $$J_a=\int_0^\infty dr\; r^a\,e^{-\eta r-\lambda r^2},\qquad a=0,1,2,\dots$$
+          The integral of a total derivative vanishes, so
+          $$0=\int_0^\infty dr\,\frac{d}{dr}\Big(r^{a+1}e^{-\eta r-\lambda r^2}\Big)\;\Longrightarrow\;(a+1)\,J_a=\eta\,J_{a+1}+2\lambda\,J_{a+2}.$$
+          This single relation writes all of $J_2, J_3,\dots$ as combinations of $J_0$ and $J_1$. Of infinitely many integrals only two are independent, and they are called <b>master integrals</b>. They obey a closed system of differential equations in the parameters.
+          For example, a derivative in $\eta$ multiplies the integrand by $-r$, and eliminating $J_2$ with the relation above gives
+          $$\frac{d}{d\eta}\begin{pmatrix}J_0\\ J_1\end{pmatrix}=\begin{pmatrix}0&-1\\[2pt] -\frac{1}{2\lambda}&\frac{\eta}{2\lambda}\end{pmatrix}\begin{pmatrix}J_0\\ J_1\end{pmatrix}.$$
+        </p>
+        <div class="num zh">
           一维格子（$d=1$）取 $\eta=3$、$\lambda=1$，此时 $J_0=\tfrac12\sqrt{\pi}\,e^{9/4}\,{\rm erfc}(3/2)=0.284998$，$J_1=(1-3J_0)/2=0.072504$，由关系得到 $J_2=(J_0-3J_1)/2=0.033744$。
         </div>
-        <p>整个方法就是这两件事在格点上的推广。先用分部积分找出主积分，再对一个参数解微分方程。</p>
+        <div class="num en">
+          On a one-dimensional lattice ($d=1$) with $\eta=3$ and $\lambda=1$ one has $J_0=\tfrac12\sqrt{\pi}\,e^{9/4}\,{\rm erfc}(3/2)=0.284998$ and $J_1=(1-3J_0)/2=0.072504$, and the relation gives $J_2=(J_0-3J_1)/2=0.033744$.
+        </div>
+        <p class="zh">整个方法就是这两件事在格点上的推广。先用分部积分找出主积分，再对一个参数解微分方程。</p>
+        <p class="en">The whole method is these two steps generalized to the lattice. First find the master integrals by integration by parts, then solve a differential equation in one parameter.</p>
 
-        <h3>2.2　格点上</h3>
-        <p>
+        <h3><span class="zh">2.2　格点上</span><span class="en">2.2 On the lattice</span></h3>
+        <p class="zh">
           把每个格点的 $\phi_x,\phi_x^*$ 当作独立的复变量 $z_x,w_x$。积分族是所有单项式 $u(z,w)$ 的积分 $\langle u\rangle\equiv\int u\,e^{-S}$，这里不归一化，$\langle1\rangle=Z$。
           对每个变量、每个单项式都有一条关系
           $$\int\frac{\partial}{\partial z_k}\Big(u\,e^{-S}\Big)=0\;\Longrightarrow\;\big\langle\partial_k u\big\rangle=\big\langle u\,\partial_k S\big\rangle .$$
           实际只能生成有限多条关系，所以只取总次数不超过 $M$ 的单项式，这个范围叫<b>盒子</b>。把单项式按次数排序，从次数最高的开始做高斯消元（Laporta 算法），
           消不掉、且离盒子边界足够远的就是主积分。加大 $M$ 时主积分不变，说明盒子够大了。
         </p>
-        <p>
+        <p class="en">
+          Treat $\phi_x$ and $\phi_x^*$ at each site as independent complex variables $z_x,w_x$. The integral family consists of the integrals $\langle u\rangle\equiv\int u\,e^{-S}$ of all monomials $u(z,w)$. They are not normalized, so $\langle1\rangle=Z$.
+          For every variable and every monomial there is a relation
+          $$\int\frac{\partial}{\partial z_k}\Big(u\,e^{-S}\Big)=0\;\Longrightarrow\;\big\langle\partial_k u\big\rangle=\big\langle u\,\partial_k S\big\rangle .$$
+          In practice only finitely many relations can be generated, so we keep monomials of total degree at most $M$, a range called the <b>box</b>. The monomials are ordered by degree and Gaussian elimination starts from the highest degree (the Laporta algorithm).
+          Integrals that cannot be eliminated and lie far enough from the boundary of the box are the master integrals. When the masters stay the same as $M$ is increased, the box is large enough.
+        </p>
+        <p class="zh">
           对称性让很多积分相等。平移和反射使不同位置的同型单项式相等，U(1) 荷守恒（$z\to e^{i\alpha}z,\ w\to e^{-i\alpha}w$）使 $z$ 和 $w$ 次数不同的单项式积分为零。
           所以只需保留每个对称类的一个代表，下面的主积分数都指对称类代表的个数。
         </p>
+        <p class="en">
+          Symmetries make many integrals equal. Translations and reflections equate monomials of the same shape at different positions, and U(1) charge conservation ($z\to e^{i\alpha}z,\ w\to e^{-i\alpha}w$) makes the integral of any monomial with different degrees in $z$ and $w$ vanish.
+          So one representative per symmetry class is enough, and the numbers of master integrals below count these representatives.
+        </p>
         <table>
-          <tr><th>一维格点数 $N_t$</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
-          <tr><td>主积分（对称类代表）</td><td>2</td><td>4</td><td>8</td><td>16</td><td>34</td><td>78</td><td>180</td></tr>
+          <tr><th><span class="zh">一维格点数</span><span class="en">1D sites</span> $N_t$</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+          <tr><td><span class="zh">主积分（对称类代表）</span><span class="en">master integrals (symmetry classes)</span></td><td>2</td><td>4</td><td>8</td><td>16</td><td>34</td><td>78</td><td>180</td></tr>
         </table>
-        <p>
+        <p class="zh">
           这个数有几何含义。不扣格子对称性时，主积分数等于复化作用量的<b>临界点</b>（鞍点，$\partial S=0$ 的解）的个数，这是 Lee 和 Pomeransky 的定理。
           U(1) 荷使每个非平凡鞍点连成一个圆，叫一条轨道，所以计数是原点 1 个加上鞍点轨道数。我们直接解 $\partial S=0$（用 Gröbner 基，一种求多项式方程组全部解的代数算法）数鞍点，
           $N_t=2,3,4,5$ 得到 $1+4$、$1+15$、$1+48$、$1+165$，和不扣格子对称性的主积分数 5、16、49、166 完全相同。
         </p>
-        <p>
+        <p class="en">
+          This number has a geometric meaning. Without dividing out lattice symmetries, the number of master integrals equals the number of <b>critical points</b> (saddle points, solutions of $\partial S=0$) of the complexified action. This is a theorem of Lee and Pomeransky.
+          The U(1) charge sweeps each nontrivial saddle into a circle, called an orbit, so the count is 1 for the origin plus the number of saddle orbits. We counted the saddles by solving $\partial S=0$ directly with Gröbner bases, an algebraic algorithm that finds all solutions of a polynomial system.
+          For $N_t=2,3,4,5$ this gives $1+4$, $1+15$, $1+48$ and $1+165$, exactly the master integral counts 5, 16, 49 and 166 without lattice symmetries.
+        </p>
+        <p class="zh">
           这些鞍点也是 Lefschetz 顶针方法里的鞍点。这个方法把积分围道变形成从各鞍点出发的最速下降面（顶针）之和，符号问题就是这些贡献带着相位互相抵消。
           主积分的个数就是要追踪的独立贡献的个数，它不依赖这些贡献抵消得多厉害。
+        </p>
+        <p class="en">
+          These saddles are also the saddles of the Lefschetz thimble method. That method deforms the integration contour into a sum of steepest-descent manifolds (thimbles) attached to the saddles, and the sign problem is the cancellation between their contributions, which carry phases.
+          The number of master integrals is the number of independent contributions that must be tracked, and it does not depend on how strongly they cancel.
         </p>
       </section>
 
       <section id="ch3">
-        <h2>3　方法 II：对跳跃参数的微分方程</h2>
-        <h3>3.1　方程从哪来</h3>
-        <p>
+        <h2><span class="zh">3　方法 II：对跳跃参数的微分方程</span><span class="en">3 Method II, differential equations in the hopping parameter</span></h2>
+        <h3><span class="zh">3.1　方程从哪来</span><span class="en">3.1 Where the equations come from</span></h3>
+        <p class="zh">
           在跳跃项前加一个参数 $t$，写成 $S=S_0-t\,H$。$S_0$ 是各格点自己的部分，$H$ 是跳跃项，物理点是 $t=1$。对 $t$ 求导只是在被积函数里多乘一个 $H$，
           $$\frac{d}{dt}\langle u\rangle_t=\langle H\,u\rangle_t .$$
           $Hu$ 是另一些单项式，用分部积分（IBP）约化回主积分，就得到主积分向量 $\vec f$ 的线性方程组
           $$\frac{d}{dt}\,\vec f(t)=A(t)\,\vec f(t).$$
           $A(t)$ 的元素是 $t$ 的有理函数。在我们算过的所有情形里分母都只有 $t$ 的幂，所以方程唯一的有限奇点在 $t=0$。
         </p>
-        <h3>3.2　两个格点的完整例子</h3>
-        <p>
+        <p class="en">
+          Put a parameter $t$ in front of the hopping term and write $S=S_0-t\,H$, where $S_0$ is the on-site part, $H$ is the hopping term and the physical point is $t=1$. A derivative in $t$ just multiplies the integrand by $H$,
+          $$\frac{d}{dt}\langle u\rangle_t=\langle H\,u\rangle_t .$$
+          $Hu$ is a combination of other monomials. Reducing them back to master integrals by integration by parts (IBP) gives a linear system for the vector of master integrals $\vec f$,
+          $$\frac{d}{dt}\,\vec f(t)=A(t)\,\vec f(t).$$
+          The entries of $A(t)$ are rational functions of $t$. In every case we computed the denominators contain only powers of $t$, so the only finite singular point of the equation is $t=0$.
+        </p>
+        <h3><span class="zh">3.2　两个格点的完整例子</span><span class="en">3.2 A complete two-site example</span></h3>
+        <p class="zh">
           两格点的环取 $\mu=0$。两格点时前后两条链连接同一对格点，$\mu$ 只以 $2\cosh\mu$ 出现，没有符号问题，这里只用来展示方法。4 个主积分取为
           $\vec f=\big(\langle z_0z_1w_0w_1\rangle,\ \langle z_0w_0\rangle,\ \langle z_0w_1\rangle,\ \langle 1\rangle\big)$，程序算出的精确矩阵是
           $$\frac{d}{dt}\vec f=\begin{pmatrix}0&-12t&4t^2+9&2t\\ 0&4t&-6&0\\ 4&0&-1/t&0\\ 0&0&4&0\end{pmatrix}\vec f .$$
           最后一行是 $dZ/dt=4\langle z_0w_1\rangle$。配分函数对跳跃强度的导数就是跳跃项的期望，两条链各有两个方向，共 4 项，由对称性都等于 $\langle z_0w_1\rangle$。
           第三行的 $-1/t$ 是奇点的来源，因为 $\langle z_0w_1\rangle$ 要粒子跳一步才不为零，在 $t=0$ 处正比于 $t$。
         </p>
-        <p>
+        <p class="en">
+          Take a ring of two sites at $\mu=0$. With two sites the forward and backward links connect the same pair of sites, so $\mu$ appears only as $2\cosh\mu$ and there is no sign problem. The example only illustrates the method. The four master integrals are chosen as
+          $\vec f=\big(\langle z_0z_1w_0w_1\rangle,\ \langle z_0w_0\rangle,\ \langle z_0w_1\rangle,\ \langle 1\rangle\big)$, and the exact matrix computed by the program is
+          $$\frac{d}{dt}\vec f=\begin{pmatrix}0&-12t&4t^2+9&2t\\ 0&4t&-6&0\\ 4&0&-1/t&0\\ 0&0&4&0\end{pmatrix}\vec f .$$
+          The last row is $dZ/dt=4\langle z_0w_1\rangle$. The derivative of the partition function in the hopping strength is the expectation of the hopping term, which has two directions on each of the two links, 4 terms in total, all equal to $\langle z_0w_1\rangle$ by symmetry.
+          The $-1/t$ in the third row is the origin of the singularity. $\langle z_0w_1\rangle$ is nonzero only after a particle hops once, so it is proportional to $t$ near $t=0$.
+        </p>
+        <p class="zh">
           $t=0$ 处的初值是单格点积分的乘积，$\langle1\rangle=J_0^2$，$\langle z_0w_0\rangle=J_0J_1$，$\langle z_0z_1w_0w_1\rangle=J_1^2$，$\langle z_0w_1\rangle=0$。
           更一般地，主积分在 $t=0$ 的 Taylor 系数 $\langle H^ku\rangle_0/k!$ 就是<b>跳跃展开</b>的系数，所以解这个方程相当于把跳跃展开精确地求和到所有阶。
         </p>
-        <h3>3.3　$t=0$ 的奇点怎么处理</h3>
-        <p>
+        <p class="en">
+          The initial values at $t=0$ are products of single-site integrals, $\langle1\rangle=J_0^2$, $\langle z_0w_0\rangle=J_0J_1$, $\langle z_0z_1w_0w_1\rangle=J_1^2$ and $\langle z_0w_1\rangle=0$.
+          More generally, the Taylor coefficients $\langle H^ku\rangle_0/k!$ of the master integrals at $t=0$ are the coefficients of the <b>hopping expansion</b>, so solving the equation amounts to summing the hopping expansion exactly to all orders.
+        </p>
+        <h3><span class="zh">3.3　$t=0$ 的奇点怎么处理</span><span class="en">3.3 Handling the singularity at $t=0$</span></h3>
+        <p class="zh">
           把矩阵写成 $A(t)=A_0/t+A_1+A_2t+\cdots$。只有一阶极点的方程叫 <b>Fuchs 形式</b>，它的解可以写成级数 $\vec f=\sum_k \vec c_k\,t^k$，系数满足递推
           $$(k-A_0)\,\vec c_k=\sum_{i\ge1}A_i\,\vec c_{k-i}.$$
           只要 $k$ 不是 $A_0$ 的本征值，$\vec c_k$ 就由前面的系数唯一确定。$k$ 等于 $A_0$ 的某个非负整数本征值时叫<b>共振</b>，这些阶的系数从跳跃展开直接取。
           两格点例子里 $A_0$ 只有一个非零元 $-1$，本征值是 $0,0,0,-1$，只有 $k=0$ 共振，需要的就是上面的初值，之后每一阶都由递推得到。
         </p>
-        <p>
+        <p class="en">
+          Write the matrix as $A(t)=A_0/t+A_1+A_2t+\cdots$. An equation with only a simple pole is said to be in <b>Fuchsian form</b>. Its solution can be written as a series $\vec f=\sum_k \vec c_k\,t^k$ whose coefficients obey the recursion
+          $$(k-A_0)\,\vec c_k=\sum_{i\ge1}A_i\,\vec c_{k-i}.$$
+          As long as $k$ is not an eigenvalue of $A_0$, $\vec c_k$ is fixed uniquely by the earlier coefficients. When $k$ equals a nonnegative integer eigenvalue of $A_0$ one speaks of a <b>resonance</b>, and the coefficients at these orders are taken directly from the hopping expansion.
+          In the two-site example $A_0$ has a single nonzero entry $-1$, its eigenvalues are $0,0,0,-1$, and only $k=0$ is resonant. What is needed there is just the initial values above, and every later order follows from the recursion.
+        </p>
+        <p class="zh">
           格点多了以后，$A(t)$ 在 $t=0$ 会出现二阶或更高的极点，原因是 $t=0$ 处独立积分变少。三格点不扣对称性时，$t\neq0$ 有 16 个主积分，$t=0$ 只剩单格点组合的 $2^3=8$ 个，
           为 $t\neq0$ 选的基在 $t=0$ 退化了。这时用 Lee 的<b>平衡变换</b>，这是 Feynman 积分中的标准做法。它换一组依赖 $t$ 的基 $\vec g=T(t)\vec f$，每一步把一部分基乘以或除以 $t$，
           直到方程变成 Fuchs 形式，再照上面的递推做。
         </p>
-        <h3>3.4　为什么还要分步走到 $t=1$</h3>
-        <p>
+        <p class="en">
+          With more sites $A(t)$ develops poles of second or higher order at $t=0$, because fewer integrals are independent at $t=0$. For three sites without symmetry reduction there are 16 master integrals at $t\neq0$ but only the $2^3=8$ products of single-site integrals at $t=0$,
+          so the basis chosen for $t\neq0$ degenerates at $t=0$. The remedy is Lee's <b>balance transformations</b>, a standard tool for Feynman integrals. They change to a $t$-dependent basis $\vec g=T(t)\vec f$, multiplying or dividing part of the basis by $t$ at each step,
+          until the equation is in Fuchsian form, after which the recursion above applies.
+        </p>
+        <h3><span class="zh">3.4　为什么还要分步走到 $t=1$</span><span class="en">3.4 Why we still step to $t=1$</span></h3>
+        <p class="zh">
           既然 $t=0$ 是唯一的有限奇点，级数在 $t=1$ 本来就收敛，问题出在数值上。方程有多个独立解，物理的那个增长最慢，其余的增长极快。
           级数在 $t=1$ 处的各项先变得极大再相互抵消，任何舍入误差都会激发快增长的解，被放大到 $10^{100}$ 倍的量级。所以只在 $t=0$ 附近用级数（到 $t=1/16$），
           然后用高阶 Taylor 展开一小步一小步走到 $t=1$，全程用几百位精度。
         </p>
-        <div class="num">
+        <p class="en">
+          Since $t=0$ is the only finite singular point, the series does converge at $t=1$. The problem is numerical. The equation has several independent solutions, the physical one grows the slowest and the others grow extremely fast.
+          At $t=1$ the terms of the series first become huge and then cancel, and any rounding error excites the fast-growing solutions and is amplified by a factor of order $10^{100}$. So the series is used only near $t=0$ (up to $t=1/16$),
+          and from there high-order Taylor expansions carry the solution to $t=1$ in small steps, with a few hundred digits of precision throughout.
+        </p>
+        <div class="num zh">
           两格点的结果是 $\langle|\phi|^2\rangle=\langle z_0w_0\rangle/\langle1\rangle=0.3177266631\ldots$，可以要多少位给多少位。
         </div>
-        <h3>3.5　精确的 $A(t)$ 怎么得到</h3>
-        <p>
+        <div class="num en">
+          The two-site result is $\langle|\phi|^2\rangle=\langle z_0w_0\rangle/\langle1\rangle=0.3177266631\ldots$, to as many digits as one wants.
+        </div>
+        <h3><span class="zh">3.5　精确的 $A(t)$ 怎么得到</span><span class="en">3.5 How the exact $A(t)$ is obtained</span></h3>
+        <p class="zh">
           在有理数上消元，中间结果的位数会爆炸，$\mu=0.5$ 时 $A(t)$ 的系数就有上百位。所以消元改在模一个大素数 $p$ 的整数（有限域）上做，每个数只占一个机器字。
           在若干个 $t$ 值和若干个素数上重复，用插值恢复对 $t$ 的依赖，再用中国剩余定理把不同素数的结果拼成一个大模数下的值，最后用有理数重建找回真正的分数。
           这一部分以及方程筛选、插值和自适应步长等加速手段，都是从 Feynman 积分程序借来的成熟技术。
         </p>
+        <p class="en">
+          Elimination over the rationals blows up the number of digits in intermediate results, and at $\mu=0.5$ the coefficients of $A(t)$ already have hundreds of digits. So the elimination is done instead over the integers modulo a large prime $p$ (a finite field), where every number fits in one machine word.
+          This is repeated at several values of $t$ and for several primes. Interpolation recovers the dependence on $t$, the Chinese remainder theorem combines the results for different primes into a value modulo a large number, and rational reconstruction finally recovers the true fractions.
+          This part, together with speedups such as equation filtering, interpolation and adaptive step size, is mature technology borrowed from Feynman integral codes.
+        </p>
       </section>
 
       <section id="ch4">
-        <h2>4　Bose 气体的结果</h2>
-        <p>
+        <h2><span class="zh">4　Bose 气体的结果</span><span class="en">4 Results for the Bose gas</span></h2>
+        <p class="zh">
           三格点取 $\mu=\ln(61/37)\approx0.5$，这样 $e^{\mu}$ 是有理数，整个计算都在有理数上进行。作用量是复数，有 8 个主积分，$A(t)$ 在 $t=0$ 有二阶极点，一次平衡变换就化成 Fuchs 形式。
           结果是 $\langle|\phi|^2\rangle=0.306287$，$n=0.083641$。二维 $3\times2$ 格子在 $\mu=0.5$ 有 110 个主积分，和 $\mu=0$ 时一样多，
           结果是 $\langle|\phi|^2\rangle=0.234845$，$n=0.056412$。
         </p>
+        <p class="en">
+          For three sites we take $\mu=\ln(61/37)\approx0.5$, so that $e^{\mu}$ is rational and the whole computation runs over the rationals. The action is complex, there are 8 master integrals, and $A(t)$ has a second-order pole at $t=0$ that a single balance transformation brings to Fuchsian form.
+          The result is $\langle|\phi|^2\rangle=0.306287$ and $n=0.083641$. The two-dimensional $3\times2$ lattice at $\mu=0.5$ has 110 master integrals, as many as at $\mu=0$,
+          and gives $\langle|\phi|^2\rangle=0.234845$ and $n=0.056412$.
+        </p>
         <figure>
-          <img src="figs/fig_scan.png" alt="三格点 Bose 气体：精确值与各种采样方法" />
+          <img src="figs/fig_scan.png" alt="Three-site Bose gas, exact values and sampling methods / 三格点 Bose 气体：精确值与各种采样方法" />
           <figcaption>
-            <b>图 4.1</b>　三个格点的 Bose 气体在 17 个化学势下的精确值（黑线）和采样结果。下排是偏差除以统计误差，灰带为 $\pm2$。
+            <p class="zh"><b>图 4.1</b>　三个格点的 Bose 气体在 17 个化学势下的精确值（黑线）和采样结果。下排是偏差除以统计误差，灰带为 $\pm2$。</p>
+            <p class="en"><b>Fig. 4.1</b> The three-site Bose gas at 17 chemical potentials, exact values (black line) and sampling results. The bottom row shows the deviation divided by the statistical error, and the grey band marks $\pm2$.</p>
           </figcaption>
         </figure>
-        <p>
+        <p class="zh">
           图 4.1 用 17 个化学势检验采样方法。复 Langevin 步长 0.005 时 $\langle|\phi|^2\rangle$ 系统地偏高 5 到 17 个标准差，步长减半后回到误差范围内，
           说明那是步长的离散化误差。没有精确值，很难把这种误差和方法本身的失败区分开。这些格子的时间方向很短，温度很高，所以密度随 $\mu$ 平滑上升。
+        </p>
+        <p class="en">
+          Fig. 4.1 tests sampling methods at 17 chemical potentials. With step size 0.005 complex Langevin overestimates $\langle|\phi|^2\rangle$ systematically by 5 to 17 standard deviations, and halving the step brings it back within errors,
+          which shows that this is the discretization error of the step. Without exact values it would be hard to tell such an error from a failure of the method itself. These lattices are very short in the time direction, so the temperature is high and the density rises smoothly with $\mu$.
         </p>
       </section>
 
       <section id="ch5">
-        <h2>5　实时间、费米子、U(1) 与 SU(3)</h2>
-        <p>Bose 气体上的做法不依赖作用量的细节，下面四个问题用的是同一套分部积分和微分方程。</p>
-        <h3>5.1　实时间：复 Langevin 收敛到错误的答案</h3>
-        <p>
+        <h2><span class="zh">5　实时间、费米子、U(1) 与 SU(3)</span><span class="en">5 Real time, fermions, U(1) and SU(3)</span></h2>
+        <p class="zh">Bose 气体上的做法不依赖作用量的细节，下面四个问题用的是同一套分部积分和微分方程。</p>
+        <p class="en">What we did for the Bose gas does not depend on the details of the action. The four problems below use the same integration by parts and the same differential equations.</p>
+        <h3><span class="zh">5.1　实时间：复 Langevin 收敛到错误的答案</span><span class="en">5.1 Real time, complex Langevin converges to the wrong answer</span></h3>
+        <p class="zh">
           实时间演化的权重是 $e^{iS_M}$，$S_M$ 是 Minkowski 作用量，权重纯振荡。Schwinger–Keldysh 做法把时间放在复平面的围道上，先沿实时间向前，再向后，最后沿虚时间（温度）闭合。
           我们把实时间段倾斜一个角度 $\theta$，链上的时间步长是 $\Delta t\,e^{\pm i\theta}$。$\theta=0$ 是普通的虚时间，$\theta\to90^\circ$ 是真正的实时间，权重越来越振荡。
+          这个倾角就是部分 Wick 转动，$\theta$ 从 0 增到 $90^\circ$，相当于把 $t=-i\tau$ 一步步转回实时间。
           模型是 0+1 维的 O(2) 振子加四次势，三个格点，观测量是等时关联 $\langle\Phi_0\Phi_0^*\rangle$。IBP 对 $\theta$ 一视同仁，倾角只改变方程的系数。
         </p>
+        <p class="en">
+          The weight of real-time evolution is $e^{iS_M}$, where $S_M$ is the Minkowski action, and it is purely oscillating. The Schwinger–Keldysh approach places time on a contour in the complex plane that runs forward along real time, then back, and closes along imaginary time (the temperature).
+          We tilt the real-time segments by an angle $\theta$, so the time step on the chain is $\Delta t\,e^{\pm i\theta}$. $\theta=0$ is ordinary imaginary time, $\theta\to90^\circ$ is true real time, and the weight oscillates more and more.
+          The tilt is a partial Wick rotation. Raising $\theta$ from 0 to $90^\circ$ turns $t=-i\tau$ back to real time step by step.
+          The model is a 0+1 dimensional O(2) oscillator with a quartic potential on three sites, and the observable is the equal-time correlator $\langle\Phi_0\Phi_0^*\rangle$. IBP treats every $\theta$ alike, and the tilt only changes the coefficients of the equations.
+        </p>
         <figure>
-          <img src="figs/fig_sk.png" alt="复 Langevin 在 Schwinger–Keldysh 围道上的偏差" />
+          <img src="figs/fig_sk.png" alt="Deviation of complex Langevin on the Schwinger–Keldysh contour / 复 Langevin 在 Schwinger–Keldysh 围道上的偏差" />
           <figcaption>
-            <b>图 5.1</b>　复 Langevin 相对精确值的偏差。左图是 $\theta=81^\circ$、$84^\circ$ 和对照的 $53^\circ$ 下偏差随步长的变化，
-            右图是最小步长下的偏差随倾角的变化，对比普通复 Langevin 和加了自由场核的复 Langevin。
+            <p class="zh"><b>图 5.1</b>　复 Langevin 相对精确值的偏差。左图是 $\theta=81^\circ$、$84^\circ$ 和对照的 $53^\circ$ 下偏差随步长的变化，
+            右图是最小步长下的偏差随倾角的变化，对比普通复 Langevin 和加了自由场核的复 Langevin。</p>
+            <p class="en"><b>Fig. 5.1</b> Deviation of complex Langevin from the exact value. Left, the deviation against step size at $\theta=81^\circ$ and $84^\circ$, with $53^\circ$ for comparison.
+            Right, the deviation at the smallest step against the tilt angle, for plain complex Langevin and for complex Langevin with a free-field kernel.</p>
           </figcaption>
         </figure>
-        <p>
+        <p class="zh">
           $\theta\ge81^\circ$ 时普通复 Langevin 偏高 0.5%（81°）到 1.2%（84°），步长缩小 8 倍也不变，而它自己的收敛诊断看不出异常。它收敛了，只是收敛到错误的分布。
           自由场核是在 Langevin 方程里乘一个由自由传播子构成的矩阵，让各个模按自由理论的时间尺度运动。它能修好 81°，在 84° 仍残留约 0.3%。
         </p>
+        <p class="en">
+          For $\theta\ge81^\circ$ plain complex Langevin is too high by 0.5% (81°) to 1.2% (84°). This does not change when the step is reduced eightfold, and its own convergence diagnostics show nothing unusual. It converges, but to the wrong distribution.
+          A free-field kernel multiplies the Langevin equation by a matrix built from the free propagator so that each mode moves on the time scale of the free theory. It fixes 81°, and at 84° about 0.3% remains.
+        </p>
 
-        <h3>5.2　费米子</h3>
-        <p>
+        <h3><span class="zh">5.2　费米子</span><span class="en">5.2 Fermions</span></h3>
+        <p class="zh">
           在有限格子上把费米子积掉，得到的行列式是玻色场的多项式。它只是被积函数里的一个分子，落在原来的主积分上，不增加主积分数。
           例子是一维复 $\phi^4$ 加一个 staggered 费米子，这是一种把格点费米子的分量分散到相邻格点上的离散化。格点 $j$ 上的费米子质量是 $m_j=m_F+g|\phi_j|^2$，费米子化学势是 $\mu_F$。行列式是
           $$\det D=a(m_1,\dots,m_{N_t})+2^{1-N_t}\cosh(N_t\mu_F),\qquad a={\rm tr}\prod_{j=1}^{N_t}\begin{pmatrix}m_j&1/4\\1&0\end{pmatrix}.$$
           $\mu_F$ 只出现在第二项，对应费米子世界线绕时间一圈。所以只要算出 $\langle a\rangle$ 和 $\langle\partial a/\partial m_F\rangle$ 两个数，所有 $\mu_F$ 下的结果都解析给出。
           六格点时费米子密度随 $\mu_F$ 从 0 升到 0.995，格子逐渐被填满。
         </p>
+        <p class="en">
+          Integrating out fermions on a finite lattice leaves a determinant that is a polynomial in the boson field. It is just a numerator in the integrand, lands on the existing master integrals and does not add any.
+          The example is one-dimensional complex $\phi^4$ with one staggered fermion, a discretization that spreads the components of a lattice fermion over neighbouring sites. The fermion mass at site $j$ is $m_j=m_F+g|\phi_j|^2$ and the fermion chemical potential is $\mu_F$. The determinant is
+          $$\det D=a(m_1,\dots,m_{N_t})+2^{1-N_t}\cosh(N_t\mu_F),\qquad a={\rm tr}\prod_{j=1}^{N_t}\begin{pmatrix}m_j&1/4\\1&0\end{pmatrix}.$$
+          $\mu_F$ appears only in the second term, which corresponds to a fermion worldline winding once around time. So once the two numbers $\langle a\rangle$ and $\langle\partial a/\partial m_F\rangle$ are known, the results for all $\mu_F$ follow analytically.
+          On six sites the fermion density rises from 0 to 0.995 with $\mu_F$ as the lattice gradually fills up.
+        </p>
 
-        <h3>5.3　U(1) 规范场</h3>
-        <p>
+        <h3><span class="zh">5.3　U(1) 规范场</span><span class="en">5.3 U(1) gauge fields</span></h3>
+        <p class="zh">
           二维紧致 U(1) 规范理论的作用量是 $S=-\beta\sum_p\cos\Theta_p$，$\Theta_p$ 是 plaquette 四条链的相位之和。变量是链上的相位，IBP 关系来自对相位求导，
           积分族是链变量 $e^{i\theta}$ 的 Laurent 单项式（允许负次幂）。$L=2$ 有 8 个主积分，$L=3$ 有 630 个，都正好等于孤立鞍点的个数。物理的配分函数用不到全部。$L=2$ 时
           $$Z=\sum_{k\in\mathbb Z} I_k(\beta)^4={}_2F_3\big(\tfrac12,\tfrac12;1,1,1;4\beta^2\big),$$
           $I_k$ 是修正 Bessel 函数，右边是广义超几何函数。$Z$ 满足一个 4 阶方程 $\beta^3Z^{(4)}+6\beta^2Z^{(3)}+(7\beta-16\beta^3)Z^{(2)}+(1-48\beta^2)Z^{(1)}-16\beta Z=0$，
           4 正好是 8 个鞍点在格子对称和电荷共轭下的轨道数。$L=3$ 时 $Z$ 的最小方程是 15 阶，同样等于 630 个鞍点的轨道数，用这个方程，plaquette 可以算到任意精度。
         </p>
-        <p>
+        <p class="en">
+          The action of two-dimensional compact U(1) gauge theory is $S=-\beta\sum_p\cos\Theta_p$, where $\Theta_p$ is the sum of the four link phases of plaquette $p$. The variables are the link phases, the IBP relations come from derivatives with respect to the phases,
+          and the integral family consists of Laurent monomials (negative powers allowed) in the link variables $e^{i\theta}$. $L=2$ has 8 master integrals and $L=3$ has 630, in both cases exactly the number of isolated saddle points. The physical partition function does not need all of them. For $L=2$
+          $$Z=\sum_{k\in\mathbb Z} I_k(\beta)^4={}_2F_3\big(\tfrac12,\tfrac12;1,1,1;4\beta^2\big),$$
+          where $I_k$ is the modified Bessel function and the right-hand side is a generalized hypergeometric function. $Z$ obeys a fourth-order equation $\beta^3Z^{(4)}+6\beta^2Z^{(3)}+(7\beta-16\beta^3)Z^{(2)}+(1-48\beta^2)Z^{(1)}-16\beta Z=0$,
+          and 4 is exactly the number of orbits of the 8 saddles under lattice symmetries and charge conjugation. For $L=3$ the minimal equation for $Z$ has order 15, again the number of orbits of the 630 saddles, and with this equation the plaquette can be computed to arbitrary precision.
+        </p>
+        <p class="zh">
           IBP 是对整个链空间积分，结果天然包含所有拓扑扇区，所以 $Z$、plaquette 和 Wilson 圈都不受冻结影响。
           带费米子的 Schwinger 模型在 $L=2$ 时，行列式的 49 个单项式也落到同样的 8 个主积分上。
         </p>
+        <p class="en">
+          IBP integrates over the whole space of links, so the result automatically contains all topological sectors and $Z$, the plaquette and Wilson loops are immune to freezing.
+          For the Schwinger model with fermions at $L=2$, the 49 monomials of the determinant also land on the same 8 master integrals.
+        </p>
 
-        <h3>5.4　SU(3)：重夸克 QCD 有效理论</h3>
-        <p>
+        <h3><span class="zh">5.4　SU(3)：重夸克 QCD 有效理论</span><span class="en">5.4 SU(3), the heavy-quark effective theory of QCD</span></h3>
+        <p class="zh">
           夸克很重时，有限温度的 QCD 可以化成只含 <b>Polyakov 圈</b>的有效理论。每个空间格点 $x$ 上有一个 SU(3) 矩阵 $P_x$，它是沿时间方向的规范链之积，记它的迹为 $\ell_x={\rm tr}P_x$。
           配分函数是
           $$Z=\int\prod_x dP_x\ \prod_x\det(1+he^{\mu/T}P_x)\det(1+he^{-\mu/T}P_x^\dagger)\ \prod_{\langle xy\rangle}e^{\kappa(\ell_x\ell_y^*+\ell_x^*\ell_y)}.$$
           $dP$ 是 Haar 测度，即 SU(3) 上在左右乘法下不变的均匀测度。$h$ 随夸克质量增大而变小，$\kappa$ 是近邻耦合。这里的格点是空间格点，$V$ 个点的环对应 1+1 维，$2\times2$ 对应 2+1 维。
           SU(3) 的 $\det(1+hP)=1+h\ell+h^2\ell^*+h^3$，所以被积函数只依赖 $\ell$ 和 $\ell^*$。
         </p>
-        <p>
+        <p class="en">
+          For very heavy quarks, QCD at finite temperature reduces to an effective theory of <b>Polyakov loops</b> only. On each spatial site $x$ sits an SU(3) matrix $P_x$, the product of gauge links along the time direction, with trace $\ell_x={\rm tr}P_x$.
+          The partition function is
+          $$Z=\int\prod_x dP_x\ \prod_x\det(1+he^{\mu/T}P_x)\det(1+he^{-\mu/T}P_x^\dagger)\ \prod_{\langle xy\rangle}e^{\kappa(\ell_x\ell_y^*+\ell_x^*\ell_y)}.$$
+          $dP$ is the Haar measure, the uniform measure on SU(3) that is invariant under left and right multiplication. $h$ decreases as the quark mass grows, and $\kappa$ is the nearest-neighbour coupling. The sites here are spatial sites, so a ring of $V$ points corresponds to 1+1 dimensions and $2\times2$ to 2+1 dimensions.
+          For SU(3) $\det(1+hP)=1+h\ell+h^2\ell^*+h^3$, so the integrand depends only on $\ell$ and $\ell^*$.
+        </p>
+        <p class="zh">
           积分族取 $\int\prod_x dP_x\,\ell_x^{a_x}\ell_x^{*\,b_x}\,e^{\kappa S_\ell}$，$S_\ell$ 是指数里的近邻项，Haar 测度直接含在里面。关系来自 SU(3) 上的左不变导数 $X_a$，它沿生成元 $T_a$ 的方向转动矩阵，$X_aU=iT_aU$。
           全导数积分为零给出 $\int dU\sum_a X_a\big({\rm tr}(T_aU^k)\,g\big)=0$（$k=1,2$），也就是格点上的 Schwinger–Dyson（圈）方程。用 ${\rm tr}\,U^2=\ell^2-2\ell^*$ 这类恒等式，它们全部写成 $\ell,\ell^*$ 的多项式关系。
           只用 Casimir 算子（$\sum_aX_a^2$，群上的 Laplace 算子）生成的关系不完整，主积分数会随盒子一直涨，一阶的圈方程才完整。主积分数在 2、3、4 个格点的环上分别是 7、21、48，$2\times2$ 也是 48。
         </p>
-        <div class="num">
+        <p class="en">
+          The integral family is $\int\prod_x dP_x\,\ell_x^{a_x}\ell_x^{*\,b_x}\,e^{\kappa S_\ell}$, where $S_\ell$ is the nearest-neighbour term in the exponent and the Haar measure is built in. The relations come from the left-invariant derivatives $X_a$ on SU(3), which rotate a matrix along the generator $T_a$, $X_aU=iT_aU$.
+          The vanishing of total-derivative integrals gives $\int dU\sum_a X_a\big({\rm tr}(T_aU^k)\,g\big)=0$ ($k=1,2$), the Schwinger–Dyson (loop) equations on the lattice. With identities such as ${\rm tr}\,U^2=\ell^2-2\ell^*$ they all become polynomial relations in $\ell,\ell^*$.
+          Relations generated by the Casimir operator alone ($\sum_aX_a^2$, the Laplacian on the group) are incomplete and the number of masters keeps growing with the box. Only the first-order loop equations are complete. The numbers of master integrals on rings of 2, 3 and 4 sites are 7, 21 and 48, and $2\times2$ also has 48.
+        </p>
+        <div class="num zh">
           $2\times2$ 取 $h=1/4$、$\mu/T=\ln2$、$\kappa=0.1$，IBP 给出 $n=0.426672$，$\langle\ell\rangle=0.709388$，$\langle\ell^*\rangle=0.812694$。$\langle\ell\rangle\neq\langle\ell^*\rangle$ 本身就是有限密度的标志，$\mu$ 让夸克和反夸克不再对称。
         </div>
+        <div class="num en">
+          For $2\times2$ with $h=1/4$, $\mu/T=\ln2$ and $\kappa=0.1$, IBP gives $n=0.426672$, $\langle\ell\rangle=0.709388$ and $\langle\ell^*\rangle=0.812694$. $\langle\ell\rangle\neq\langle\ell^*\rangle$ is itself a signature of finite density, since $\mu$ breaks the symmetry between quarks and antiquarks.
+        </div>
         <figure>
-          <img src="figs/fig_sign_mu.png" alt="密度与平均相位随化学势的变化" />
+          <img src="figs/fig_sign_mu.png" alt="Density and average phase against chemical potential / 密度与平均相位随化学势的变化" />
           <figcaption>
-            <b>图 5.2</b>　重夸克有效理论（$\kappa=0.1$，$h=0.01$）的转移矩阵计算。左图是每个格点的夸克数随 $\mu/T$ 的变化，
-            右图是平均相位。实线是一维的环（2 到 16 个格点），虚线是二维的 $2\times2$。
+            <p class="zh"><b>图 5.2</b>　重夸克有效理论（$\kappa=0.1$，$h=0.01$）的转移矩阵计算。左图是每个格点的夸克数随 $\mu/T$ 的变化，
+            右图是平均相位。实线是一维的环（2 到 16 个格点），虚线是二维的 $2\times2$。</p>
+            <p class="en"><b>Fig. 5.2</b> Transfer-matrix computation for the heavy-quark effective theory ($\kappa=0.1$, $h=0.01$). Left, the number of quarks per site against $\mu/T$.
+            Right, the average phase. Solid lines are one-dimensional rings (2 to 16 sites) and the dashed line is the two-dimensional $2\times2$ lattice.</p>
           </figcaption>
         </figure>
-        <p>
+        <p class="zh">
           为了看更多格点，图 5.2 用转移矩阵把同一个模型推到 16 个格点的环。$\mu$ 只通过绕时间一圈的世界线进入。单个夸克带色荷，被 Haar 积分消掉，只有三个夸克组成的色单态（重子）留下 $\mu$ 的依赖。
           密度从 0 平滑升到每格点 3 个夸克。平均相位在半填充（$he^{\mu/T}=1$）处回到接近 1，因为粒子–空穴对称使那里的 $\det(1+P)=2+2\,{\rm Re}\,\ell$ 是实数。
           半填充两侧平均相位最低，格点越多越低。这和三维格子上的文献结果是同一个图像。
         </p>
+        <p class="en">
+          To see more sites, Fig. 5.2 uses a transfer matrix to push the same model to rings of 16 sites. $\mu$ enters only through worldlines that wind once around time. A single quark carries color charge and is removed by the Haar integral, so only color singlets of three quarks (baryons) carry the dependence on $\mu$.
+          The density rises smoothly from 0 to 3 quarks per site. At half filling ($he^{\mu/T}=1$) the average phase comes back close to 1, because particle–hole symmetry makes $\det(1+P)=2+2\,{\rm Re}\,\ell$ real there.
+          On either side of half filling the average phase is lowest, and it gets lower with more sites. This is the same picture as the published results on three-dimensional lattices.
+        </p>
       </section>
 
       <section id="ch6">
-        <h2>6　边界在哪里，为什么</h2>
+        <h2><span class="zh">6　边界在哪里，为什么</span><span class="en">6 Where the limits are, and why</span></h2>
         <figure>
-          <img src="figs/fig_cost.png" alt="主积分数与耗时的增长" />
+          <img src="figs/fig_cost.png" alt="Growth of the number of master integrals and of the run time / 主积分数与耗时的增长" />
           <figcaption>
-            <b>图 6.1</b>　左图是主积分数随格点数的增长，虚线为指数拟合，图例中是每增加一个格点的倍数。右图是整个计算的耗时随主积分数 $N_{\rm M}$ 的变化，虚线为幂律拟合。
+            <p class="zh"><b>图 6.1</b>　左图是主积分数随格点数的增长，虚线为指数拟合，图例中是每增加一个格点的倍数。右图是整个计算的耗时随主积分数 $N_{\rm M}$ 的变化，虚线为幂律拟合。</p>
+            <p class="en"><b>Fig. 6.1</b> Left, the number of master integrals against the number of sites. Dashed lines are exponential fits, and the legend gives the factor per added site. Right, the wall time of the full computation against the number of master integrals $N_{\rm M}$. The dashed line is a power-law fit.</p>
           </figcaption>
         </figure>
-        <p>
+        <p class="zh">
           主积分数和化学势无关，但随格点数指数增长，增长率可以直接量出来（图 6.1 左）。一维 $\phi^4$ 不扣对称性时，2 到 5 个格点的主积分数是 5、16、49、166，
           每多一个格点乘约 3.2。按对称类计，1 到 7 个格点每个格点乘约 2.25，对称群只随格点数线性增大，抵消不了指数增长。
           重夸克有效理论的环每个格点乘约 2.6。和 $t=0$ 对照，格点互不耦合时主积分数恰好是 $2^{N_t}$，每个格点贡献单格点的两个主积分。
           跳跃把格点连起来以后，每格点的倍数从 2 涨到约 3.2，多出来的是跳跃产生的新的集体鞍点。
         </p>
-        <p>
+        <p class="en">
+          The number of master integrals does not depend on the chemical potential, but it grows exponentially with the number of sites, and the rate can be measured directly (Fig. 6.1 left). For one-dimensional $\phi^4$ without symmetry reduction the counts for 2 to 5 sites are 5, 16, 49 and 166,
+          a factor of about 3.2 per added site. Counting symmetry classes, 1 to 7 sites give a factor of about 2.25 per site. The symmetry group grows only linearly with the number of sites and cannot offset exponential growth.
+          Rings of the heavy-quark effective theory grow by about 2.6 per site. For comparison, at $t=0$ the sites are decoupled and the count is exactly $2^{N_t}$, two single-site master integrals per site.
+          Once hopping connects the sites the factor per site rises from 2 to about 3.2, and the extra comes from new collective saddles created by the hopping.
+        </p>
+        <p class="zh">
           耗时随主积分数 $N_{\rm M}$ 按约 $N_{\rm M}^{3.8}$ 增长（图 6.1 右）。消元的盒子随之变大，$A(t)$ 有 $N_{\rm M}^2$ 个元素要重建，输运的每一步是 $N_{\rm M}\times N_{\rm M}$ 的矩阵运算。
           两者合起来，一维 $\phi^4$ 每多一个格点，耗时乘约 $2.25^{3.8}\approx 20$。按这个规律，8 个格点约 400 个主积分，要算两三天。
           二维 $4\times2$ 约有 800 个主积分，已经到了实际能做的边缘。采样方法付的代价是 $e^{V\Delta f}$，$\Delta f$ 由物理决定。
           这里付的是 $c^{3.8V}$，$c$ 由格点上鞍点的结构决定。
         </p>
-        <p>
+        <p class="en">
+          The run time grows with the number of master integrals roughly as $N_{\rm M}^{3.8}$ (Fig. 6.1 right). The elimination box grows with it, $A(t)$ has $N_{\rm M}^2$ entries to reconstruct, and each transport step is an $N_{\rm M}\times N_{\rm M}$ matrix operation.
+          Taken together, each added site of one-dimensional $\phi^4$ multiplies the run time by about $2.25^{3.8}\approx 20$. By this rule 8 sites mean about 400 master integrals and two to three days of computing.
+          The two-dimensional $4\times2$ lattice has about 800 master integrals and is already at the edge of what is feasible. Sampling methods pay $e^{V\Delta f}$, with $\Delta f$ set by the physics.
+          Here the price is $c^{3.8V}$, with $c$ set by the structure of the saddles on the lattice.
+        </p>
+        <p class="zh">
           重夸克有效理论的三维 $2^3$ 格子难在另一处。夸克行列式是高次分子，盒子要很大，估计要对约 $3\times10^7$ 个未知积分做消元，内存在 1 TB 量级。
           三维纯规范 SU(3) 则做不了。每条链有 8 个自由度，而且规范理论的鞍点不孤立，环面上的平坦联络（plaquette 处处为单位矩阵的构型）连成连续的一族，主积分等于孤立鞍点的图像不再成立。
+        </p>
+        <p class="en">
+          The three-dimensional $2^3$ lattice of the heavy-quark effective theory is hard for a different reason. The quark determinant is a high-degree numerator, the box must be very large, and we estimate an elimination over about $3\times10^7$ unknown integrals with memory of order 1 TB.
+          Three-dimensional pure SU(3) gauge theory is out of reach. Each link has 8 degrees of freedom, and the saddles of a gauge theory are not isolated. Flat connections on the torus (configurations whose plaquettes are the identity everywhere) form a continuous family, and the picture of master integrals as isolated saddles no longer holds.
         </p>
       </section>
 
       <section id="ch7">
-        <h2>7　和已有方法的关系</h2>
-        <p>
+        <h2><span class="zh">7　和已有方法的关系</span><span class="en">7 Relation to existing methods</span></h2>
+        <p class="zh">
           绕开符号问题的办法大致有三类。一类换变量让权重变正，如对偶表示加 worm 算法（Gattringer 等）和正则系综（Bühlmann、Wenger）。它们能做大体积，但每个模型要找自己的对偶。
         </p>
-        <p>
+        <p class="en">
+          Ways around the sign problem fall roughly into three classes. One changes variables so that the weight becomes positive, as in dual representations with worm algorithms (Gattringer et al.) and the canonical ensemble (Bühlmann, Wenger). These reach large volumes, but each model needs its own dual.
+        </p>
+        <p class="zh">
           另一类换积分围道让相位不振荡，如复 Langevin、Lefschetz 顶针和路径优化。它们需要精确结果来判断是否收敛到了对的答案，本文的小格子结果正好提供这种检验。
         </p>
-        <p>
+        <p class="en">
+          Another changes the integration contour so that the phase stops oscillating, as in complex Langevin, Lefschetz thimbles and path optimization. These need exact results to tell whether they converged to the right answer, and the small-lattice results of this post provide exactly such tests.
+        </p>
+        <p class="zh">
           还有一类不抽样，如转移矩阵、张量网络、圈方程自举（Kazakov、Zheng 等）和本文。转移矩阵和张量网络的精度受截断控制，自举给出上下界。
           本文的方法在小格子上精确，同一套代数用于有限密度、实时间和复参数。它的思想来自 Feynman 积分的约化和微分方程技术（Laporta、Lee、Kira、FiniteFlow、AMFlow、DiffExp）
           以及 Weinzierl 等人的格点 IBP。
         </p>
+        <p class="en">
+          The third class does not sample. It includes transfer matrices, tensor networks, the loop-equation bootstrap (Kazakov, Zheng et al.) and this post. The accuracy of transfer matrices and tensor networks is controlled by a truncation, and the bootstrap gives upper and lower bounds.
+          The method here is exact on small lattices, and the same algebra serves finite density, real time and complex parameters. Its ideas come from the reduction and differential-equation techniques for Feynman integrals (Laporta, Lee, Kira, FiniteFlow, AMFlow, DiffExp)
+          and from the lattice IBP of Weinzierl and collaborators.
+        </p>
       </section>
 
       <section id="ch8">
-        <h2>8　下一步</h2>
-        <p>
+        <h2><span class="zh">8　下一步</span><span class="en">8 Next steps</span></h2>
+        <p class="zh">
           三维 $2^3$ 的重夸克有效理论会是离真实 QCD 有限密度最近的精确结果，资源已经估计清楚。复参数是采样最弱的地方，例如复耦合下 $Z$ 的零点（Fisher 零点），它们决定相变在有限体积上的前兆。
           U(1) 的 $Z(\beta)$ 满足一个常微分方程，沿复 $\beta$ 积分这个方程就能直接追踪这些零点。三维纯规范应该走圈方程自举，而不是精确求解。
         </p>
-        <p>
+        <p class="en">
+          The three-dimensional $2^3$ heavy-quark effective theory would be the exact result closest to real QCD at finite density, and the resources it needs have been estimated. Complex parameters are where sampling is weakest, for example the zeros of $Z$ at complex coupling (Fisher zeros), which govern the finite-volume precursors of a phase transition.
+          The U(1) $Z(\beta)$ obeys an ordinary differential equation, and integrating it along complex $\beta$ tracks these zeros directly. Three-dimensional pure gauge theory should be approached with the loop-equation bootstrap rather than solved exactly.
+        </p>
+        <p class="zh">
           这条路线的意义在于分工。采样方法做大体积，本文的方法在小格子上给出不受符号问题、冻结和步长误差影响的精确值，两者一起才能判断一个采样结果是否可信。
         </p>
+        <p class="en">
+          The point of this route is a division of labour. Sampling methods handle large volumes, and the method here gives exact values on small lattices that are free of the sign problem, freezing and step-size errors. Only together can they decide whether a sampling result can be trusted.
+        </p>
       </section>
-      <p class="byline claude-note">本文的写作、作图和交互演示得到了 Claude 的很多帮助。</p>
+      <p class="byline claude-note"><span class="zh">本文的写作、作图和交互演示得到了 Claude 的很多帮助。</span><span class="en">Claude helped a lot with the writing, figures and interactive demos of this post.</span></p>
     </main>
     <script src="app.js"></script>
   </body>
