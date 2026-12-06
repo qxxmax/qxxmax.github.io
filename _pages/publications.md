@@ -10,7 +10,7 @@ background_class: page-bg-youzitsu
 ---
 
 <!-- _pages/publications.md -->
-<!-- Groups: samplers, interpretability, GR. Fifth force stays hidden until it has a paper. -->
+<!-- Groups: samplers, GR (interpretability hidden until it has a paper). Fifth force stays hidden until it has a paper. -->
 
 {% include bib_search.liquid %}
 
@@ -24,13 +24,6 @@ background_class: page-bg-youzitsu
 {% bibliography -f papers -q @*[topic=ml_boltzmann] %}
 
 <h2 class="year">
-  <span class="en">Mechanistic interpretability</span>
-  <span class="zh">可解释性的一种</span>
-</h2>
-
-{% bibliography -f papers -q @*[topic=network_analysis] %}
-
-<h2 class="year">
   <span class="en">General relativity</span>
   <span class="zh">广义相对论</span>
 </h2>
@@ -41,6 +34,12 @@ background_class: page-bg-youzitsu
 
 <!--
   Hidden sections — un-comment a block when it has at least one paper:
+
+  <h2 class="year">
+    <span class="en">Mechanistic interpretability</span>
+    <span class="zh">可解释性的一种</span>
+  </h2>
+  {% bibliography -f papers -q @*[topic=network_analysis] %}
 
   <h2 class="year">
     <span class="en">Fifth force</span>
