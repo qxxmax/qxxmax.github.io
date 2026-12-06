@@ -5,6 +5,7 @@ date: 2026-11-15 00:00:00 +0100
 description: "从路径熵产生到 Metropolis 修正。From path entropy production to Metropolis correction."
 redirect: /assets/blog/sps/
 related_posts: false
+categories: [learned samplers]
 ---
 
 <div class="zh" markdown="1">

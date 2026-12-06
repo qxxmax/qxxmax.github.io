@@ -5,6 +5,7 @@ date: 2026-12-01 00:30:00 +0100
 description: "归一化流替换副本交换，在二维 U(1) 上按力计和按 GPU 时间计的两笔账。Normalizing flows in replica exchange for 2D U(1), counted in forces and in GPU time."
 redirect: /assets/blog/apt/
 related_posts: false
+categories: [learned samplers]
 ---
 
 <div class="zh" markdown="1">
