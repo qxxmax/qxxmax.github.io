@@ -187,6 +187,11 @@
       {{ entry.note | strip }}
     </div>
 
+    {% if entry.oneline %}
+      <div class="oneline" style="display: none">
+        <span class="en">{{ entry.oneline }}</span><span class="zh">{{ entry.oneline_zh | default: entry.oneline }}</span>
+      </div>
+    {% endif %}
     {% if entry.tldr or entry.tldr_zh %}
       <div class="tldr">
         {% if entry.tldr %}<span class="en">{{ entry.tldr }}</span>{% endif %}
