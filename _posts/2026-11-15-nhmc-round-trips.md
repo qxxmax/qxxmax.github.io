@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "NHMC: 往返路径上的采样 / Sampling on round trips"
+title: "NHMC: 往返路径上的采样 / NHMC: sampling on round trips"
 date: 2026-11-15 16:30:00 +0100
 description: "学习路径、往返更新与采样效率。Learned paths, round-trip updates, and sampling efficiency."
 redirect: /assets/blog/nhmc/

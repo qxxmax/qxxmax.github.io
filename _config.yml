@@ -14,6 +14,7 @@ footer_text: >
   <span class="en">Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.</span><span class="zh">由 <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> 驱动，使用 <a href="https://github.com/alshedivat/al-folio">al-folio</a> 主题。</span>
 keywords: Moxian Qian, 钱莫闲, lattice QCD, lattice field theory, machine learning, normalizing flows, mechanistic interpretability, JGU Mainz, IMB
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
+timezone: Europe/Berlin # dates of posts and news in local time
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
 url: https://qxxmax.github.io # the base hostname & protocol for your site

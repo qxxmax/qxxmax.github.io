@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "SPS: 随机路径采样器 / Stochastic Path Sampler"
+title: "SPS: 随机路径采样器 / SPS: stochastic path sampler"
 date: 2026-11-15 00:00:00 +0100
 description: "从路径熵产生到 Metropolis 修正。From path entropy production to Metropolis correction."
 redirect: /assets/blog/sps/
