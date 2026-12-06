@@ -10,7 +10,7 @@ background_class: page-bg-youzitsu
 ---
 
 <!-- _pages/publications.md -->
-<!-- Groups: samplers, GR (interpretability hidden until it has a paper). Fifth force stays hidden until it has a paper. -->
+<!-- Groups: samplers, fifth forces, RL, interpretability of large models, GR ("In preparation" lines go when a paper is added). -->
 
 {% include bib_search.liquid %}
 
@@ -24,6 +24,30 @@ background_class: page-bg-youzitsu
 {% bibliography -f papers -q @*[topic=ml_boltzmann] %}
 
 <h2 class="year">
+  <span class="en">Fifth forces</span>
+  <span class="zh">第五力</span>
+</h2>
+
+{% bibliography -f papers -q @*[topic=fifth_force] %}
+<p class="in-prep"><span class="en">In preparation.</span><span class="zh">准备中。</span></p>
+
+<h2 class="year">
+  <span class="en">Reinforcement learning</span>
+  <span class="zh">强化学习</span>
+</h2>
+
+{% bibliography -f papers -q @*[topic=rl] %}
+<p class="in-prep"><span class="en">In preparation.</span><span class="zh">准备中。</span></p>
+
+<h2 class="year">
+  <span class="en">Interpretability of large models</span>
+  <span class="zh">大模型可解释性</span>
+</h2>
+
+{% bibliography -f papers -q @*[topic=network_analysis] %}
+<p class="in-prep"><span class="en">In preparation.</span><span class="zh">准备中。</span></p>
+
+<h2 class="year">
   <span class="en">General relativity</span>
   <span class="zh">广义相对论</span>
 </h2>
@@ -35,17 +59,7 @@ background_class: page-bg-youzitsu
 <!--
   Hidden sections — un-comment a block when it has at least one paper:
 
-  <h2 class="year">
-    <span class="en">Mechanistic interpretability</span>
-    <span class="zh">可解释性的一种</span>
-  </h2>
-  {% bibliography -f papers -q @*[topic=network_analysis] %}
 
-  <h2 class="year">
-    <span class="en">Fifth force</span>
-    <span class="zh">第五力</span>
-  </h2>
-  {% bibliography -f papers -q @*[topic=fifth_force] %}
 
   <h2 class="year">
     <span lang="en">Agent workflows</span>
