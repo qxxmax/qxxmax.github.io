@@ -65,7 +65,14 @@ layout: default
       <h2>
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit"><span class="en">selected publications</span><span class="zh">代表性论文</span></a>
       </h2>
-      {% include selected_papers.liquid %}
+      <h3 class="sel-group"><span class="en">published</span><span class="zh">已发表</span></h3>
+      <div class="publications">
+        {% bibliography --group_by none --query @*[selected=true,abbr!=arXiv]* %}
+      </div>
+      <h3 class="sel-group"><span class="en">preprints</span><span class="zh">预印本</span></h3>
+      <div class="publications">
+        {% bibliography --group_by none --query @*[selected=true,abbr=arXiv]* %}
+      </div>
     {% endif %}
 
     <!-- Social -->

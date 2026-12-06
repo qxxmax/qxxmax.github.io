@@ -4,6 +4,27 @@
 @string{cpb     = {Chinese Physics B}}
 @string{arxiv   = {arXiv preprint}}
 
+@article{qian2026astra,
+  abbr        = {arXiv},
+  bibtex_show = {true},
+  selected    = {true},
+  topic       = {ml_boltzmann},
+  title       = {ASTRA: Action-based stochastic transport for lattice field theory},
+  author      = {Qian, Moxian and Chen, Shiyang and Du, Yuanqi},
+  journal     = arxiv,
+  year        = {2026},
+  month       = {Nov},
+  eprint      = {2611.41356},
+  archivePrefix = {arXiv},
+  primaryClass  = {hep-lat},
+  arxiv       = {2611.41356},
+  html        = {https://arxiv.org/abs/2611.41356},
+  blog        = {/assets/blog/astra/},
+  tldr        = {ASTRA transports a population of lattice configurations from a simple distribution to the target along a drift built from the action plus a learned residual, corrects it by sequential Monte Carlo, and trains on its own corrected configurations. Trained at L=8, it samples 2D U(1) up to L=32 where reference HMC never changes the topological charge, and reproduces the exact topological susceptibility, its continuum limit and Wilson loops, also in 2D SU(3).},
+  tldr_zh     = {ASTRA 让一群格点组态沿“作用量加学习残差”的漂移从简单分布输运到目标分布，用序贯蒙特卡洛修正，并在自己修正后的组态上训练。模型只在 L=8 上训练，在参考 HMC 拓扑荷完全不变的二维 U(1) 格子上（直到 L=32）采样，拓扑磁化率、连续极限和 Wilson 圈都与精确值一致，二维 SU(3) 同样适用。},
+  abstract    = {Lattice simulations predict the properties of quantum fields by averaging over their possible configurations. In lattice gauge theories on fine lattices, a simulation can remain trapped in one topological sector, obscuring the charge fluctuations it aims to measure. In this paper, we introduce action-based stochastic transport (ASTRA), which directly transports configurations from a simple initial distribution to the target, bypassing the long mixing time of mode exploration in conventional Markov chain Monte Carlo algorithms. ASTRA instead iteratively trains on its own simulated configurations, corrected by sequential Monte Carlo with path importance weights, with no equilibrium training data needed. Furthermore, the design of ASTRA accommodates transferability across lattice sizes and coupling strengths. In the two-dimensional compact $U(1)$ gauge theory, ASTRA trained at $L=8$ with couplings from $\beta=6$ to $96$ samples lattices up to $L=32$ and $\beta=96$ without retraining, including couplings at which reference Hamiltonian Monte Carlo run directly at the target coupling never changes the topological charge. ASTRA reproduces the exact topological susceptibility, its continuum limit, and Wilson loops. The same construction carries over to non-Abelian gauge fields, with the noise acting in the Lie algebra of the gauge group. In two-dimensional $SU(3)$ gauge theory, a model trained at $L=8$ for couplings from $\beta=6$ to $16$ samples lattices up to $L=32$ without retraining. The model reproduces the exact Wilson loops up to area $16$.}
+}
+
 @article{qian2026nhmc,
   abbr        = {arXiv},
   bibtex_show = {true},
