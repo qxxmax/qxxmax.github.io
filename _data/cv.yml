@@ -46,7 +46,7 @@ cv:
         start_date: 2017
         end_date: 2022
         highlights:
-          - '<span class="en">Advisors&#58; Prof. Xibin Li, Prof. Yongjun Cao.</span><span class="zh">导师：李喜斌 老师、曹永军 老师。</span>'
+          - '<span class="en">Advisors&#58; Prof. Xibin Li, Prof. Yongjun Cao.</span><span class="zh">导师：李喜彬 老师、曹永军 老师。</span>'
           - '<span class="en">Started in Material Physics, later transferred into Physics.</span><span class="zh">从材料物理入学，中途转入物理学。</span>'
           - '<span class="en">Undergraduate research on general relativity and orbital mechanics.</span><span class="zh">本科研究方向是广义相对论与天体轨道力学。</span>'
 
@@ -73,7 +73,7 @@ cv:
 
     Projects:
       - name: '<span class="en">Orbital dynamics in strongly curved spacetime</span><span class="zh">强引力时空下的轨道动力学</span>'
-        summary: '<span class="en">**2020 – 2022** · funded student research project (College Students'' Innovative Training Program of the Inner Mongolia Education Department). Project leader; advisors Prof. **Xibin Li** and Prof. **Fengqi Zhao**. Produced the first-author *Chinese Physics B* paper on Mercury''s gravitation-induced orbital shrinkage.</span><span class="zh">**2020 – 2022** · 内蒙古自治区教育厅资助的大学生创新训练计划。项目负责人；指导老师：**李喜斌** 老师、**赵凤岐** 老师。这一项目最终产出了发表于 *Chinese Physics B* 的水星轨道引力收缩论文（第一作者）。</span>'
+        summary: '<span class="en">**2020 – 2022** · funded student research project (College Students'' Innovative Training Program of the Inner Mongolia Education Department). Project leader; advisors Prof. **Xibin Li** and Prof. **Fengqi Zhao**. Produced the first-author *Chinese Physics B* paper on Mercury''s gravitation-induced orbital shrinkage.</span><span class="zh">**2020 – 2022** · 内蒙古自治区教育厅资助的大学生创新训练计划。项目负责人；指导老师：**李喜彬** 老师、**赵凤岐** 老师。这一项目最终产出了发表于 *Chinese Physics B* 的水星轨道引力收缩论文（第一作者）。</span>'
 
       - name: '<span class="en">Preparation of Cu-Zn-Sn-S (CZTS) thin films</span><span class="zh">铜锌锡硫（CZTS）薄膜的制备</span>'
         summary: '<span class="en">**2018** · National College Students'' Innovation and Entrepreneurship Training Program (funded by the Ministry of Education of China). Advisor: Prof. **Yang Yanchun**. Materials-physics-era project from the first year of undergrad, before switching into physics.</span><span class="zh">**2018** · 国家级大学生创新创业训练计划（教育部资助）。指导老师：**杨艳春** 老师。本科入学第一年、转入物理学之前在材料物理方向做的项目。</span>'
