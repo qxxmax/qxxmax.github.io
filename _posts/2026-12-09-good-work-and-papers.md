@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "好的工作是规范不变的 / Good work is gauge invariant"
-date: 2026-12-09 10:00:00 +0100
+date: 2026-12-09 00:00:00 +0100
 description: "好的工作和别人发不发 paper 无关。Good work does not depend on what others publish."
 related_posts: false
 categories: [essays]
