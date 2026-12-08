@@ -3,7 +3,7 @@ layout: about
 title: about
 title_zh: 关于
 permalink: /
-subtitle: <span class="en">MSc student · <a href='https://www.hi-mainz.de/' target='_blank'>Helmholtz Institute Mainz</a> / <a href='https://www.uni-mainz.de/' target='_blank'>JGU Mainz</a> / <a href='https://www.imb-mainz.de/' target='_blank'>IMB</a> · Lattice QCD & Machine Learning</span><span class="zh">硕士在读 · <a href='https://www.hi-mainz.de/' target='_blank'>美因茨亥姆霍兹研究所</a> / <a href='https://www.uni-mainz.de/' target='_blank'>美因茨大学</a> / <a href='https://www.imb-mainz.de/' target='_blank'>IMB</a> · 格点 QCD 与机器学习</span>
+subtitle: <span class="en">MSc student · <a href='https://www.uni-mainz.de/' target='_blank'>JGU Mainz</a> / <a href='https://www.hi-mainz.de/' target='_blank'>Helmholtz Institute Mainz</a> / <a href='https://www.imb-mainz.de/' target='_blank'>IMB</a> · Lattice QCD & Machine Learning</span><span class="zh">硕士在读 · <a href='https://www.uni-mainz.de/' target='_blank'>美因茨大学</a> / <a href='https://www.hi-mainz.de/' target='_blank'>美因茨亥姆霍兹研究所</a> / <a href='https://www.imb-mainz.de/' target='_blank'>IMB</a> · 格点 QCD 与机器学习</span>
 
 profile:
   align: right
@@ -13,9 +13,8 @@ profile:
     <span class="en">At HIM, photographed by a lovely friend.</span>
     <span class="zh">在 HIM，可爱的小伙伴拍的。</span>
   more_info: >
-    <p>Helmholtz Institute Mainz</p>
-    <p>Staudingerweg 18, 55128 Mainz</p>
-    <p>Germany</p>
+    <p><a href="https://www.uni-mainz.de/" target="_blank">Johannes Gutenberg University Mainz</a></p>
+    <p><a href="https://www.hi-mainz.de/" target="_blank">Helmholtz Institute Mainz</a>, Staudingerweg 18, 55128 Mainz, Germany</p>
     <p><a href="https://www.imb-mainz.de/" target="_blank">IMB</a></p>
 
 selected_papers: true
