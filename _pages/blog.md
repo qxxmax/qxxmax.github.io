@@ -15,6 +15,9 @@ sections:
   - key: exact methods
     en: Exact methods
     zh: 精确方法
+  - key: essays
+    en: Essays
+    zh: 随笔
 ---
 
 <div class="post{% if page.background_class %} anime-page {{ page.background_class }}{% endif %}">
