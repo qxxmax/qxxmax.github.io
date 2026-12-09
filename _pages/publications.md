@@ -10,7 +10,7 @@ background_class: page-bg-youzitsu
 ---
 
 <!-- _pages/publications.md -->
-<!-- Groups: samplers, fifth forces, RL, interpretability of large models, GR ("In preparation" lines go when a paper is added). -->
+<!-- Groups: samplers, GR. Add a group back when it has a paper. -->
 
 {% include bib_search.liquid %}
 
@@ -22,30 +22,6 @@ background_class: page-bg-youzitsu
 </h2>
 
 {% bibliography -f papers -q @*[topic=ml_boltzmann] %}
-
-<h2 class="year">
-  <span class="en">Fifth forces</span>
-  <span class="zh">第五力</span>
-</h2>
-
-{% bibliography -f papers -q @*[topic=fifth_force] %}
-<p class="in-prep"><span class="en">In preparation.</span><span class="zh">准备中。</span></p>
-
-<h2 class="year">
-  <span class="en">Reinforcement learning</span>
-  <span class="zh">强化学习</span>
-</h2>
-
-{% bibliography -f papers -q @*[topic=rl] %}
-<p class="in-prep"><span class="en">In preparation.</span><span class="zh">准备中。</span></p>
-
-<h2 class="year">
-  <span class="en">Interpretability of large models</span>
-  <span class="zh">大模型可解释性</span>
-</h2>
-
-{% bibliography -f papers -q @*[topic=network_analysis] %}
-<p class="in-prep"><span class="en">In preparation.</span><span class="zh">准备中。</span></p>
 
 <h2 class="year">
   <span class="en">General relativity</span>
