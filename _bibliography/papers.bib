@@ -91,7 +91,7 @@
   bibtex_show = {true},
   selected    = {false},
   topic       = {ml_boltzmann},
-  title       = {Variational Autoregressive Networks Applied to $\phi^4$ Field Theory Systems},
+  title       = {Sequential Autoregressive Block Metropolis--Hastings for Two-Dimensional $\phi^4$ Lattice Fields},
   author      = {Qian, Moxian and Chen, Shiyang},
   journal     = arxiv,
   year        = {2025},
@@ -101,17 +101,10 @@
   primaryClass  = {hep-lat},
   arxiv       = {2512.19575},
   html        = {https://arxiv.org/abs/2512.19575},
-  tldr        = {Trains autoregressive networks via reinforcement learning for data-free sampling on Ising and phi^4; small Metropolis-Hastings corrections on top of the network proposals reduce residual bias while keeping high sample efficiency.},
-  tldr_zh     = {用强化学习训练自回归网络，对 Ising 与 phi^4 做无数据采样；在网络提议之上叠加小的 Metropolis-Hastings 修正，降低残余偏差同时保持高采样效率。},
-  feature_image = {van-analytic-sampling-path.png},
-  feature_alt = {Analytic VAN sampling path from a unimodal prior to a bimodal Gaussian-mixture target},
-  feature_caption = {Figure 1. In an analytic two-dimensional Gaussian-mixture example, VAN samples s1 and then s2 conditional on s1, routing a unimodal prior into the two modes of the target.},
-  feature_caption_zh = {图 1。在解析的二维 Gaussian-mixture 例子中，VAN 先采样 s1，再根据 s1 条件采样 s2，把单峰先验中的样本送入目标分布的两个模态。},
-  feature_image_secondary = {van-block-mh-magnetization.png},
-  feature_alt_secondary = {Magnetization comparison among HMC, VAN, VAN plus single-site MH, and VAN plus block MH},
-  feature_caption_secondary = {Figure 5a. In the 2D phi^4 benchmark, VAN+Block MH follows the HMC magnetization curve where the uncorrected VAN shows residual bias.},
-  feature_caption_secondary_zh = {图 5(a)。在二维 phi^4 基准中，未修正的 VAN 出现残余偏差，而 VAN+Block MH 的磁化强度结果重新贴近 HMC 曲线。},
-  abstract    = {We combine reinforcement learning with variational autoregressive networks (VANs) to perform data-free training and sampling for the discrete Ising model and the continuous phi^4 scalar field theory. We quantify the complexity of the target distribution via the KL divergence between the magnetization distribution and a reference Gaussian distribution, and observe that configurations with smaller KL divergence typically require fewer training steps. Motivated by this observation, we investigate transfer learning and show that fine-tuning models pretrained at a single value of kappa can reduce training time compared with training from a Gaussian field. In addition, inspired by single-site and cluster Monte Carlo updates, we introduce single-site and block Metropolis-Hastings (MH) updates on top of VAN proposals. These MH corrections systematically reduce the residual bias of pure VAN sampling in the parameter range we study, while maintaining high sampling efficiency in terms of the effective sample size (ESS). For both the Ising model and the phi^4 theory, our results agree with standard Monte Carlo benchmarks within errors, and no clear critical slowing down is observed in the explored parameter ranges.}
+  code        = {https://github.com/qxxmax/blockmh},
+  tldr        = {A VAN regenerates an ordered block of sites, and forward generation plus reverse restoration probabilities give the Hastings ratio. On 2D phi^4 at L=6, 8, 10, intermediate blocks give smaller estimates of tau_int(|M|) than the learned single-site update; networks trained at kappa=0.270 and reused at 0.273 keep their finite-block acceptance, while global proposals degrade most at L=10.},
+  tldr_zh     = {VAN 重新生成一块有序格点，前向生成与反向还原的概率给出 Hastings 比。在 L=6、8、10 的二维 phi^4 上，中等大小的块给出的 tau_int(|M|) 估计小于学习的单点更新；在 kappa=0.270 训练、不重训用于 0.273 时，有限块的接受率几乎不变，全局提议在 L=10 退化最明显。},
+  abstract    = {We construct a Metropolis-corrected sequential autoregressive block update for continuous lattice fields. A variational autoregressive network (VAN) regenerates the sites of an ordered geometric block, and the Hastings ratio uses forward generation and reverse restoration probabilities evaluated along their respective partial configurations. We apply the update to the two-dimensional $\phi^4$ theory at $L=6$, $8$, and $10$, comparing learned single-site, finite-block, and global proposals. For each trained VAN, the autocorrelation of $|M|$, measured per sweep, varies nonmonotonically with block size: intermediate blocks yield smaller point estimates of $\tau_{\rm int}(|M|)$ than the learned single-site update, while larger finite blocks have lower acceptance. When networks trained at $\kappa=0.270$ are applied without retraining to a target at $\kappa=0.273$, finite-block acceptances change little, whereas the global-proposal acceptance decreases and its estimated $\tau_{\rm int}(|M|)$ increases, with the strongest degradation at $L=10$.}
 }
 
 @article{qian2026spectroscopy,

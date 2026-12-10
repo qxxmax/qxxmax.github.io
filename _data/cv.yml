@@ -107,14 +107,14 @@ cv:
         url: https://arxiv.org/abs/2605.11199
         summary: '<span class="en">A trivializing flow for 2D phi^4 whose velocity is a combination of 16 field functions. Flow matching turns the training into linear least squares on about a thousand Monte Carlo configurations, and the exact density lets reweighting or independence Metropolis-Hastings correct the samples. <a href="https://github.com/qxxmax/fewterm-systems">Code</a>.</span><span class="zh">2D φ⁴ 的平凡化流，速度场是 16 个场函数的线性组合。流匹配把训练变成在约一千个蒙特卡罗构型上的线性最小二乘，密度精确，可以用重加权或独立 Metropolis-Hastings 校正样本。<a href="https://github.com/qxxmax/fewterm-systems">代码</a>。</span>'
 
-      - title: Variational Autoregressive Networks Applied to $\phi^4$ Field Theory Systems
+      - title: Sequential Autoregressive Block Metropolis--Hastings for Two-Dimensional $\phi^4$ Lattice Fields
         authors:
           - Moxian Qian
           - Shiyang Chen
         publisher: arXiv
         releaseDate: 2025-12
         url: https://arxiv.org/abs/2512.19575
-        summary: '<span class="en">RL-style data-free training of variational autoregressive networks for the Ising model and 2D phi^4; single-site and block Metropolis-Hastings corrections reduce residual bias of pure VAN sampling.</span><span class="zh">用强化学习方式数据无关地训练变分自回归网络，应用于 Ising 模型与 2D φ⁴；单点 / 块 Metropolis-Hastings 修正显著降低纯 VAN 采样的剩余偏差。</span>'
+        summary: '<span class="en">Metropolis-corrected sequential autoregressive block update: a VAN regenerates an ordered block of sites, and the Hastings ratio uses forward generation and reverse restoration probabilities. On 2D phi^4 at L=6, 8, 10, intermediate blocks give smaller autocorrelation estimates than the learned single-site update; networks reused without retraining at a nearby coupling keep their finite-block acceptance, while global proposals degrade. Co-authored with S. Chen. <a href="https://github.com/qxxmax/blockmh">Code</a>.</span><span class="zh">带 Metropolis 修正的序贯自回归块更新：VAN 重新生成一块有序格点，Hastings 比由前向生成和反向还原的概率给出。在 L=6、8、10 的二维 φ⁴ 上，中等大小的块给出的自相关估计小于学习的单点更新；网络不重训用于相邻耦合时，有限块接受率几乎不变，全局提议则明显退化。与陈世洋合作。<a href="https://github.com/qxxmax/blockmh">代码</a>。</span>'
 
       - title: Gravitation induced shrinkage of Mercury's orbit
         authors:
