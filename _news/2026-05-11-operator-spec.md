@@ -6,4 +6,4 @@ homepage: false
 related_posts: false
 ---
 
-<span class="en">Posted **arXiv:2605.11199** — *Operator Spectroscopy of Trained Lattice Samplers*.</span><span class="zh">预印本 **arXiv:2605.11199** —— *Operator Spectroscopy of Trained Lattice Samplers* 上线。</span>
+<span class="en">Posted **arXiv:2605.11199** — *A few-parameter flow for lattice φ⁴ theory fitted by linear least squares*.</span><span class="zh">预印本 **arXiv:2605.11199** —— *A few-parameter flow for lattice φ⁴ theory fitted by linear least squares* 上线。</span>
