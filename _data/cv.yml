@@ -99,13 +99,13 @@ cv:
         url: https://doi.org/10.1007/JHEP11(2026)164
         summary: '<span class="en">Data-free neural sampler based on nonequilibrium thermodynamics and stochastic quantization; matches HMC quality with much shorter autocorrelation in the pseudocritical region of 2D phi^4. Co-first author with S. Chen. <a href="https://arxiv.org/abs/2606.13790">arXiv:2606.13790</a>.</span><span class="zh">基于非平衡热力学与随机量子化的数据无关神经采样器；在 2D φ⁴ 伪临界区，质量与 HMC 相当，自相关时间显著更短。与 S. Chen 共同一作。<a href="https://arxiv.org/abs/2606.13790">arXiv:2606.13790</a>。</span>'
 
-      - title: Operator Spectroscopy of Trained Lattice Samplers
+      - title: A few-parameter flow for lattice $\phi^4$ theory fitted by linear least squares
         authors:
           - Moxian Qian
         publisher: arXiv
         releaseDate: 2026-05
         url: https://arxiv.org/abs/2605.11199
-        summary: '<span class="en">Generative Boltzmann samplers still hit scaling, unbalanced mode weights, and mode collapse. Gauge fields make this worse: an equivariant architecture is almost required, so training becomes expensive. This work therefore reads off the analytic operator bases a trained network actually uses, and asks whether those bases can be built into a smaller architecture that trains more cheaply.</span><span class="zh">生成式玻尔兹曼采样器仍然会碰到标度问题、模态权重失衡和模态崩溃。规范场让这件事更糟：几乎必须用等变架构，训练因此非常贵。本文由此读出训练后网络实际用到的解析算符基，并问这些基能不能做进一个更小的架构，从而更便宜地训练。</span>'
+        summary: '<span class="en">A trivializing flow for 2D phi^4 whose velocity is a combination of 16 field functions. Flow matching turns the training into linear least squares on about a thousand Monte Carlo configurations, and the exact density lets reweighting or independence Metropolis-Hastings correct the samples. <a href="https://github.com/qxxmax/fewterm-systems">Code</a>.</span><span class="zh">2D φ⁴ 的平凡化流，速度场是 16 个场函数的线性组合。流匹配把训练变成在约一千个蒙特卡罗构型上的线性最小二乘，密度精确，可以用重加权或独立 Metropolis-Hastings 校正样本。<a href="https://github.com/qxxmax/fewterm-systems">代码</a>。</span>'
 
       - title: Variational Autoregressive Networks Applied to $\phi^4$ Field Theory Systems
         authors:
