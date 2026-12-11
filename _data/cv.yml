@@ -79,13 +79,13 @@ cv:
         summary: '<span class="en">**2018** · National College Students'' Innovation and Entrepreneurship Training Program (funded by the Ministry of Education of China). Advisor: Prof. **Yang Yanchun**. Materials-physics-era project from the first year of undergrad, before switching into physics.</span><span class="zh">**2018** · 国家级大学生创新创业训练计划（教育部资助）。指导老师：**杨艳春** 老师。本科入学第一年、转入物理学之前在材料物理方向做的项目。</span>'
 
     Publications:
-      - title: Neural Non-Equilibrium Hamiltonian Monte Carlo for Corrected Boltzmann Sampling
+      - title: 'Round-Trip Updates of Learned Nonequilibrium Hamiltonian Paths: Predictable Acceptance and Generalization in Lattice Field Theory'
         authors:
           - Moxian Qian
         publisher: arXiv
         releaseDate: 2026-07
         url: https://arxiv.org/abs/2607.15682
-        summary: '<span class="en">Learned stochastic Hamiltonian paths with recorded-work correction: path-SNIS/path-IMH plus a proved shared-bridge round-trip Metropolis kernel. Tested on analytic many-well and finite-volume 2D phi^4 targets; molecular and compact U(1) results retain explicit feasibility boundaries.</span><span class="zh">用记录功修正可学习的随机 Hamiltonian 路径：包括 path-SNIS / path-IMH，以及经过证明的共享桥接点 round-trip Metropolis 核。已在解析多阱与有限体积二维 phi^4 上测试；分子和紧致 U(1) 结果保留明确的可行性边界。</span>'
+        summary: '<span class="en">Round-trip updates along learned nonequilibrium Hamiltonian paths keep the target exact for any trained model; the mean acceptance is predicted by the conditional work variance before any chain is run. In 2D phi^4 near criticality they decorrelate far faster than independent proposals, frozen models transfer from small to larger lattices, and the paths give accurate free energies. <a href="https://github.com/qxxmax/rtnhmc">Code</a> · <a href="https://doi.org/10.5281/zenodo.24163330">Data</a>.</span><span class="zh">沿学习到的非平衡 Hamiltonian 路径做往返更新，对任何训练好的模型都严格保持目标分布；平均接受率由条件功方差预测，运行链之前即可测出。在临界点附近的二维 φ⁴ 上，自相关远短于独立提议，小格子上训练的模型冻结后可用到大格子，路径还给出准确的自由能。<a href="https://github.com/qxxmax/rtnhmc">代码</a> · <a href="https://doi.org/10.5281/zenodo.24163330">数据</a>。</span>'
 
       - title: Stochastic path sampler for lattice field theory
         authors:
