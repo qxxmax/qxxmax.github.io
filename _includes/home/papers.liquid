@@ -1,0 +1,178 @@
+<section id="research" class="wrap block" aria-labelledby="selected">
+  <div class="heading">
+    <h2 id="selected" lang="en">Selected</h2>
+    <a class="more" href="/publications/"
+      ><span class="en">All publications</span><span class="zh">全部论文</span>
+      <svg class="icon">
+        <use href="#arrow"/>
+      </svg>
+    </a>
+  </div>
+  <div class="works">
+    {% for paper in site.data.home_papers %}
+      {% assign info = site.data.home_studies[paper.id] %}
+      {% capture demo_button %}
+        {% if paper.id != 'sps' %}
+        <button type="button" class="art" data-study="{{ paper.id }}" aria-haspopup="dialog" data-en="Interactive demo · {{ info.demo_en }}" data-zh="互动演示 · {{ info.demo_zh }}">
+          <svg class="icon"><use href="#play"/></svg><span class="en">Demo</span><span class="zh">互动演示</span>
+        </button>
+        {% endif %}
+      {% endcapture %}
+      <article id="{{ paper.id }}" aria-labelledby="title-{{ paper.id }}">
+        <div class="citation">
+          <h3 lang="en" id="title-{{ paper.id }}">
+            <a href="{{ paper.url }}">{{ paper.title | escape }}</a>
+          </h3>
+          <p class="authors" lang="en">
+            {%- for author in paper.authors -%}
+              <span class="author{% if author == 'Moxian Qian' %} self{% endif %}">
+                {{- author -}}
+                {%- if paper.id == 'sps' and forloop.index <= 2 -%}
+                  <sup>*</sup>
+                {%- endif -%}
+              </span>
+              {%- unless forloop.last %}, {% endunless %}
+            {%- endfor -%}
+          </p>
+          <div class="venue">
+            {% if paper.published %}
+              <a class="journal" href="{{ paper.url }}" lang="en"><i>Journal of High Energy Physics</i> <strong>11</strong> (2026) 164</a>
+              <span class="contribution"><span class="en">* Equal contribution</span><span class="zh">* 同等贡献</span></span>
+            {% else %}
+              <a href="{{ paper.url }}">arXiv:{{ paper.arxiv }}</a>
+              <span class="status"><span class="en">Preprint · 2026</span><span class="zh">预印本 · 2026</span></span>
+            {% endif %}
+          </div>
+          {% if paper.id == 'nhmc' %}
+            {% include home/nhmc.liquid %}
+          {% else %}
+            <p class="finding">
+              <span class="en">{{ info.summary_en }}</span><span class="zh">{{ info.summary_zh }}</span>
+            </p>
+          {% endif %}
+          <div class="references">
+            <a href="https://arxiv.org/pdf/{{ paper.arxiv }}" data-en="{{ paper.name }} paper (PDF)" data-zh="{{ paper.name }} 论文 (PDF)">
+              <svg class="icon">
+                <use href="#file"/>
+              </svg>
+              PDF</a
+            >
+            {% if paper.published -%}
+              <a href="https://arxiv.org/abs/{{ paper.arxiv }}"
+                >arXiv
+                <svg class="icon tiny">
+                  <use href="#out"/>
+                </svg>
+              </a>
+            {%- endif %}
+            {% if info.code -%}
+              <a href="{{ info.code }}">
+                <svg class="icon">
+                  <use href="#github"/>
+                </svg>
+                <span class="en">Code</span><span class="zh">代码</span></a
+              >
+            {%- endif %}
+            {% if info.data -%}
+              <a href="{{ info.data }}">
+                <svg class="icon">
+                  <use href="#database"/>
+                </svg>
+                <span class="en">Data</span><span class="zh">数据</span></a
+              >
+            {%- endif %}
+            <button type="button" class="cite" data-key="{{ paper.id }}" aria-haspopup="dialog">
+              <svg class="icon">
+                <use href="#quote"/>
+              </svg>
+              BibTeX
+            </button>
+            {% if paper.id == 'nhmc' %}
+              <div class="rt-actions">
+                <button type="button" class="rt-data" data-key="nhmc" aria-haspopup="dialog">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#expand"/>
+                  </svg>
+                  <span class="en">Acceptance data</span><span class="zh">查看接受率数据</span>
+                </button>
+                {{ demo_button }}
+              </div>
+            {% endif %}
+          </div>
+          <template id="bib-{{ paper.id }}">
+            <pre>{{ paper.bib | escape }}</pre>
+          </template>
+        </div>
+        {% if paper.id == 'nhmc' %}
+          <div hidden><svg role="img" class="plot" viewBox="0 0 400 220" aria-label="{{ info.label_en }}"></svg></div>
+        {% else %}
+          <figure class="evidence">
+            <button
+              type="button"
+              class="chart"
+              data-key="{{ paper.id }}"
+              aria-haspopup="dialog"
+              data-en="Enlarge figure · {{ info.label_en }}"
+              data-zh="放大图表 · {{ info.label_zh }}"
+            >
+              {% if paper.id == 'sps' %}
+                <img
+                  src="/assets/home/sps-fig12.png"
+                  alt="Effective sample fraction on four lattice sizes as the sampling steps are refined"
+                  data-en="Effective sample fraction on four lattice sizes as the sampling steps are refined"
+                  data-zh="四种格点尺寸下有效样本比例随采样步数的变化"
+                  width="1320"
+                  height="708"
+                >
+              {% elsif paper.id == 'astra' %}
+                <img
+                  class="astra-panel"
+                  src="/assets/home/astra-fig4a.png"
+                  width="1360"
+                  height="1433"
+                  alt="ASTRA Fig. 4(a). Topological susceptibility relative to the exact value along two lines of constant physics."
+                  data-en="ASTRA Fig. 4(a). Topological susceptibility relative to the exact value versus lattice size L for β/L² = 3/32 and 5/32, with N = 4096."
+                  data-zh="ASTRA 图 4(a)。固定粒子数 N = 4096，沿 β/L² = 3/32 和 5/32 两条物理线，拓扑磁化率与精确值之比随格点边长 L 的变化。"
+                >
+              {% else %}
+                <svg role="img" class="plot" viewBox="0 0 400 220" aria-label="{{ info.label_en }}"></svg>
+              {% endif %}
+              <span class="enlarge">
+                <svg class="icon">
+                  <use href="#expand"/>
+                </svg>
+              </span>
+            </button>
+            <figcaption>
+              <span class="caption"
+                ><span class="en">{{ info.label_en }}</span><span class="zh">{{ info.label_zh }}</span></span
+              >
+              {{ demo_button }}
+            </figcaption>
+          </figure>
+        {% endif %}
+        <template id="figure-info-{{ paper.id }}">
+          <p>
+            <span class="en">{{ info.fig_en }}</span><span class="zh">{{ info.fig_zh }}</span>
+          </p>
+          <a class="more" href="{{ info.source }}"
+            ><span class="en">{{ info.source_en }}</span><span class="zh">{{ info.source_zh }}</span>
+            <svg class="icon">
+              <use href="#out"/>
+            </svg>
+          </a>
+        </template>
+        {% if paper.id != 'sps' %}
+          <template id="info-{{ paper.id }}">
+            <a class="more" href="{{ info.demo_source }}"
+              ><span class="en">{{ info.demo_ref_en }}</span><span class="zh">{{ info.demo_ref_zh }}</span>
+              <svg class="icon">
+                <use href="#out"/>
+              </svg>
+            </a>
+          </template>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>

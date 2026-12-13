@@ -1,0 +1,45 @@
+sps:
+  summary_en: We learn forward and reverse stochastic paths from the action alone. In two-dimensional φ⁴ theory, increasing the number of sampling steps after training raises the effective sample fraction until it plateaus.
+  summary_zh: 我们仅用作用量学习正向和反向随机路径。在二维 φ⁴ 理论中，固定训练好的模型，增加采样步数可提高有效样本比例，随后这一比例趋于饱和。
+  label_en: Effective sample fraction
+  label_zh: 有效样本比例
+  fig_en: Figure 12 from the paper. At κ = 0.27, the horizontal axis is the number of sampling steps divided by the 250 training steps. The effective sample fraction rises and then levels off, with a lower plateau on larger lattices.
+  fig_zh: 原论文图 12。固定 κ = 0.27，横轴为采样步数与训练步数（250 步）之比。四种格点尺寸上的有效样本比例均先上升再趋于饱和，格点越大，饱和值越低。
+  source_en: Paper, Fig. 12
+  source_zh: 论文图 12
+  source: https://arxiv.org/pdf/2606.13790v3#page=33
+  code: https://github.com/Chern2/Stochastic-Path-Sampler-For-Lattice-Field-Theory
+astra:
+  summary_en: We trained ASTRA on 8 × 8 lattices in two-dimensional U(1) gauge theory. On lattices up to 32 × 32, its estimates of topological susceptibility agreed with exact results even when the reference chain stayed in one sector.
+  summary_zh: 在二维 U(1) 规范理论中，我们用 8 × 8 的格点训练 ASTRA，直接在最大 32 × 32 的格点上采样。在参考链困于单个拓扑扇区的条件下，测得的拓扑磁化率仍与精确值相符。
+  label_en: Lines of constant physics
+  label_zh: 图 4(a) · 两条物理线
+  fig_en: At fixed physical area, the topological susceptibility tracks the exact result (dashed line) for β/L² = 3/32 (blue) and 5/32 (orange). Each point shows the mean and standard error of 20 independent runs with 4,096 particles each.
+  fig_zh: 蓝线和橙线分别对应 β/L² = 3/32 和 5/32。沿每条线加密格点时，物理面积保持不变。纵轴是拓扑磁化率与精确值之比，虚线标出 1。每个点表示 20 次独立运行的均值，误差棒为一个标准误，每次运行使用 4096 个粒子。
+  source_en: ASTRA paper · Fig. 4(a)
+  source_zh: ASTRA 论文图 4(a)
+  source: https://arxiv.org/pdf/2611.41356v1#page=9
+  demo_source: https://arxiv.org/pdf/2611.41356v1#page=3
+  demo_ref_en: ASTRA paper · Fig. 1
+  demo_ref_zh: ASTRA 论文图 1
+  code: https://github.com/qxxmax/astralattice
+  data: https://github.com/qxxmax/astralattice/tree/main/data
+  demo_en: How particles move between topological sectors
+  demo_zh: 粒子如何在不同拓扑扇区间移动
+nhmc:
+  summary_en: I use work fluctuations to predict the acceptance rate of round-trip updates before running a Markov chain. Near criticality in two-dimensional φ⁴ theory, full round trips decorrelated faster than independent proposals from the same model.
+  summary_zh: 我用正向路径上的功涨落，在运行马尔可夫链之前预测往返更新的接受率。在接近临界点的二维 φ⁴ 理论中，完整往返更新比同一模型的独立提议更快地消除自相关。
+  label_en: Round-trip acceptance
+  label_zh: 往返更新的接受率
+  fig_en: Predicted and measured acceptance rates for seven models trained at their sampling lattice size and coupling in two-dimensional φ⁴ theory. Circles show full round trips and squares show truncated trips with turning stage s = 12. The dashed line marks equality. Points show individual estimates.
+  fig_zh: 二维 φ⁴ 理论中，七个模型各自在采样所用的格点尺寸和耦合下训练。圆点表示完整往返，方块表示在第 12 阶段折返的截断往返。虚线表示高斯近似给出的预测值与实测值相等。每个标记为一组点估计。
+  source_en: NHMC paper · Fig. 3(a)
+  source_zh: NHMC 论文图 3(a)
+  source: https://arxiv.org/pdf/2607.15682v5#page=7
+  demo_source: https://doi.org/10.5281/zenodo.24163330
+  demo_ref_en: NHMC data · Zenodo
+  demo_ref_zh: NHMC 论文配套数据 · Zenodo
+  code: https://github.com/qxxmax/rtnhmc
+  data: https://doi.org/10.5281/zenodo.24163330
+  demo_en: Compare the seven trained models
+  demo_zh: 比较七组训练模型的接受率

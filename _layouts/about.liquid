@@ -1,98 +1,308 @@
----
-layout: default
----
-<div class="post violet-home">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span>
-        {% if site.middle_name %}<span class="font-weight-bold">{{ site.middle_name }}</span>{% endif %}
-        <span class="font-weight-bold">{{ site.last_name }}</span>
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-          {% if page.profile.image_caption %}
-            <div class="profile-image-caption">{{ page.profile.image_caption }}</div>
-          {% endif %}
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="light">
+  <head>
+    {% include metadata.liquid %}
+    <link rel="canonical" href="{{ '/' | absolute_url }}">
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Ctext x='1' y='34' font-size='38' fill='%23ba5877'%3E%E2%9C%BF%3C/text%3E%3C/svg%3E"
+    >
+    <link rel="stylesheet" href="/assets/home/home.css">
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const params = new URLSearchParams(location.search);
+        const get = (k) => {
+          try {
+            return localStorage.getItem(k);
+          } catch {
+            return null;
+          }
+        };
+        const lang = (params.get('lang') || get('site-lang')) === 'zh' ? 'zh' : 'en';
+        root.dataset.lang = lang;
+        root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        root.dataset.theme = (params.get('theme') || get('theme')) === 'dark' ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body id="about">
+    {% include home/icons.liquid %}
+    <a class="skip" href="#research"><span class="en">Skip to publications</span><span class="zh">直接看论文</span></a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="mark" href="#about" aria-label="Moxian Qian · 钱莫闲">
+          <svg aria-hidden="true">
+            <use href="#flower"/>
+          </svg>
+          M. Qian</a
+        >
+        <nav id="nav" aria-label="Main">
+          <a href="#about" aria-current="location"><span class="en">About</span><span class="zh">关于我</span></a>
+          <a href="#research"><span class="en">Publications</span><span class="zh">论文</span></a>
+          <a href="#news"><span class="en">News</span><span class="zh">近况</span></a>
+          <a href="/blog/"><span class="en">Blog</span><span class="zh">博客</span></a>
+          <a href="/cv/"
+            ><span class="en">CV</span><span class="zh">简历</span>
+            <svg class="icon tiny">
+              <use href="#out"/>
+            </svg>
+          </a>
+        </nav>
+        <div class="tools">
+          <button type="button" class="icon-btn" id="find" data-en="Search (⌘ K)" data-zh="搜索 (⌘ K)" aria-haspopup="dialog">
+            <svg class="icon">
+              <use href="#search"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="theme" data-en="Toggle light and dark" data-zh="切换日间与夜间模式">
+            <svg class="icon">
+              <use class="day" href="#moon"/><use class="night" href="#sun"/>
+            </svg>
+          </button>
+          <button type="button" id="language" data-en="切换至中文" data-zh="Switch to English">
+            <span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">EN</span>
+          </button>
+          <button type="button" class="icon-btn" id="burger" data-en="Menu" data-zh="导航菜单" aria-controls="nav" aria-expanded="false">
+            <svg class="icon">
+              <use href="#menu"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="garden" aria-hidden="true"></div>
+        <div class="wrap lead">
+          <div class="identity">
+            <h1>
+              <span class="en">Moxian Qian</span><span class="zh">钱莫闲</span> <small class="en" lang="zh-CN">钱莫闲</small
+              ><small class="zh" lang="en">Moxian Qian</small>
+            </h1>
+          </div>
+          <figure class="portrait" data-en="At HIM, photographed by a lovely friend." data-zh="在 HIM，可爱的小伙伴拍的。">
+            <img
+              src="/assets/img/prof_pic.jpg"
+              width="1280"
+              height="1707"
+              fetchpriority="high"
+              alt="Moxian Qian at the whiteboard at Helmholtz Institute Mainz"
+              data-zh="钱莫闲在美因茨亥姆霍兹研究所的白板前"
+              data-en="Moxian Qian at the whiteboard at Helmholtz Institute Mainz"
+            >
+            <figcaption class="en">Helmholtz Institute Mainz, Germany</figcaption>
+            <figcaption class="zh">德国 · 美因茨亥姆霍兹研究所</figcaption>
+          </figure>
+          <div class="bio">
+            <p class="en">
+              I’m a master’s student in theoretical physics at <a href="https://www.uni-mainz.de/">JGU Mainz</a>, based at the
+              <a href="https://www.hi-mainz.de/">Helmholtz Institute Mainz</a> and affiliated with <a href="https://www.imb-mainz.de/">IMB</a>.
+            </p>
+            <p class="zh">
+              我在<a href="https://www.uni-mainz.de/">美因茨大学</a>攻读理论物理硕士学位，<span class="term"
+                >在<a href="https://www.hi-mainz.de/">美因茨亥姆霍兹研究所</a></span
+              >和 <a href="https://www.imb-mainz.de/">IMB</a> 做研究。
+            </p>
+            <p class="en">
+              I develop sampling algorithms for <strong>lattice field theory</strong> using <strong>machine learning</strong>, with a focus on
+              critical slowing down and topological freezing.
+            </p>
+            <p class="zh">
+              我用<strong>机器学习</strong>为<strong>格点场论</strong>开发采样算法，主要研究如何缓解<span class="term">临界慢化</span
+              >和<span class="term">拓扑冻结。</span>
+            </p>
+          </div>
+          <div class="socials">
+            <a href="mailto:{{ site.data.socials.email }}">
+              <svg class="icon">
+                <use href="#mail"/>
+              </svg>
+              <span class="en">Email</span><span class="zh">邮箱</span></a
+            >
+            <a href="https://github.com/{{ site.data.socials.github_username }}">
+              <svg class="icon">
+                <use href="#github"/>
+              </svg>
+              GitHub</a
+            >
+            <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">
+              <svg class="icon">
+                <use href="#scholar"/>
+              </svg>
+              <span class="en">Google Scholar</span><span class="zh">谷歌学术</span></a
+            >
+            <a href="https://orcid.org/{{ site.data.socials.orcid_id }}">
+              <svg class="icon">
+                <use href="#orcid"/>
+              </svg>
+              ORCID</a
+            >
+          </div>
+        </div>
+      </section>
+      {% include home/papers.liquid %}
+      {% assign blog_page = site.pages | where: 'url', '/blog/' | first %}
+      {% assign recent_posts = site.posts | sort: 'date' | reverse | slice: 0, 3 %}
+      {% assign updates = site.data.home.news | sort: 'date' | reverse %}
+      <div id="news" class="wrap announcements">
+        <section class="block updates" aria-labelledby="updates-title">
+          <div class="heading">
+            <h2 id="updates-title"><span class="en">News</span><span class="zh">近况</span></h2>
+            <a class="more" href="/news/"
+              ><span class="en">All news</span><span class="zh">全部动态</span>
+              <svg class="icon">
+                <use href="#arrow"/>
+              </svg>
+            </a>
+          </div>
+          {% for n in updates %}
+            <a class="entry" href="{{ n.href }}">
+              <time datetime="{{ n.date }}"
+                ><span class="en">{{ n.date | date: '%b %d, %Y' }}</span><span class="zh">{{ n.date | date: '%Y.%m.%d' }}</span></time
+              >
+              <span
+                ><span class="en">{{ n.en }}</span><span class="zh">{{ n.zh }}</span></span
+              >
+            </a>
+          {% endfor %}
+        </section>
+        {% if blog_page and recent_posts.size > 0 %}
+          <aside class="block blog-space" aria-labelledby="blog-title">
+            <div class="heading">
+              <h2 id="blog-title" lang="en">Blog</h2>
+              <a class="more" href="{{ blog_page.url }}"
+                ><span class="en">All posts</span><span class="zh">全部文章</span>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#arrow"/>
+                </svg>
+              </a>
+            </div>
+            {% for post in recent_posts %}
+              {% assign titles = post.title | split: ' / ' %}
+              {% assign destination = post.redirect | default: post.url %}
+              <a class="entry" href="{{ destination | relative_url | escape }}">
+                <time datetime="{{ post.date | date_to_xmlschema }}"
+                  ><span class="en">{{ post.date | date: '%b %d, %Y' }}</span><span class="zh">{{ post.date | date: '%Y.%m.%d' }}</span></time
+                >
+                <span
+                  ><span class="en">{{ titles | last | escape }}</span><span class="zh">{{ titles | first | escape }}</span></span
+                >
+              </a>
+            {% endfor %}
+          </aside>
         {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
       </div>
-    {% endif %}
-
-    <div class="clearfix">{{ content }}</div>
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit"><span class="en">news</span><span class="zh">动态</span></a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled and site.posts.size > 0 %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit"><span class="en">latest posts</span><span class="zh">最新博客</span></a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit"><span class="en">selected publications</span><span class="zh">代表性论文</span></a>
-      </h2>
-      <style>.home-selected .publication-feature, .home-selected .tldr { display: none; } .home-selected .oneline { display: block !important; margin-top: 0.3rem; }</style>
-      <div class="home-selected">
-      <h3 class="sel-group"><span class="en">published</span><span class="zh">已发表</span></h3>
-      <div class="publications">
-        {% bibliography --group_by none --query @*[selected=true,abbr!=arXiv]* %}
+      <section class="personal" id="beyond">
+        <div class="wrap">
+          <div class="private">
+            <h2><span class="en">Beyond physics</span><span class="zh">物理之外</span></h2>
+            <p class="now">
+              <svg class="icon">
+                <use href="#book"/>
+              </svg>
+              <span class="en">Reading</span><span class="zh">在读</span><em class="en">Violet Evergarden</em><em class="zh">《紫罗兰永恒花园》</em>
+            </p>
+            <p class="now">
+              <svg class="icon">
+                <use href="#music"/>
+              </svg>
+              <span class="en">Listening</span><span class="zh">在听</span><em class="en">Our Shared Glory · Silence Wang</em
+              ><em class="zh">汪苏泷《彼此的光荣》</em>
+            </p>
+            {{ content }}
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div>
+        <p>
+          © {{ site.time | date: '%Y' }} Moxian Qian <span aria-hidden="true">·</span>
+          <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
+        </p>
+        <p class="address">Helmholtz Institute Mainz, Staudingerweg 18, 55128 Mainz, Germany</p>
       </div>
-      <h3 class="sel-group"><span class="en">preprints</span><span class="zh">预印本</span></h3>
-      <div class="publications">
-        {% bibliography --group_by none --query @*[selected=true,abbr=arXiv]* %}
+      <div class="footlinks">
+        <a href="https://inspirehep.net/authors/{{ site.data.socials.inspirehep_id }}">INSPIRE</a>
+        <a href="https://www.researchgate.net/profile/{{ site.data.socials.research_gate_profile }}">ResearchGate</a>
+        <a class="icon-btn" href="#about" data-en="Back to top" data-zh="回到顶部">
+          <svg class="icon">
+            <use href="#up"/>
+          </svg>
+        </a>
       </div>
+    </footer>
+    <dialog id="explore" aria-labelledby="demoTitle">
+      <div class="dialogHead">
+        <h2 id="demoTitle"></h2>
+        <button class="icon-btn dismiss" type="button" data-en="Close" data-zh="关闭">
+          <svg class="icon">
+            <use href="#close"/>
+          </svg>
+        </button>
       </div>
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
+      <div id="viewModes" class="modes">
+        <button id="largePlot" type="button"><span class="en">Figure</span><span class="zh">研究图</span></button>
+        <button id="demoView" type="button">
+          <svg class="icon">
+            <use href="#play"/>
+          </svg>
+          <span class="en">Interactive demo</span><span class="zh">互动演示</span>
+        </button>
       </div>
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% if site.plugins contains 'al_newsletter' %}
-        {% include plugins/al_newsletter_form_center_margin.liquid %}
-      {% else %}
-        {% include newsletter.liquid center=true %}
-      {% endif %}
-    {% endif %}
-  </article>
-</div>
+      <section id="demoBody"></section>
+      <div id="info"></div>
+    </dialog>
+    <dialog id="citation" aria-labelledby="bib-title">
+      <div class="dialogHead">
+        <h2 id="bib-title">BibTeX</h2>
+        <button type="button" class="icon-btn dismiss" data-en="Close" data-zh="关闭">
+          <svg class="icon">
+            <use href="#close"/>
+          </svg>
+        </button>
+      </div>
+      <div id="bibtext"></div>
+      <div class="bib-actions">
+        <button type="button" id="copyBib">
+          <svg class="icon">
+            <use href="#copy"/>
+          </svg>
+          <span class="en">Copy BibTeX</span><span class="zh">复制 BibTeX</span>
+        </button>
+        <a id="saveBib" download><span class="en">Download .bib</span><span class="zh">下载 .bib</span></a>
+        <span role="status" id="copied"></span>
+      </div>
+    </dialog>
+    <dialog id="finder" aria-labelledby="searchTitle">
+      <div class="dialogHead">
+        <h2 id="searchTitle"><span class="en">Search</span><span class="zh">搜索</span></h2>
+        <button class="icon-btn dismiss" type="button" data-en="Close" data-zh="关闭">
+          <svg class="icon">
+            <use href="#close"/>
+          </svg>
+        </button>
+      </div>
+      <label class="input">
+        <svg class="icon">
+          <use href="#search"/>
+        </svg>
+        <input type="search" autofocus id="query" data-en="Search papers, CV and news…" data-zh="查找论文、简历、动态…" autocomplete="off"
+      ></label>
+      <div id="matches"></div>
+    </dialog>
+    <script type="application/json" id="samples">
+      {{ site.data.home_samples | jsonify }}
+    </script>
+    <script type="application/json" id="index">
+      [
+        [["全部论文", "All publications"], "/publications/"],
+        [["简历", "Curriculum vitae"], "/cv/"],
+        [["全部动态", "News"], "/news/"]
+      ]
+    </script>
+    <script src="/assets/home/figures.js"></script>
+    <script src="/assets/home/home.js"></script>
+  </body>
+</html>

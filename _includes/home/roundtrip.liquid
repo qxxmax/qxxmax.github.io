@@ -1,0 +1,58 @@
+<figure id="rt-figure" aria-labelledby="rt-caption">
+  <button
+    type="button"
+    class="chart"
+    data-key="rt-figure"
+    aria-haspopup="dialog"
+    data-en="Enlarge Fig. 1 · A truncated round trip"
+    data-zh="放大图 1 · 一次截断往返"
+  >
+    <img
+      src="/assets/home/nhmc-fig1.png"
+      width="2200"
+      height="716"
+      alt="The old path runs from x to stage 12. A new path proposes y. The update rejects y and keeps x."
+      data-en="The old path runs from x to stage 12. A new path proposes y. The update rejects y and keeps x."
+      data-zh="上排从当前构型 x 退回第 12 阶段，下排从这里生成候选构型 y。右侧显示此次更新拒绝了 y，保留 x。"
+    >
+  </button>
+  <figcaption>
+    <div id="rt-caption">
+      <strong><span class="en">Manuscript Fig. 1 · A truncated round trip</span><span class="zh">稿件图 1 · 一次截断往返</span></strong>
+      <span class="rt-params"><i>L</i> = 16, κ = 0.27, <i>T</i> = 16, <i>s</i> = 12</span>
+      <span class="en">The proposal <i>y</i> is rejected and the chain stays at <i>x</i>.</span
+      ><span class="zh">本次更新拒绝候选构型 <i>y</i>，保留 <i>x</i>。</span>
+    </div>
+    <button class="rt-open" type="button" data-key="rt-figure" aria-haspopup="dialog">
+      <svg class="icon" aria-hidden="true">
+        <use href="#expand"/>
+      </svg>
+      <span class="en">Enlarge</span><span class="zh">放大原图</span>
+    </button>
+  </figcaption>
+</figure>
+<template id="figure-info-rt-figure">
+  <p class="en">
+    In 2D lattice φ⁴ theory at <i>L</i> = 16 and κ = 0.27, the upper path runs from <i>x</i> at <i>T</i> = 16 back to <i>u</i><sub>s</sub> at
+    <i>s</i> = 12. The lower path redraws the last four stages to propose <i>y</i>.
+  </p>
+  <p class="zh">
+    在二维格点 φ⁴ 理论中，<i>L</i> = 16，κ = 0.27。上排从第 16 阶段的构型 <i>x</i> 退回到第 12 阶段的中间场 <i>u</i
+    ><sub>s</sub>。下排从这里重新采样最后四个阶段，得到候选构型 <i>y</i>。
+  </p>
+  <p class="en">
+    The histogram shows the work difference Δ (new minus old) for 64 paths drawn from the same <i>u</i><sub>s</sub>. The dot marks the path shown in
+    green. The acceptance probability is <span class="term">α<sub>s</sub> = min{1, e<sup>−Δ</sup>}</span>. This update rejects <i>y</i> and keeps
+    <i>x</i>.
+  </p>
+  <p class="zh">
+    直方图给出从同一 <i>u</i><sub>s</sub> 生成的 64 条新路径与原路径的功差 Δ，圆点对应绿色路径。接受概率为
+    <span class="term">α<sub>s</sub> = min{1, e<sup>−Δ</sup>}</span>。这次更新拒绝了 <i>y</i>，保留 <i>x</i>。
+  </p>
+  <div class="rt-tools">
+    <button type="button" class="rt-zoom" aria-controls="demoBody"></button>
+    <span class="rt-pan"
+      ><span class="en">Swipe or scroll horizontally to explore the figure.</span><span class="zh">可左右滑动查看各阶段。</span></span
+    >
+  </div>
+</template>

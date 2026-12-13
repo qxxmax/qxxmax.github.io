@@ -1,0 +1,35 @@
+[
+  {
+    "id": "sps",
+    "name": "SPS",
+    "key": "chen2026sps",
+    "authors": ["Shiyang Chen", "Moxian Qian", "Gert Aarts", "Biagio Lucini", "Kai Zhou"],
+    "title": "Stochastic path sampler for lattice field theory",
+    "arxiv": "2606.13790",
+    "url": "https://doi.org/10.1007/JHEP11(2026)164",
+    "published": true,
+    "bib": "@article{chen2026sps,\n  author        = {Chen, Shiyang and Qian, Moxian and Aarts, Gert and Lucini, Biagio and Zhou, Kai},\n  title         = {{Stochastic path sampler for lattice field theory}},\n  journal       = {Journal of High Energy Physics},\n  volume        = {2026},\n  number        = {11},\n  pages         = {164},\n  year          = {2026},\n  doi           = {10.1007/JHEP11(2026)164},\n  eprint        = {2606.13790},\n  archivePrefix = {arXiv},\n  primaryClass  = {hep-lat}\n}"
+  },
+  {
+    "id": "astra",
+    "name": "ASTRA",
+    "key": "qian2026astra",
+    "authors": ["Moxian Qian", "Shiyang Chen", "Yuanqi Du"],
+    "title": "ASTRA: Action-based stochastic transport for lattice field theory",
+    "arxiv": "2611.41356",
+    "url": "https://arxiv.org/abs/2611.41356",
+    "published": false,
+    "bib": "@misc{qian2026astra,\n  author        = {Qian, Moxian and Chen, Shiyang and Du, Yuanqi},\n  title         = {{ASTRA: Action-based stochastic transport for lattice field theory}},\n  year          = {2026},\n  eprint        = {2611.41356},\n  archivePrefix = {arXiv},\n  primaryClass  = {hep-lat}\n}"
+  },
+  {
+    "id": "nhmc",
+    "name": "NHMC",
+    "key": "qian2026nhmc",
+    "authors": ["Moxian Qian"],
+    "title": "Round-Trip Updates of Learned Nonequilibrium Hamiltonian Paths: Predictable Acceptance and Generalization in Lattice Field Theory",
+    "arxiv": "2607.15682",
+    "url": "https://arxiv.org/abs/2607.15682",
+    "published": false,
+    "bib": "@misc{qian2026nhmc,\n  author        = {Qian, Moxian},\n  title         = {{Round-Trip Updates of Learned Nonequilibrium Hamiltonian Paths: Predictable Acceptance and Generalization in Lattice Field Theory}},\n  year          = {2026},\n  eprint        = {2607.15682},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.LG}\n}"
+  }
+]

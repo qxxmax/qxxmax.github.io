@@ -1,0 +1,42 @@
+<p class="finding rt-method">
+  <span class="en"
+    ><a href="https://arxiv.org/pdf/2607.15682v5#page=3"><strong>Round-trip Metropolis–Hastings (MH)</strong></a> draws a fresh reverse path from
+    <i>x</i> to the field <i>u</i><sub>s</sub> at stage <i>s</i>, then generates a proposal <i>y</i> from there. The MH test uses the work difference
+    between the two paths to preserve the target distribution.</span
+  >
+  <span class="zh"
+    ><a href="https://arxiv.org/pdf/2607.15682v5#page=3"><strong>往返 Metropolis–Hastings 更新（Round-trip MH）</strong></a
+    >每次从当前构型 <i>x</i> 重新采样反向路径，退回到第 <i>s</i> 阶段的中间场 <i>u</i><sub>s</sub>，再从这里正向生成候选构型
+    <i>y</i>。接受判据取决于两条路径的功差，使目标分布保持不变。</span
+  >
+</p>
+{% include home/roundtrip.liquid %}
+<div class="rt-scaling">
+  <span
+    class="power-law"
+    aria-label="T proportional to V to the power 1.25"
+    data-en="T is proportional to V to the power 1.25"
+    data-zh="T 与 V 的 1.25 次方成正比"
+    ><i>T</i> <span class="rt-propto">∝</span> <i>V</i><sup>1.25</sup></span
+  >
+  <div>
+    <p class="en">
+      Near criticality, keeping the mean acceptance fixed for <strong>full round trips</strong> (<i>s</i> = 0) requires more stages <i>T</i> as the
+      lattice volume <span class="term"><i>V</i> = <i>L</i>²</span> grows.
+    </p>
+    <p class="zh">
+      临界点附近，为保持<strong>完整往返</strong>（<i>s</i> = 0）的平均接受率，路径阶段数 <i>T</i> 需随格点体积
+      <span class="term"><i>V</i> = <i>L</i>²</span> 超线性增长。
+    </p>
+    <p class="rt-source">
+      <span class="en">Extrapolated to larger volumes from 2D φ⁴ data at κ = 0.27, <i>L</i> ≤ 16.</span
+      ><span class="zh">由二维 φ⁴ 理论在 κ = 0.27、<i>L</i> ≤ 16 时的数值结果向大体积外推。</span>
+      <a href="https://arxiv.org/pdf/2607.15682v5#page=10"
+        ><span class="en">arXiv v5 · Fig. 6(c) &amp; Eq. (25)</span><span class="zh">arXiv v5 · 图 6(c) 与式（25）</span>
+        <svg class="icon tiny" aria-hidden="true">
+          <use href="#out"/>
+        </svg>
+      </a>
+    </p>
+  </div>
+</div>

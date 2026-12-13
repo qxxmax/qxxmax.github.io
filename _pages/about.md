@@ -3,52 +3,16 @@ layout: about
 title: about
 title_zh: 关于
 permalink: /
-subtitle: <span class="en">MSc student · <a href='https://www.uni-mainz.de/' target='_blank'>JGU Mainz</a> / <a href='https://www.hi-mainz.de/' target='_blank'>Helmholtz Institute Mainz</a> / <a href='https://www.imb-mainz.de/' target='_blank'>IMB</a> · Lattice QCD & Machine Learning</span><span class="zh">硕士在读 · <a href='https://www.uni-mainz.de/' target='_blank'>美因茨大学</a> / <a href='https://www.hi-mainz.de/' target='_blank'>美因茨亥姆霍兹研究所</a> / <a href='https://www.imb-mainz.de/' target='_blank'>IMB</a> · 格点 QCD 与机器学习</span>
-
-profile:
-  align: right
-  image: prof_pic.jpg
-  image_circular: false
-  image_caption: >
-    <span class="en">At HIM, photographed by a lovely friend.</span>
-    <span class="zh">在 HIM，可爱的小伙伴拍的。</span>
-  more_info: >
-    <p><a href="https://www.uni-mainz.de/" target="_blank">Johannes Gutenberg University Mainz</a></p>
-    <p><a href="https://www.hi-mainz.de/" target="_blank">Helmholtz Institute Mainz</a>, Staudingerweg 18, 55128 Mainz, Germany</p>
-    <p><a href="https://www.imb-mainz.de/" target="_blank">IMB</a></p>
-
-selected_papers: true
-social: true
-
-announcements:
-  enabled: true
-  scrollable: true
-  limit: 5
-
-latest_posts:
-  enabled: true
-  scrollable: true
-  limit: 3
 ---
 
-<div class="en" markdown="1">
-
-Hi, I'm **Moxian Qian** (钱莫闲) — a master's student in theoretical physics at **Johannes Gutenberg University Mainz** (JGU), Germany, also with **IMB**.
-
-I work at the intersection of **machine learning** and **lattice field theory**. More broadly I'm drawn to the **structure and regularities** of physical systems; concretely, I'm interested in new sampling algorithms for physics — in particular ways to get around the **sign problem**, **critical slowing down**, and **topological freezing**. My broader research interests also include **mechanistic interpretability of large models**.
-
-Outside physics I write a little, listen to a lot of music, and keep a private journal of notes and small experiments.
-
-<div class="now" markdown="1">
-**Reading:** *Violet Evergarden*.
-
-**Listening:** *Our Shared Glory* (*彼此的光荣*) by Silence Wang.
-</div>
+<details class="en" markdown="1">
+<summary>A few lines I keep coming back to</summary>
 
 <div class="motto" markdown="1">
 Love life. Be guided by science. Hold life in reverence.
 
 Meet the world with kindness and warmth, and you will arrive where you are meant to be.
+
 </div>
 
 <div class="quotes" markdown="1">
@@ -60,29 +24,20 @@ Meet the world with kindness and warmth, and you will arrive where you are meant
 
 > There's hard work, and then there's insanely hard work.
 
-<span class="src">From the Joe Rogan podcast; Stanford SIEPR talk (Mar 2024); NBIM *In Good Company* (Nov 2023), in that order.</span>
-</div>
+<span class="src">From the Joe Rogan podcast; Stanford SIEPR talk (Mar 2024); NBIM _In Good Company_ (Nov 2023), in that order.</span>
 
 </div>
 
-<div class="zh" markdown="1">
+</details>
 
-你好，我是 **钱莫闲**（Moxian Qian）——德国 **美因茨大学**（JGU）理论物理方向的硕士研究生，同时在 **IMB**。
-
-研究方向在 **机器学习** 与 **格点场论** 的交界处。更宽泛一点说，比较关心 **事物的结构与规律**；具体到工作上，是新的物理抽样算法，尤其是如何克服采样里的 **符号问题**、**临界慢化** 和 **拓扑冻结**。此外，我也关注 **大模型的机制与可解释性**。
-
-物理之外会写点字、听很多音乐，也写一些个人的小笔记和实验记录。
-
-<div class="now" markdown="1">
-**在读：**《紫罗兰永恒花园》。
-
-**在听：**汪苏泷《彼此的光荣》。
-</div>
+<details class="zh" markdown="1">
+<summary>几句喜欢的话</summary>
 
 <div class="motto" markdown="1">
 热爱生活，信仰科学，敬畏生命。
 
 我们应当怀抱着善良和热诚去生活、去和这个世界的一切交互；而你会去往你最终当去的地方。
+
 </div>
 
 <div class="quotes" markdown="1">
@@ -95,6 +50,7 @@ Meet the world with kindness and warmth, and you will arrive where you are meant
 > 努力是一回事，疯狂程度的努力又是另一回事。
 
 <span class="src">依次出自 Joe Rogan 访谈、斯坦福 SIEPR 讲话（2024 年 3 月）、NBIM《In Good Company》播客（2023 年 11 月）。</span>
-</div>
 
 </div>
+
+</details>
