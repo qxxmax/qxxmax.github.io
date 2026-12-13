@@ -3,67 +3,36 @@ layout: page
 permalink: /publications/
 title: publications
 title_zh: 论文
-description: <span class="en">Grouped by research theme; within each theme reverse-chronological.</span><span class="zh">按主题分组，组内按时间倒序。</span>
+description: <span class="en">Journal articles and preprints, newest first in each section.</span><span class="zh">已发表论文和预印本分列，组内按时间倒序。</span>
 nav: true
 nav_order: 2
 background_class: page-bg-youzitsu
+_styles: |
+  .publications h2.bibliography {
+    color: var(--global-theme-color);
+    font-weight: 600;
+    text-align: left;
+  }
 ---
-
-<!-- _pages/publications.md -->
-<!-- Groups: samplers, GR. Add a group back when it has a paper. -->
 
 {% include bib_search.liquid %}
 
 <div class="publications">
 
-<h2 class="year">
-  <span class="en">ML samplers & Boltzmann distributions</span>
-  <span class="zh">机器学习采样与玻尔兹曼分布</span>
+{% comment %}Journal articles can also have an arXiv ID. Use the venue to keep the groups disjoint.{% endcomment %}
+
+<h2 class="year bibliography">
+  <span class="en">Publications</span>
+  <span class="zh">已发表论文</span>
 </h2>
 
-{% bibliography -f papers -q @*[topic=ml_boltzmann] %}
+{% bibliography -f papers -q @*[abbr!=arXiv] %}
 
-<h2 class="year">
-  <span class="en">General relativity</span>
-  <span class="zh">广义相对论</span>
+<h2 class="year bibliography">
+  <span class="en">ePrints</span>
+  <span class="zh">预印本</span>
 </h2>
 
-{% bibliography -f papers -q @*[topic=general_relativity] %}
+{% bibliography -f papers -q @*[abbr=arXiv] %}
 
 </div>
-
-<!--
-  Hidden sections — un-comment a block when it has at least one paper:
-
-
-
-  <h2 class="year">
-    <span lang="en">Agent workflows</span>
-    <span lang="zh" hidden>Agent 工作流</span>
-  </h2>
-  {% bibliography -f papers -q @*[topic=agent_workflow] %}
-
-  <h2 class="year">
-    <span lang="en">Base / foundation models</span>
-    <span lang="zh" hidden>基础模型</span>
-  </h2>
-  {% bibliography -f papers -q @*[topic=base_model] %}
-
-  <h2 class="year">
-    <span lang="en">Bayesian neural networks</span>
-    <span lang="zh" hidden>贝叶斯神经网络</span>
-  </h2>
-  {% bibliography -f papers -q @*[topic=bayesian_nn] %}
-
-  <h2 class="year">
-    <span lang="en">Real-time evolution</span>
-    <span lang="zh" hidden>实时演化</span>
-  </h2>
-  {% bibliography -f papers -q @*[topic=realtime] %}
-
-  <h2 class="year">
-    <span lang="en">Skill learning</span>
-    <span lang="zh" hidden>技能学习</span>
-  </h2>
-  {% bibliography -f papers -q @*[topic=skill] %}
--->
