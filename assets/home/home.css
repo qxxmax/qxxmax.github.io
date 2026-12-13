@@ -91,13 +91,15 @@ p,
 h1,
 h2,
 h3,
+h4,
 figure,
 blockquote {
   margin: 0;
 }
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-family: var(--serif);
   color: var(--ink);
   font-weight: 500;
@@ -1244,11 +1246,16 @@ dialog::backdrop {
   padding: 35px 0 40px;
 }
 #research .heading {
-  margin-bottom: 27px;
+  margin-bottom: 21px;
 }
 #research .heading h2 {
   font: 500 clamp(35px, 3vw, 43px)/1.13 var(--serif);
   letter-spacing: -0.03em;
+}
+.works > h3 {
+  margin-bottom: 14px;
+  color: var(--accent);
+  font: 650 19px/1.35 var(--sans);
 }
 .works article {
   display: grid;
@@ -1257,12 +1264,13 @@ dialog::backdrop {
   align-items: start;
   scroll-margin-top: 22px;
 }
+.works + .works,
 .works article + article {
   margin-top: 32px;
   border-top: 1px solid var(--line);
   padding-top: 32px;
 }
-.citation h3 {
+.citation h4 {
   font-weight: 600;
   font-size: clamp(25px, 2.25vw, 31px);
   letter-spacing: -0.018em;
@@ -1368,9 +1376,6 @@ dialog::backdrop {
 .evidence {
   padding-top: 3px;
   align-self: center;
-}
-#astra {
-  align-items: center;
 }
 #astra .evidence {
   align-self: center;
@@ -1565,9 +1570,7 @@ dialog::backdrop {
   #research {
     padding-top: 27px;
   }
-  #research .heading {
-    margin-bottom: 22px;
-  }
+  .works + .works,
   .works article + article {
     margin-top: 26px;
     padding-top: 27px;
@@ -1628,15 +1631,20 @@ dialog::backdrop {
   #research .heading .more {
     white-space: nowrap;
   }
+  .works > h3 {
+    margin-bottom: 10px;
+    font-size: 17px;
+  }
   .works article {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
+  .works + .works,
   .works article + article {
     margin-top: 23px;
     padding-top: 24px;
   }
-  .citation h3 {
+  .citation h4 {
     font-size: clamp(23px, 6.2vw, 27px);
     line-height: 1.16;
   }
@@ -1752,7 +1760,7 @@ dialog::backdrop {
   }
 }
 @media (min-width: 911px) {
-  .citation h3 {
+  .citation h4 {
     text-wrap: balance;
   }
 }
