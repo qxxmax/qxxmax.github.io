@@ -134,28 +134,6 @@ html[data-lang="zh"] .lang-label-en {
 
 /* Homepage-only background. Official key visual:
    https://tv.violet-evergarden.jp/special/gallery/ */
-.violet-home {
-  position: relative;
-  isolation: isolate;
-}
-
-.violet-home::before {
-  position: fixed;
-  z-index: -1;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-  background-image: url("/assets/img/violet-evergarden-bg.jpg");
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: cover;
-  opacity: 0.17;
-}
-
-html[data-theme="dark"] .violet-home::before {
-  filter: brightness(0.7) saturate(0.75);
-  opacity: 0.12;
-}
 
 /* Page-specific character backgrounds for the main navigation sections. */
 .anime-page {
@@ -230,14 +208,6 @@ html[data-theme="dark"] .anime-page::before {
 }
 
 @media (max-width: 767px) {
-  .violet-home::before {
-    background-position: 28% top;
-    opacity: 0.07;
-  }
-
-  html[data-theme="dark"] .violet-home::before {
-    opacity: 0.055;
-  }
 
   .anime-page::before {
     opacity: 0.07;
@@ -433,12 +403,4 @@ html[data-theme="dark"] {
   --global-footer-bg-color: #221a1e;
   --global-footer-text-color: #f5e6e4;
   --global-footer-link-color: #eb8fa5;
-}
-
-.profile .profile-image-caption {
-  margin-top: 0.45rem;
-  color: var(--global-text-color-light);
-  font-size: 0.78rem;
-  line-height: 1.4;
-  text-align: center;
 }
