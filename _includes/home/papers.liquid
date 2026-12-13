@@ -87,6 +87,14 @@
               </svg>
               BibTeX
             </button>
+            {% if info.blog -%}
+              <a href="{{ info.blog | relative_url }}" data-en="Blog · {{ paper.name }}" data-zh="博客 · {{ paper.name }}">
+                <span class="en">Blog</span><span class="zh">博客</span>
+                <svg class="icon tiny" aria-hidden="true">
+                  <use href="#out"/>
+                </svg>
+              </a>
+            {%- endif %}
             {% if paper.id == 'nhmc' %}
               <div class="rt-actions">
                 <button type="button" class="rt-data" data-key="nhmc" aria-haspopup="dialog">

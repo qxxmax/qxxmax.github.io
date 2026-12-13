@@ -9,6 +9,7 @@ sps:
   source_zh: 论文图 12
   source: https://arxiv.org/pdf/2606.13790v3#page=33
   code: https://github.com/Chern2/Stochastic-Path-Sampler-For-Lattice-Field-Theory
+  blog: /assets/blog/sps/
 astra:
   summary_en: We trained ASTRA on 8 × 8 lattices in two-dimensional U(1) gauge theory. On lattices up to 32 × 32, its estimates of topological susceptibility agreed with exact results even when the reference chain stayed in one sector.
   summary_zh: 在二维 U(1) 规范理论中，我们用 8 × 8 的格点训练 ASTRA，直接在最大 32 × 32 的格点上采样。在参考链困于单个拓扑扇区的条件下，测得的拓扑磁化率仍与精确值相符。
@@ -24,6 +25,7 @@ astra:
   demo_ref_zh: ASTRA 论文图 1
   code: https://github.com/qxxmax/astralattice
   data: https://github.com/qxxmax/astralattice/tree/main/data
+  blog: /assets/blog/astra/
   demo_en: How particles move between topological sectors
   demo_zh: 粒子如何在不同拓扑扇区间移动
 nhmc:
@@ -41,5 +43,6 @@ nhmc:
   demo_ref_zh: NHMC 论文配套数据 · Zenodo
   code: https://github.com/qxxmax/rtnhmc
   data: https://doi.org/10.5281/zenodo.24163330
+  blog: /assets/blog/nhmc/
   demo_en: Compare the seven trained models
   demo_zh: 比较七组训练模型的接受率
