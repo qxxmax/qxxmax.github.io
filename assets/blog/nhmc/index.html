@@ -27,7 +27,10 @@
       </div>
     </header>
     <main>
-      <p class="byline">Moxian Qian · <span class="zh">首发</span><span class="en">first posted</span> <time datetime="2026-11-15">2026-11-15</time> · <span class="zh">更新</span><span class="en">updated</span> <time datetime="2026-12-01">2026-12-01</time></p>
+      <p class="byline">
+        Moxian Qian · <span class="zh">首发</span><span class="en">first posted</span> <time datetime="2026-11-15">2026-11-15</time> ·
+        <span class="zh">更新</span><span class="en">updated</span> <time datetime="2026-12-13">2026-12-13</time>
+      </p>
       <p class="article-links">
         <a href="https://arxiv.org/abs/2607.15682"><span class="zh">NHMC 预印本</span><span class="en">NHMC preprint</span></a> ·
         <a href="/assets/blog/sps/"><span class="zh">SPS 博客</span><span class="en">SPS blog</span></a>
@@ -37,17 +40,34 @@
         <span class="zh">学习路径上的往返更新：可预测的接受率与迁移</span
         ><span class="en">Metropolis updates on learned round trips: predictable acceptance and transfer</span>
       </h1>
-      <p class="lede zh">
-        在二维 $\phi^4$ 模型中，格点体积增大时，学习路径的重要性权重集中到少数样本上。因此我们不再对整条路径重加权，而是沿学习路径回退到一个中间场，再从它正向生成新构型，由
-        Metropolis 判断接受与否。这样的往返更新对任何训练好的模型都保持目标分布，模型训练得不好只会降低接受率。路径来自我们的采样器 NHMC（神经非平衡哈密顿蒙特卡洛）。往返更新的接受率可以在运行之前由条件功方差通过
-        erfc 预测，自相关时间由接受率决定，近似为 $C(1/\alpha-1/2)$。同一关系还能预测迁移。把在 $L=16$ 上训练的模型冻结后直接用到 $L=24$ 到 64，磁化、磁化率与 Binder 比仍与参考值一致，远离临界时实测接受率与预测相差不超过 30%。把冻结的 $64\times8$ 模型迁移到 $512\times8$，单向指数平均已经偏离参考，而用往返链提供反向记录的 BAR 仍给出准确的自由能。在临界附近，以经过的阶段数计，完整往返的自相关时间不到同一模型独立提议的八分之一，但保持接受率所需的阶段数约按 $V^{1.25}$ 增长。于是临界慢化表现为对路径长度的要求。
-      </p>
-      <p class="lede en">
-        In 2D $\phi^4$, importance weights of learned paths concentrate on a few samples as the volume grows. We therefore stop reweighting whole
-        paths. Instead we walk a learned path back to an intermediate field, walk forward to a new configuration, and let a Metropolis test decide.
-        These round trips preserve the target distribution for any trained model, and a poorly trained model only lowers the acceptance. The paths come from our sampler NHMC (neural nonequilibrium Hamiltonian Monte Carlo).
-        The acceptance of a round trip can be predicted before running from the conditional work variance through erfc, and the autocorrelation time
-        follows from the acceptance, roughly as $C(1/\alpha-1/2)$. The same relation predicts transfer. A model trained at $L=16$ and run frozen at $L=24$ to 64 still reproduces the reference magnetization, susceptibility and Binder ratio, and away from criticality its acceptance stays within 30% of the prediction. After a frozen $64\times8$ model is transferred to $512\times8$, the one-sided exponential averages have drifted, while BAR with reverse records from round-trip chains still gives accurate free energies. Near criticality and counted in stages, the autocorrelation time of full round trips is less than one eighth of that of independent proposals from the same model, but the number of stages needed to keep the acceptance grows roughly as $V^{1.25}$. Critical slowing down thus appears as a requirement on the path length.
+      <div class="lede zh" lang="zh-CN">
+        <p>
+          在二维 $\phi^4$ 模型中，我们为神经非平衡哈密顿蒙特卡洛（NHMC）提出了<strong>往返更新（Round-trip MH）</strong
+          >。从当前构型沿学习路径回退到中间场，再正向生成候选构型，通过 Metropolis–Hastings
+          校正保持目标分布不变。接受率可由条件功方差预估。采用截断往返时，在 $L=16$ 上训练的模型可直接用于 $L=64$。
+        </p>
+        <p>
+          在 $L=16$、$\kappa=0.27$ 时，按路径阶段数计，完整往返的自相关时间不到同一模型独立提议的八分之一。临界附近，维持接受率所需的阶段数 $T$
+          与体积 ${V=L^2}$ 近似满足
+        </p>
+      </div>
+      <div class="lede en" lang="en">
+        <p>
+          In two-dimensional $\phi^4$ theory, we introduce <strong>round-trip Metropolis–Hastings (MH) updates</strong> for neural nonequilibrium
+          Hamiltonian Monte Carlo (NHMC). We trace a learned path back to an intermediate field, then sample forward to propose a new configuration. A
+          Metropolis test preserves the target distribution. The conditional work variance predicts acceptance. With truncated round trips, a model
+          trained at $L=16$ transfers directly to $L=64$.
+        </p>
+        <p>
+          At $L=16$ and $\kappa=0.27$, the autocorrelation time for full round trips, measured in path stages, is less than one eighth of that for
+          independent proposals from the same model. Near criticality, the number of stages $T$ needed to keep the acceptance rate fixed scales with
+          lattice volume ${V=L^2}$ approximately as
+        </p>
+      </div>
+      <div class="eq">$$\boxed{T\propto V^{1.25}}$$</div>
+      <p class="caption">
+        <span class="zh" lang="zh-CN">该关系由 $\kappa=0.27$、$L\leq 16$ 的数值结果外推得到。</span>
+        <span class="en" lang="en">This scaling is extrapolated from simulations at $\kappa=0.27$ and $L\leq 16$.</span>
       </p>
 
       <nav class="toc">
