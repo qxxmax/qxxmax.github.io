@@ -22,8 +22,8 @@
   arxiv       = {2611.41356},
   html        = {https://arxiv.org/abs/2611.41356},
   blog        = {/assets/blog/astra/},
-  tldr        = {In two-dimensional compact U(1) lattice gauge theory, ASTRA recovered the correct topological susceptibility even when HMC remained trapped in one sector.},
-  tldr_zh     = {在二维紧致 U(1) 格点规范理论中，即使 HMC 困在单一拓扑扇区，ASTRA 仍能复现拓扑磁化率的精确结果。},
+  tldr        = {ASTRA uses self-trained stochastic transport to overcome topological freezing in two-dimensional compact U(1) lattice gauge theory.},
+  tldr_zh     = {ASTRA 通过自训练随机输运克服二维紧致 U(1) 格点规范理论中的拓扑冻结问题。},
   abstract    = {Lattice simulations predict the properties of quantum fields by averaging over their possible configurations. In lattice gauge theories on fine lattices, a simulation can remain trapped in one topological sector, obscuring the charge fluctuations it aims to measure. In this paper, we introduce action-based stochastic transport (ASTRA), which directly transports configurations from a simple initial distribution to the target, bypassing the long mixing time of mode exploration in conventional Markov chain Monte Carlo algorithms. ASTRA instead iteratively trains on its own simulated configurations, corrected by sequential Monte Carlo with path importance weights, with no equilibrium training data needed. Furthermore, the design of ASTRA accommodates transferability across lattice sizes and coupling strengths. In the two-dimensional compact $U(1)$ gauge theory, ASTRA trained at $L=8$ with couplings from $\beta=6$ to $96$ samples lattices up to $L=32$ and $\beta=96$ without retraining, including couplings at which reference Hamiltonian Monte Carlo run directly at the target coupling never changes the topological charge. ASTRA reproduces the exact topological susceptibility, its continuum limit, and Wilson loops. The same construction carries over to non-Abelian gauge fields, with the noise acting in the Lie algebra of the gauge group. In two-dimensional $SU(3)$ gauge theory, a model trained at $L=8$ for couplings from $\beta=6$ to $16$ samples lattices up to $L=32$ without retraining. The model reproduces the exact Wilson loops up to area $16$.}
 }
 
@@ -47,8 +47,8 @@
   blog        = {/assets/blog/nhmc/},
   code        = {https://github.com/qxxmax/rtnhmc},
   data        = {https://doi.org/10.5281/zenodo.24163329},
-  tldr        = {We study how critical slowing down becomes a path-length scaling problem for a nonequilibrium sampler in two-dimensional φ⁴ theory.},
-  tldr_zh     = {我们研究二维 φ⁴ 理论中的临界慢化如何转化为非平衡态采样器的路径长度标度问题。},
+  tldr        = {Near criticality in two-dimensional φ⁴ theory, NHMC requires path lengths that grow faster than the lattice volume to maintain full round-trip acceptance.},
+  tldr_zh     = {在二维 φ⁴ 理论的临界点附近，该非平衡态采样器要维持完整往返更新的接受率，路径长度就必须比格点体积增长得更快。},
   feature_image = {nhmc-method-overview.png},
   feature_alt = {NHMC learned stochastic Hamiltonian path, recorded work, and four correction routes},
   feature_caption = {Figure 1. A learned stochastic Hamiltonian path records work that supports path-SNIS, free-energy estimation, path-IMH, and round-trip NHMC-MH.},

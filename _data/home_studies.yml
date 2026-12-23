@@ -15,8 +15,8 @@ sps:
   code: https://github.com/Chern2/Stochastic-Path-Sampler-For-Lattice-Field-Theory
   blog: /assets/blog/sps/
 astra:
-  summary_en: In two-dimensional compact U(1) lattice gauge theory, ASTRA recovered the correct topological susceptibility even when HMC remained trapped in one sector.
-  summary_zh: 在二维紧致 U(1) 格点规范理论中，即使 HMC 困在单一拓扑扇区，ASTRA 仍能复现拓扑磁化率的精确结果。
+  summary_en: ASTRA uses self-trained stochastic transport to overcome topological freezing in two-dimensional compact U(1) lattice gauge theory.
+  summary_zh: ASTRA 通过自训练随机输运克服二维紧致 U(1) 格点规范理论中的拓扑冻结问题。
   label_en: Lines of constant physics
   label_zh: 图 4(a) · 两条物理线
   fig_en: At fixed physical area, the topological susceptibility tracks the exact result (dashed line) for β/L² = 3/32 (blue) and 5/32 (orange). Each point shows the mean and standard error of 20 independent runs with 4,096 particles each.
@@ -33,8 +33,8 @@ astra:
   demo_en: How particles move between topological sectors
   demo_zh: 粒子如何在不同拓扑扇区间移动
 nhmc:
-  summary_en: We study how critical slowing down becomes a path-length scaling problem for a nonequilibrium sampler in two-dimensional φ⁴ theory.
-  summary_zh: 我们研究二维 φ⁴ 理论中的临界慢化如何转化为非平衡态采样器的路径长度标度问题。
+  summary_en: Near criticality in two-dimensional φ⁴ theory, NHMC requires path lengths that grow faster than the lattice volume to maintain full round-trip acceptance.
+  summary_zh: 在二维 φ⁴ 理论的临界点附近，该非平衡态采样器要维持完整往返更新的接受率，路径长度就必须比格点体积增长得更快。
   label_en: Round-trip acceptance
   label_zh: 往返更新的接受率
   fig_en: Predicted and measured acceptance rates for seven models trained at their sampling lattice size and coupling in two-dimensional φ⁴ theory. Circles show full round trips and squares show truncated trips with turning stage s = 12. The dashed line marks equality. Points show individual estimates.
