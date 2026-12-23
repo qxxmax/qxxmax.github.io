@@ -38,11 +38,11 @@ nhmc:
   source_en: NHMC paper · Fig. 3(a)
   source_zh: NHMC 论文图 3(a)
   source: https://arxiv.org/pdf/2607.15682v5#page=7
-  demo_source: https://doi.org/10.5281/zenodo.24163330
+  demo_source: https://doi.org/10.5281/zenodo.24163329
   demo_ref_en: NHMC data · Zenodo
   demo_ref_zh: NHMC 论文配套数据 · Zenodo
   code: https://github.com/qxxmax/rtnhmc
-  data: https://doi.org/10.5281/zenodo.24163330
+  data: https://doi.org/10.5281/zenodo.24163329
   blog: /assets/blog/nhmc/
   demo_en: Compare the seven trained models
   demo_zh: 比较七组训练模型的接受率

@@ -26,10 +26,10 @@
     "name": "NHMC",
     "key": "qian2026nhmc",
     "authors": ["Moxian Qian"],
-    "title": "Round-Trip Updates of Learned Nonequilibrium Hamiltonian Paths: Predictable Acceptance and Generalization in Lattice Field Theory",
+    "title": "Round-trip updates of learned nonequilibrium Hamiltonian paths: predictable acceptance and transfer in lattice field theory",
     "arxiv": "2607.15682",
     "url": "https://arxiv.org/abs/2607.15682",
     "published": false,
-    "bib": "@misc{qian2026nhmc,\n  author        = {Qian, Moxian},\n  title         = {{Round-Trip Updates of Learned Nonequilibrium Hamiltonian Paths: Predictable Acceptance and Generalization in Lattice Field Theory}},\n  year          = {2026},\n  eprint        = {2607.15682},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.LG}\n}"
+    "bib": "@misc{qian2026nhmc,\n  author        = {Qian, Moxian},\n  title         = {{Round-trip updates of learned nonequilibrium Hamiltonian paths: predictable acceptance and transfer in lattice field theory}},\n  year          = {2026},\n  eprint        = {2607.15682},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.LG}\n}"
   }
 ]

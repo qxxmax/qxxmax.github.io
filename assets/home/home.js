@@ -79,7 +79,7 @@
   const papers = [
     ["ASTRA: Action-based stochastic transport for lattice field theory", "2611.41356", "拓扑冻结 随机输运"],
     [
-      "Round-Trip Updates of Learned Nonequilibrium Hamiltonian Paths: Predictable Acceptance and Generalization in Lattice Field Theory",
+      "Round-trip updates of learned nonequilibrium Hamiltonian paths: predictable acceptance and transfer in lattice field theory",
       "2607.15682",
       "NHMC 往返更新 哈密顿 采样",
     ],
