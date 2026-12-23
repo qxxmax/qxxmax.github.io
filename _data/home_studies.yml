@@ -34,7 +34,7 @@ astra:
   demo_zh: 粒子如何在不同拓扑扇区间移动
 nhmc:
   summary_en: Near criticality in two-dimensional φ⁴ theory, NHMC requires path lengths that grow faster than the lattice volume to maintain full round-trip acceptance.
-  summary_zh: 在二维 φ⁴ 理论的临界点附近，NHMC 要维持完整往返更新的接受率，路径长度就必须比格点体积增长得更快。
+  summary_zh: 在二维 φ⁴ 理论的临界点附近，该非平衡态采样器要维持完整往返更新的接受率，路径长度就必须比格点体积增长得更快。
   label_en: Round-trip acceptance
   label_zh: 往返更新的接受率
   fig_en: Predicted and measured acceptance rates for seven models trained at their sampling lattice size and coupling in two-dimensional φ⁴ theory. Circles show full round trips and squares show truncated trips with turning stage s = 12. The dashed line marks equality. Points show individual estimates.
