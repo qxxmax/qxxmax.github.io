@@ -1778,7 +1778,7 @@ dialog::backdrop {
     line-height: 1.45;
   }
 }
-/* Figure 1 shows a truncated update. The scaling estimate below it is for s = 0. */
+#fewflow,
 #nhmc {
   display: block;
 }
