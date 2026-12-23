@@ -31,5 +31,16 @@
     "url": "https://arxiv.org/abs/2607.15682",
     "published": false,
     "bib": "@misc{qian2026nhmc,\n  author        = {Qian, Moxian},\n  title         = {{Round-trip updates of learned nonequilibrium Hamiltonian paths: predictable acceptance and transfer in lattice field theory}},\n  year          = {2026},\n  eprint        = {2607.15682},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.LG}\n}"
+  },
+  {
+    "id": "fewflow",
+    "name": "Few-parameter flow",
+    "key": "qian2026spectroscopy",
+    "authors": ["Moxian Qian"],
+    "title": "A few-parameter flow for lattice φ⁴ theory fitted by linear least squares",
+    "arxiv": "2605.11199",
+    "url": "https://arxiv.org/abs/2605.11199",
+    "published": false,
+    "bib": "@misc{qian2026spectroscopy,\n  author        = {Qian, Moxian},\n  title         = {A few-parameter flow for lattice $\\phi^4$ theory fitted by linear least squares},\n  year          = {2026},\n  eprint        = {2605.11199},\n  archivePrefix = {arXiv},\n  primaryClass  = {hep-lat}\n}"
   }
 ]

@@ -22,8 +22,8 @@
   arxiv       = {2611.41356},
   html        = {https://arxiv.org/abs/2611.41356},
   blog        = {/assets/blog/astra/},
-  tldr        = {ASTRA transports a population of lattice configurations from a simple distribution to the target along a drift built from the action plus a learned residual, corrects it by sequential Monte Carlo, and trains on its own corrected configurations. Trained at L=8, it samples 2D U(1) up to L=32 where reference HMC never changes the topological charge, and reproduces the exact topological susceptibility, its continuum limit and Wilson loops, also in 2D SU(3).},
-  tldr_zh     = {ASTRA 让一群格点组态沿“作用量加学习残差”的漂移从简单分布输运到目标分布，用序贯蒙特卡洛修正，并在自己修正后的组态上训练。模型只在 L=8 上训练，在参考 HMC 拓扑荷完全不变的二维 U(1) 格子上（直到 L=32）采样，拓扑磁化率、连续极限和 Wilson 圈都与精确值一致，二维 SU(3) 同样适用。},
+  tldr        = {In two-dimensional compact U(1) lattice gauge theory, ASTRA recovered the correct topological susceptibility even when HMC remained trapped in one sector.},
+  tldr_zh     = {在二维紧致 U(1) 格点规范理论中，即使 HMC 困在单一拓扑扇区，ASTRA 仍能复现拓扑磁化率的精确结果。},
   abstract    = {Lattice simulations predict the properties of quantum fields by averaging over their possible configurations. In lattice gauge theories on fine lattices, a simulation can remain trapped in one topological sector, obscuring the charge fluctuations it aims to measure. In this paper, we introduce action-based stochastic transport (ASTRA), which directly transports configurations from a simple initial distribution to the target, bypassing the long mixing time of mode exploration in conventional Markov chain Monte Carlo algorithms. ASTRA instead iteratively trains on its own simulated configurations, corrected by sequential Monte Carlo with path importance weights, with no equilibrium training data needed. Furthermore, the design of ASTRA accommodates transferability across lattice sizes and coupling strengths. In the two-dimensional compact $U(1)$ gauge theory, ASTRA trained at $L=8$ with couplings from $\beta=6$ to $96$ samples lattices up to $L=32$ and $\beta=96$ without retraining, including couplings at which reference Hamiltonian Monte Carlo run directly at the target coupling never changes the topological charge. ASTRA reproduces the exact topological susceptibility, its continuum limit, and Wilson loops. The same construction carries over to non-Abelian gauge fields, with the noise acting in the Lie algebra of the gauge group. In two-dimensional $SU(3)$ gauge theory, a model trained at $L=8$ for couplings from $\beta=6$ to $16$ samples lattices up to $L=32$ without retraining. The model reproduces the exact Wilson loops up to area $16$.}
 }
 
@@ -47,8 +47,8 @@
   blog        = {/assets/blog/nhmc/},
   code        = {https://github.com/qxxmax/rtnhmc},
   data        = {https://doi.org/10.5281/zenodo.24163329},
-  tldr        = {Round-trip updates walk the current configuration back along a learned nonequilibrium Hamiltonian path and regenerate it forward, so the target stays exact for any trained model. The mean acceptance is predicted by the conditional work variance, measured before any chain is run. In 2D phi^4 near criticality, round trips decorrelate far faster than independent proposals, models trained on small lattices transfer to larger ones, and the recorded reverse paths give accurate free energies.},
-  tldr_zh     = {往返更新让当前组态沿学习到的非平衡 Hamiltonian 路径走回中间场，再从那里正向生成新组态，对任何训练好的模型都严格保持目标分布。平均接受率由条件功方差预测，在运行链之前就能在正向路径上测出。在临界点附近的二维 phi^4 理论中，往返更新的自相关时间远短于同一模型的独立提议；在小格子上训练的模型可以冻结后用到大格子；链记录的反向路径给出准确的自由能。},
+  tldr        = {Near criticality in two-dimensional φ⁴ theory, NHMC requires path lengths that grow faster than the lattice volume to maintain full round-trip acceptance.},
+  tldr_zh     = {在二维 φ⁴ 理论的临界点附近，NHMC 要维持完整往返更新的接受率，路径长度就必须比格点体积增长得更快。},
   feature_image = {nhmc-method-overview.png},
   feature_alt = {NHMC learned stochastic Hamiltonian path, recorded work, and four correction routes},
   feature_caption = {Figure 1. A learned stochastic Hamiltonian path records work that supports path-SNIS, free-energy estimation, path-IMH, and round-trip NHMC-MH.},
@@ -79,8 +79,8 @@
   arxiv       = {2606.13790},
   html        = {https://doi.org/10.1007/JHEP11(2026)164},
   blog        = {/assets/blog/sps/},
-  tldr        = {SPS learns forward and reverse stochastic dynamics from the action alone, with a path-space Metropolis-Hastings correction that preserves the target distribution. After training, sampling steps can be refined without retraining. In the tested 2D phi^4 systems, refinement reduces log-weight variance and improves the effective sample fraction, with gains eventually saturating.},
-  tldr_zh     = {SPS 只利用作用量，学习连接简单分布与目标分布的正反向随机过程，并通过路径上的 Metropolis-Hastings 修正保持目标分布。训练完成后，可以直接细化采样步长，无需重新训练。在所测试的二维 phi^4 系统中，这降低了对数权重方差、提高了有效样本比例；改善最终趋于饱和。},
+  tldr        = {SPS uses nonequilibrium thermodynamics to mitigate critical slowing down near the pseudocritical point of two-dimensional φ⁴ theory.},
+  tldr_zh     = {SPS 基于非平衡热力学构建随机采样路径，缓解了二维 φ⁴ 理论在赝临界点附近的临界慢化。},
   feature_image = {sps-path-balance.png},
   feature_alt = {SPS forward and backward path measures between a known prior and the Boltzmann target},
   feature_caption = {Figure 1. Learned forward and backward path measures connect a known prior to the Boltzmann target; trajectory balance is the organizing principle.},
@@ -124,8 +124,8 @@
   primaryClass  = {hep-lat},
   arxiv       = {2605.11199},
   html        = {https://arxiv.org/abs/2605.11199},
-  tldr        = {The few parameters of a trivializing flow for 2D phi^4 are fitted by flow matching, which becomes linear least squares on about a thousand Monte Carlo configurations and takes minutes on a CPU. The flow has an exact density, so reweighting or independence Metropolis-Hastings corrects the samples, and the results agree with HMC.},
-  tldr_zh     = {二维 phi^4 理论的平凡化流只有少数几个参数，用流匹配拟合，这就变成在约一千个 Monte Carlo 组态上的线性最小二乘，在 CPU 上几分钟就能完成。流的密度是精确的，所以可以用重加权或独立 Metropolis-Hastings 把样本修正到 Boltzmann 分布，结果与 HMC 一致。},
+  tldr        = {In two-dimensional φ⁴ theory, fitting a normalizing flow with just a few parameters by linear least squares cuts training time to minutes on a CPU.},
+  tldr_zh     = {在二维 φ⁴ 理论中，我们用线性最小二乘拟合仅含少数参数的归一化流，将训练时间缩短到几分钟（仅用 CPU）。},
   abstract    = {Training a flow-based sampler for a lattice field theory is expensive and is usually repeated for every coupling and volume. We fit the few parameters of a trivializing flow by flow matching. Training then becomes linear least squares on about one thousand Monte Carlo configurations and takes minutes on a CPU. The two peaks of the magnetization distribution in the broken phase are built into the base distribution, and the integrator gives an exact density, so reweighting or an independence Metropolis--Hastings test corrects the samples to the Boltzmann distribution. For the two-dimensional $\phi^4$ theory the corrected results agree with hybrid Monte Carlo within two standard errors at most points. The effective sample size decreases with the volume, most strongly near criticality, where it falls from 0.90 on an $8\times8$ lattice to 0.013 on a $32\times32$ lattice. Reweighting also gives the free energy at a single coupling.},
   code = {https://github.com/qxxmax/fewterm-systems}
 }

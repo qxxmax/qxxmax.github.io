@@ -58,12 +58,11 @@
                 <span class="status"><span class="en">Preprint · 2026</span><span class="zh">预印本 · 2026</span></span>
               {% endif %}
             </div>
+            <p class="finding">
+              <span class="en">{{ info.summary_en }}</span><span class="zh">{{ info.summary_zh }}</span>
+            </p>
             {% if paper.id == 'nhmc' %}
-              {% include home/nhmc.liquid %}
-            {% else %}
-              <p class="finding">
-                <span class="en">{{ info.summary_en }}</span><span class="zh">{{ info.summary_zh }}</span>
-              </p>
+              {% include home/roundtrip.liquid %}
             {% endif %}
             <div class="references">
               <a href="https://arxiv.org/pdf/{{ paper.arxiv }}" data-en="{{ paper.name }} paper (PDF)" data-zh="{{ paper.name }} 论文 (PDF)">
@@ -128,7 +127,7 @@
           </div>
           {% if paper.id == 'nhmc' %}
             <div hidden><svg role="img" class="plot" viewBox="0 0 400 220" aria-label="{{ info.label_en }}"></svg></div>
-          {% else %}
+          {% elsif info.label_en %}
             <figure class="evidence">
               <button
                 type="button"
@@ -174,6 +173,7 @@
               </figcaption>
             </figure>
           {% endif %}
+          {% if info.label_en %}
           <template id="figure-info-{{ paper.id }}">
             <p>
               <span class="en">{{ info.fig_en }}</span><span class="zh">{{ info.fig_zh }}</span>
@@ -194,6 +194,7 @@
                 </svg>
               </a>
             </template>
+          {% endif %}
           {% endif %}
         </article>
       {% endfor %}
