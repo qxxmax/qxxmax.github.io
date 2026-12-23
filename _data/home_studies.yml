@@ -15,8 +15,8 @@ sps:
   code: https://github.com/Chern2/Stochastic-Path-Sampler-For-Lattice-Field-Theory
   blog: /assets/blog/sps/
 astra:
-  summary_en: ASTRA uses self-trained stochastic transport to overcome topological freezing in two-dimensional compact U(1) lattice gauge theory.
-  summary_zh: ASTRA 通过自训练随机输运克服二维紧致 U(1) 格点规范理论中的拓扑冻结问题。
+  summary_en: ASTRA overcame topological freezing in two-dimensional compact U(1) lattice gauge theory.
+  summary_zh: ASTRA 克服了二维紧致 U(1) 格点规范场的拓扑冻结问题。
   label_en: Lines of constant physics
   label_zh: 图 4(a) · 两条物理线
   fig_en: At fixed physical area, the topological susceptibility tracks the exact result (dashed line) for β/L² = 3/32 (blue) and 5/32 (orange). Each point shows the mean and standard error of 20 independent runs with 4,096 particles each.

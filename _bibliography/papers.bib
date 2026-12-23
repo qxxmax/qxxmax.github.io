@@ -22,8 +22,8 @@
   arxiv       = {2611.41356},
   html        = {https://arxiv.org/abs/2611.41356},
   blog        = {/assets/blog/astra/},
-  tldr        = {ASTRA uses self-trained stochastic transport to overcome topological freezing in two-dimensional compact U(1) lattice gauge theory.},
-  tldr_zh     = {ASTRA 通过自训练随机输运克服二维紧致 U(1) 格点规范理论中的拓扑冻结问题。},
+  tldr        = {ASTRA overcame topological freezing in two-dimensional compact U(1) lattice gauge theory.},
+  tldr_zh     = {ASTRA 克服了二维紧致 U(1) 格点规范场的拓扑冻结问题。},
   abstract    = {Lattice simulations predict the properties of quantum fields by averaging over their possible configurations. In lattice gauge theories on fine lattices, a simulation can remain trapped in one topological sector, obscuring the charge fluctuations it aims to measure. In this paper, we introduce action-based stochastic transport (ASTRA), which directly transports configurations from a simple initial distribution to the target, bypassing the long mixing time of mode exploration in conventional Markov chain Monte Carlo algorithms. ASTRA instead iteratively trains on its own simulated configurations, corrected by sequential Monte Carlo with path importance weights, with no equilibrium training data needed. Furthermore, the design of ASTRA accommodates transferability across lattice sizes and coupling strengths. In the two-dimensional compact $U(1)$ gauge theory, ASTRA trained at $L=8$ with couplings from $\beta=6$ to $96$ samples lattices up to $L=32$ and $\beta=96$ without retraining, including couplings at which reference Hamiltonian Monte Carlo run directly at the target coupling never changes the topological charge. ASTRA reproduces the exact topological susceptibility, its continuum limit, and Wilson loops. The same construction carries over to non-Abelian gauge fields, with the noise acting in the Lie algebra of the gauge group. In two-dimensional $SU(3)$ gauge theory, a model trained at $L=8$ for couplings from $\beta=6$ to $16$ samples lattices up to $L=32$ without retraining. The model reproduces the exact Wilson loops up to area $16$.}
 }
 
